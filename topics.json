@@ -3,270 +3,540 @@
     "slug": "types",
     "label": "Types",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "labels": {
+      "en": "Types",
+      "fr": "Types",
+      "ru": "Типы",
+      "zh": "类型"
+    }
   },
   {
     "slug": "inference",
     "label": "Inference",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "labels": {
+      "en": "Inference",
+      "fr": "Inférence",
+      "ru": "Вывод типов",
+      "zh": "类型推断"
+    }
   },
   {
     "slug": "type-annotations",
     "label": "Type Annotations",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "labels": {
+      "en": "Type Annotations",
+      "fr": "Annotations de type",
+      "ru": "Аннотации типов",
+      "zh": "类型注解"
+    }
   },
   {
     "slug": "interfaces",
     "label": "Interfaces",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "labels": {
+      "en": "Interfaces",
+      "fr": "Interfaces",
+      "ru": "Интерфейсы",
+      "zh": "接口"
+    }
   },
   {
     "slug": "type-aliases",
     "label": "Type Aliases",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "labels": {
+      "en": "Type Aliases",
+      "fr": "Alias de types",
+      "ru": "Псевдонимы типов",
+      "zh": "类型别名"
+    }
   },
   {
     "slug": "unions",
     "label": "Unions",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "labels": {
+      "en": "Unions",
+      "fr": "Unions",
+      "ru": "Объединения",
+      "zh": "联合类型"
+    }
   },
   {
     "slug": "intersections",
     "label": "Intersections",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "labels": {
+      "en": "Intersections",
+      "fr": "Intersections",
+      "ru": "Пересечения",
+      "zh": "交叉类型"
+    }
   },
   {
     "slug": "literals",
     "label": "Literal Types",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "labels": {
+      "en": "Literal Types",
+      "fr": "Types littéraux",
+      "ru": "Литеральные типы",
+      "zh": "字面量类型"
+    }
   },
   {
     "slug": "enums",
     "label": "Enums",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "labels": {
+      "en": "Enums",
+      "fr": "Énumérations",
+      "ru": "Перечисления",
+      "zh": "枚举"
+    }
   },
   {
     "slug": "any-unknown-never",
     "label": "Any, Unknown, and Never",
     "group": "Fundamentals",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "labels": {
+      "en": "Any, Unknown, and Never",
+      "fr": "Any, Unknown et Never",
+      "ru": "Any, Unknown и Never",
+      "zh": "Any、Unknown 与 Never"
+    }
   },
   {
     "slug": "function-types",
     "label": "Function Types",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "labels": {
+      "en": "Function Types",
+      "fr": "Types de fonctions",
+      "ru": "Типы функций",
+      "zh": "函数类型"
+    }
   },
   {
     "slug": "optional-parameters",
     "label": "Optional Parameters",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "labels": {
+      "en": "Optional Parameters",
+      "fr": "Paramètres optionnels",
+      "ru": "Необязательные параметры",
+      "zh": "可选参数"
+    }
   },
   {
     "slug": "rest-parameters",
     "label": "Rest Parameters",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "labels": {
+      "en": "Rest Parameters",
+      "fr": "Paramètres rest",
+      "ru": "Остаточные параметры",
+      "zh": "剩余参数"
+    }
   },
   {
     "slug": "overloads",
     "label": "Overloads",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "labels": {
+      "en": "Overloads",
+      "fr": "Surcharges",
+      "ru": "Перегрузки",
+      "zh": "重载"
+    }
   },
   {
     "slug": "generics",
     "label": "Generics",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "labels": {
+      "en": "Generics",
+      "fr": "Génériques",
+      "ru": "Обобщённые типы",
+      "zh": "泛型"
+    }
   },
   {
     "slug": "generic-constraints",
     "label": "Generic Constraints",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "labels": {
+      "en": "Generic Constraints",
+      "fr": "Contraintes génériques",
+      "ru": "Ограничения обобщённых типов",
+      "zh": "泛型约束"
+    }
   },
   {
     "slug": "this-parameter",
     "label": "this Parameter",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "labels": {
+      "en": "this Parameter",
+      "fr": "Paramètre this",
+      "ru": "Параметр this",
+      "zh": "this 参数"
+    }
   },
   {
     "slug": "callbacks",
     "label": "Callbacks",
     "group": "Functions",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "labels": {
+      "en": "Callbacks",
+      "fr": "Callbacks",
+      "ru": "Колбэки",
+      "zh": "回调"
+    }
   },
   {
     "slug": "object-types",
     "label": "Object Types",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "labels": {
+      "en": "Object Types",
+      "fr": "Types d'objets",
+      "ru": "Типы объектов",
+      "zh": "对象类型"
+    }
   },
   {
     "slug": "index-signatures",
     "label": "Index Signatures",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "labels": {
+      "en": "Index Signatures",
+      "fr": "Signatures d'index",
+      "ru": "Индексные сигнатуры",
+      "zh": "索引签名"
+    }
   },
   {
     "slug": "mapped-types",
     "label": "Mapped Types",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "labels": {
+      "en": "Mapped Types",
+      "fr": "Types mappés",
+      "ru": "Отображаемые типы",
+      "zh": "映射类型"
+    }
   },
   {
     "slug": "utility-types",
     "label": "Utility Types",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "labels": {
+      "en": "Utility Types",
+      "fr": "Types utilitaires",
+      "ru": "Вспомогательные типы",
+      "zh": "工具类型"
+    }
   },
   {
     "slug": "conditional-types",
     "label": "Conditional Types",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "labels": {
+      "en": "Conditional Types",
+      "fr": "Types conditionnels",
+      "ru": "Условные типы",
+      "zh": "条件类型"
+    }
   },
   {
     "slug": "template-literal-types",
     "label": "Template Literal Types",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "labels": {
+      "en": "Template Literal Types",
+      "fr": "Types de gabarits littéraux",
+      "ru": "Шаблонные литеральные типы",
+      "zh": "模板字面量类型"
+    }
   },
   {
     "slug": "keyof",
     "label": "keyof",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "labels": {
+      "en": "keyof",
+      "fr": "keyof",
+      "ru": "keyof",
+      "zh": "keyof"
+    }
   },
   {
     "slug": "typeof",
     "label": "typeof",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "labels": {
+      "en": "typeof",
+      "fr": "typeof",
+      "ru": "typeof",
+      "zh": "typeof"
+    }
   },
   {
     "slug": "satisfies",
     "label": "satisfies",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "labels": {
+      "en": "satisfies",
+      "fr": "satisfies",
+      "ru": "satisfies",
+      "zh": "satisfies"
+    }
   },
   {
     "slug": "narrowing",
     "label": "Narrowing",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "labels": {
+      "en": "Narrowing",
+      "fr": "Rétrécissement",
+      "ru": "Сужение типов",
+      "zh": "类型收窄"
+    }
   },
   {
     "slug": "type-guards",
     "label": "Type Guards",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "labels": {
+      "en": "Type Guards",
+      "fr": "Gardes de type",
+      "ru": "Проверки типов",
+      "zh": "类型守卫"
+    }
   },
   {
     "slug": "discriminated-unions",
     "label": "Discriminated Unions",
     "group": "Type System",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "labels": {
+      "en": "Discriminated Unions",
+      "fr": "Unions discriminées",
+      "ru": "Дискриминированные объединения",
+      "zh": "可判别联合"
+    }
   },
   {
     "slug": "classes",
     "label": "Classes",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "labels": {
+      "en": "Classes",
+      "fr": "Classes",
+      "ru": "Классы",
+      "zh": "类"
+    }
   },
   {
     "slug": "access-modifiers",
     "label": "Access Modifiers",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "labels": {
+      "en": "Access Modifiers",
+      "fr": "Modificateurs d'accès",
+      "ru": "Модификаторы доступа",
+      "zh": "访问修饰符"
+    }
   },
   {
     "slug": "abstract-classes",
     "label": "Abstract Classes",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "labels": {
+      "en": "Abstract Classes",
+      "fr": "Classes abstraites",
+      "ru": "Абстрактные классы",
+      "zh": "抽象类"
+    }
   },
   {
     "slug": "decorators-ts",
     "label": "Decorators",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "labels": {
+      "en": "Decorators",
+      "fr": "Décorateurs",
+      "ru": "Декораторы",
+      "zh": "装饰器"
+    }
   },
   {
     "slug": "modules",
     "label": "Modules",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "labels": {
+      "en": "Modules",
+      "fr": "Modules",
+      "ru": "Модули",
+      "zh": "模块"
+    }
   },
   {
     "slug": "declaration-files",
     "label": "Declaration Files",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "labels": {
+      "en": "Declaration Files",
+      "fr": "Fichiers de déclaration",
+      "ru": "Файлы деклараций",
+      "zh": "声明文件"
+    }
   },
   {
     "slug": "namespaces",
     "label": "Namespaces",
     "group": "Classes and Modules",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "labels": {
+      "en": "Namespaces",
+      "fr": "Espaces de noms",
+      "ru": "Пространства имён",
+      "zh": "命名空间"
+    }
   },
   {
     "slug": "tsconfig",
     "label": "tsconfig",
     "group": "Configuration",
-    "docUrl": "https://www.typescriptlang.org/tsconfig"
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "labels": {
+      "en": "tsconfig",
+      "fr": "tsconfig",
+      "ru": "tsconfig",
+      "zh": "tsconfig"
+    }
   },
   {
     "slug": "strict-mode",
     "label": "Strict Mode",
     "group": "Configuration",
-    "docUrl": "https://www.typescriptlang.org/tsconfig"
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "labels": {
+      "en": "Strict Mode",
+      "fr": "Mode strict",
+      "ru": "Строгий режим",
+      "zh": "严格模式"
+    }
   },
   {
     "slug": "compiler-options",
     "label": "Compiler Options",
     "group": "Configuration",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "labels": {
+      "en": "Compiler Options",
+      "fr": "Options du compilateur",
+      "ru": "Параметры компилятора",
+      "zh": "编译器选项"
+    }
   },
   {
     "slug": "declaration-emit",
     "label": "Declaration Emit",
     "group": "Configuration",
-    "docUrl": "https://www.typescriptlang.org/tsconfig"
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "labels": {
+      "en": "Declaration Emit",
+      "fr": "Declaration Emit",
+      "ru": "Генерация деклараций",
+      "zh": "声明输出"
+    }
   },
   {
     "slug": "project-references",
     "label": "Project References",
     "group": "Configuration",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "labels": {
+      "en": "Project References",
+      "fr": "Références de projet",
+      "ru": "Ссылки между проектами",
+      "zh": "项目引用"
+    }
   },
   {
     "slug": "build-tools",
     "label": "Build Tools",
     "group": "Configuration",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "labels": {
+      "en": "Build Tools",
+      "fr": "Outils de build",
+      "ru": "Инструменты сборки",
+      "zh": "构建工具"
+    }
   },
   {
     "slug": "assertion-functions",
     "label": "Assertion Functions",
     "group": "Advanced",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "labels": {
+      "en": "Assertion Functions",
+      "fr": "Fonctions d'assertion",
+      "ru": "Функции утверждения",
+      "zh": "断言函数"
+    }
   },
   {
     "slug": "recursive-types",
     "label": "Recursive Types",
     "group": "Advanced",
-    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html"
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "labels": {
+      "en": "Recursive Types",
+      "fr": "Types récursifs",
+      "ru": "Рекурсивные типы",
+      "zh": "递归类型"
+    }
   }
 ]
