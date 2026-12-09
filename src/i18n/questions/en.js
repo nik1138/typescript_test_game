@@ -1,119 +1,5295 @@
-// Sample question bank (8 questions). Replace it with your own content.
-//
-// Every question needs: id (unique), type ('theoretical' | 'practical'),
-// question, four options, correctIndex, explanation, docUrl and 1-3 topics
-// from topics.json. A game should ship at least 25 questions.
+// TypeScript questions (en), from the standalone question bank.
 export const questions = [
   {
-    id: 1,
-    type: 'theoretical',
-    question: 'Which value is returned by typeof null in JavaScript?',
-    options: ["'null'", "'undefined'", "'object'", "'boolean'"],
-    correctIndex: 2,
-    explanation:
-      "typeof null returns the string 'object'. It is a long-standing JavaScript quirk that cannot be fixed without breaking existing code.",
-    docUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof',
-    topics: ['fundamentals'],
-  },
-  {
-    id: 2,
-    type: 'theoretical',
-    question: 'What does Array.prototype.map return?',
-    options: [
-      'The original array, mutated in place',
-      'A new array with each element transformed',
-      'The first matching element',
-      'A boolean',
+    "id": 1,
+    "type": "theoretical",
+    "question": "What is a type annotation in TypeScript?",
+    "options": [
+      "A runtime check generated in the emitted JavaScript",
+      "A special keyword that renames a variable",
+      "A comment that TypeScript ignores during checking",
+      "An explicit type written after a colon in a declaration"
     ],
-    correctIndex: 1,
-    explanation:
-      'map builds a new array from the callback results and leaves the original array untouched. Use forEach when you only need side effects.',
-    docUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map',
-    topics: ['fundamentals'],
+    "correctIndex": 3,
+    "explanation": "A type annotation is written with a colon, such as let count: number, and tells the checker the intended type of a declaration. Annotations are erased from the emitted JavaScript.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "type-annotations",
+      "types"
+    ]
   },
   {
-    id: 3,
-    type: 'theoretical',
-    question: 'What does an async function always return?',
-    options: [
-      'The resolved value directly',
-      'A Promise',
-      'undefined',
-      'A callback',
+    "id": 2,
+    "type": "theoretical",
+    "question": "Which primitive type represents textual values such as \"hello\"?",
+    "options": [
+      "boolean",
+      "string",
+      "symbol",
+      "number"
     ],
-    correctIndex: 1,
-    explanation:
-      'An async function wraps its return value in a Promise. A thrown error becomes a rejected Promise, which is why callers can use await or .catch().',
-    docUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function',
-    topics: ['async'],
+    "correctIndex": 1,
+    "explanation": "The string primitive type covers textual values, whether written with quotes or produced by template expressions.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types"
+    ]
   },
   {
-    id: 4,
-    type: 'practical',
-    question: 'What is logged, in order, by this code?\nPromise.resolve(1).then((v) => console.log(v));\nconsole.log(2);',
-    options: ['1 then 2', '2 then 1', '1 then 1', '2 then 2'],
-    correctIndex: 1,
-    explanation:
-      'The then callback runs as a microtask after the current synchronous code, so 2 is logged first and the resolved 1 second.',
-    docUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then',
-    topics: ['async'],
-  },
-  {
-    id: 5,
-    type: 'practical',
-    question: 'Which file declares this project dependencies and npm scripts?',
-    options: ['vite.config.js', 'package.json', 'index.html', 'topics.json'],
-    correctIndex: 1,
-    explanation:
-      'package.json holds the dependency list and the dev/build/preview/test scripts. package-lock.json pins the exact installed versions.',
-    docUrl: 'https://docs.npmjs.com/cli/v10/configuring-npm/package-json',
-    topics: ['tooling'],
-  },
-  {
-    id: 6,
-    type: 'practical',
-    question: 'Which command runs the engine tests in this template?',
-    options: ['npm run build', 'npm test', 'npm run preview', 'npm run dev'],
-    correctIndex: 1,
-    explanation:
-      'npm test runs node --test, which executes src/game/engine.test.js with Node built-in test runner. npm run build only compiles the app.',
-    docUrl: 'https://nodejs.org/api/test.html',
-    topics: ['tooling'],
-  },
-  {
-    id: 7,
-    type: 'practical',
-    question: 'Which HTTP status code means the requested resource was not found?',
-    options: ['200', '301', '404', '500'],
-    correctIndex: 2,
-    explanation:
-      '404 Not Found means the server could not find the resource. 200 is success, 301 is a permanent redirect and 500 is a server error.',
-    docUrl: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404',
-    topics: ['fundamentals'],
-  },
-  {
-    id: 8,
-    type: 'theoretical',
-    question: 'What is package-lock.json for?',
-    options: [
-      'Storing UI translations',
-      'Pinning exact dependency versions for reproducible installs',
-      'Configuring the Vite dev server',
-      'Listing question topics',
+    "id": 3,
+    "type": "theoretical",
+    "question": "What does type inference mean in TypeScript?",
+    "options": [
+      "Types are checked only while the program runs",
+      "Every declaration must include a type annotation",
+      "The compiler derives a type without an explicit annotation",
+      "The compiler converts all values to any"
     ],
-    correctIndex: 1,
-    explanation:
-      'The lock file records the exact dependency tree, so npm ci installs the same versions everywhere. Never edit it by hand; let npm update it.',
-    docLinks: [
-      {
-        url: 'https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json',
-        label: 'package-lock.json',
-      },
-      {
-        url: 'https://docs.npmjs.com/cli/v10/configuring-npm/package-json',
-        label: 'package.json',
-      },
-    ],
-    topics: ['tooling'],
+    "correctIndex": 2,
+    "explanation": "TypeScript infers types from initializers, default values, and context when no annotation is present. Explicit annotations are still useful for clarity and contracts.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference"
+    ]
   },
+  {
+    "id": 4,
+    "type": "theoretical",
+    "question": "Which keyword declares a reusable alias for a type?",
+    "options": [
+      "type",
+      "declare",
+      "interface",
+      "enum"
+    ],
+    "correctIndex": 0,
+    "explanation": "The type keyword creates a name for any type expression, including primitives, unions, tuples, and object shapes.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "theoretical",
+    "question": "What does an interface primarily describe?",
+    "options": [
+      "The shape of an object, including its members",
+      "The order in which code executes",
+      "The contents of a compiled JavaScript file",
+      "The memory address of an object"
+    ],
+    "correctIndex": 0,
+    "explanation": "An interface declares the members and method signatures that a value must have. TypeScript uses structural typing to decide whether a value satisfies the interface.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "theoretical",
+    "question": "What is a union type?",
+    "options": [
+      "A type that is always inferred as any",
+      "A type that requires all listed types at once",
+      "A type whose value may be one of several listed types",
+      "A type that can only hold object values"
+    ],
+    "correctIndex": 2,
+    "explanation": "A union written with a vertical bar allows a value to belong to any one of the listed types. Narrowing is usually needed before using members specific to one branch.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "unions"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "theoretical",
+    "question": "What is an intersection type?",
+    "options": [
+      "A type that chooses one of several types",
+      "A type that removes all properties from an object",
+      "A type that can never be assigned a value",
+      "A type that combines the members of several types"
+    ],
+    "correctIndex": 3,
+    "explanation": "An intersection written with an ampersand requires a value to satisfy every constituent type at once, effectively combining their members.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "theoretical",
+    "question": "What is a literal type?",
+    "options": [
+      "A type generated by the JavaScript engine at runtime",
+      "A type that accepts any numeric value",
+      "A type that only applies to object properties",
+      "A type representing one exact value rather than a broad category"
+    ],
+    "correctIndex": 3,
+    "explanation": "Literal types such as 10, \"red\", or true represent exactly that value. They are often combined into unions to model a fixed set of allowed values.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "theoretical",
+    "question": "How does a const enum differ from a regular enum?",
+    "options": [
+      "A const enum is always declared inside a class",
+      "A const enum can only contain string members",
+      "A const enum cannot be used as a type",
+      "A const enum has no emitted runtime object and uses inlined values"
+    ],
+    "correctIndex": 3,
+    "explanation": "Regular enums emit a runtime object, while const enums are erased and member values are inlined at compile time when preserveConstEnums is off.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "theoretical",
+    "question": "Why is unknown considered safer than any for values from external sources?",
+    "options": [
+      "It permits arbitrary property access without checks",
+      "It requires narrowing or a type assertion before the value can be used",
+      "It only accepts class instances",
+      "It automatically converts values to strings"
+    ],
+    "correctIndex": 1,
+    "explanation": "unknown is the type-safe counterpart of any: it accepts any value but allows almost no operations until a check or assertion establishes a more specific type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "theoretical",
+    "question": "What does the never type represent?",
+    "options": [
+      "A value that has not been initialized yet",
+      "The absence of any possible value, often the return type of a function that always throws",
+      "Any value that is not a number",
+      "The same type as undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "never is the bottom type: no value can inhabit it. Functions that always throw or never return are inferred to return never, and it is useful for exhaustive checks.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "theoretical",
+    "question": "What does the function type (x: number) => string describe?",
+    "options": [
+      "A function taking a number and returning a string",
+      "A string variable holding a number",
+      "A class with a method named x",
+      "A function returning a number from a string argument"
+    ],
+    "correctIndex": 0,
+    "explanation": "A function type lists parameter types on the left of the arrow and the return type on the right, so this signature accepts a number and returns a string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "function-types"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "theoretical",
+    "question": "How is an optional parameter written in a function signature?",
+    "options": [
+      "With the optional keyword before the parameter",
+      "With a question mark after the parameter name",
+      "With an equals sign before the parameter name",
+      "With an asterisk before the parameter name"
+    ],
+    "correctIndex": 1,
+    "explanation": "A question mark after the name, as in title?: string, makes a parameter optional. Inside the function its type includes undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 14,
+    "type": "theoretical",
+    "question": "What does a rest parameter collect?",
+    "options": [
+      "The return value of a function",
+      "Properties of the this object",
+      "Only the first argument passed to a function",
+      "All remaining arguments into an array"
+    ],
+    "correctIndex": 3,
+    "explanation": "A parameter written with three dots, such as ...nums: number[], gathers any number of trailing arguments into an array.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters"
+    ]
+  },
+  {
+    "id": 15,
+    "type": "theoretical",
+    "question": "What are overload signatures in TypeScript?",
+    "options": [
+      "Several declarations of the same variable",
+      "Multiple call signatures followed by a single implementation signature",
+      "Functions that always return different values",
+      "Types that can only be used inside classes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Overloads give a function several accepted call shapes while keeping one implementation. The implementation signature is not visible to callers.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "theoretical",
+    "question": "What is a generic type parameter?",
+    "options": [
+      "A special annotation for global variables",
+      "A fixed type chosen by the compiler at runtime",
+      "A placeholder type supplied later by the caller",
+      "A parameter that can only hold objects"
+    ],
+    "correctIndex": 2,
+    "explanation": "A type parameter such as T in identity<T>(value: T) stands in for a concrete type chosen when the function is called, preserving relationships between inputs and outputs.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics"
+    ]
+  },
+  {
+    "id": 17,
+    "type": "theoretical",
+    "question": "What does a generic constraint do?",
+    "options": [
+      "Makes a type parameter optional",
+      "Prevents a generic from being used with interfaces",
+      "Restricts the types that may be supplied for a type parameter",
+      "Converts a type parameter to any"
+    ],
+    "correctIndex": 2,
+    "explanation": "A constraint written with extends, such as T extends { length: number }, requires type arguments to have certain members while retaining inference.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints"
+    ]
+  },
+  {
+    "id": 18,
+    "type": "theoretical",
+    "question": "What is the purpose of a this parameter in a function signature?",
+    "options": [
+      "It declares the expected type of the receiver without affecting runtime arguments",
+      "It binds the function to the global object",
+      "It changes the return type to void",
+      "It makes the function a class constructor"
+    ],
+    "correctIndex": 0,
+    "explanation": "A leading this parameter documents the type of the object on which a function may be called. It is removed from the emitted JavaScript and is not an actual argument.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "this-parameter"
+    ]
+  },
+  {
+    "id": 19,
+    "type": "theoretical",
+    "question": "Which statement best describes a callback?",
+    "options": [
+      "A special kind of interface declared in a class",
+      "A function passed to another function to be invoked later",
+      "A type that cannot hold functions",
+      "A method that always runs before construction"
+    ],
+    "correctIndex": 1,
+    "explanation": "Callbacks are functions supplied as arguments so that the receiving code can notify the caller or customize behavior, as with array methods such as map.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks"
+    ]
+  },
+  {
+    "id": 20,
+    "type": "theoretical",
+    "question": "What does excess property checking do?",
+    "options": [
+      "Removes extra properties from every object at runtime",
+      "Reports properties in an object literal that are not declared in the target type",
+      "Allows any object to be assigned to any interface",
+      "Adds missing properties with null values"
+    ],
+    "correctIndex": 1,
+    "explanation": "When a fresh object literal is assigned to a typed target, TypeScript reports unknown properties. This check catches typos that structural typing alone would allow.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types"
+    ]
+  },
+  {
+    "id": 21,
+    "type": "theoretical",
+    "question": "What is an index signature?",
+    "options": [
+      "A declaration such as [key: string]: number describing dynamic property names",
+      "A declaration that only applies to array lengths",
+      "A keyword that makes every property private",
+      "A signature that lists function parameters by position"
+    ],
+    "correctIndex": 0,
+    "explanation": "An index signature states the type shared by all properties with keys of a given kind, which is useful for dictionaries whose keys are not known in advance.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 22,
+    "type": "theoretical",
+    "question": "What does a mapped type do?",
+    "options": [
+      "Creates a new type by transforming the properties of an existing type",
+      "Maps values to memory addresses",
+      "Converts a class into a function",
+      "Sorts the properties of an object at runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mapped types iterate over a union of keys, usually obtained with keyof, to produce a new object type with modified optionality, mutability, or value types.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 23,
+    "type": "theoretical",
+    "question": "What does the utility type Partial<T> produce?",
+    "options": [
+      "A type where every property of T is optional",
+      "A type containing only readonly properties of T",
+      "A type that removes all properties of T",
+      "A type where every property of T is required"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partial<T> makes all properties of T optional, which is useful for update payloads where only a subset of fields is supplied.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types"
+    ]
+  },
+  {
+    "id": 24,
+    "type": "theoretical",
+    "question": "How does a conditional type choose its result?",
+    "options": [
+      "By counting the properties of an object at runtime",
+      "By checking the length of a string literal at runtime",
+      "By comparing variable names alphabetically",
+      "By testing an assignability relationship in a extends b form"
+    ],
+    "correctIndex": 3,
+    "explanation": "A conditional type follows T extends U ? X : Y and selects a branch based on whether the check type is assignable to the extends type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 25,
+    "type": "theoretical",
+    "question": "What is a template literal type?",
+    "options": [
+      "A type that can only be used inside class templates",
+      "A string type pattern built from literal parts and type placeholders",
+      "A type that always evaluates to boolean",
+      "A runtime template engine configuration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Template literal types build string literal unions from text and inserted types, for example turning unions of names into event name strings.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types"
+    ]
+  },
+  {
+    "id": 26,
+    "type": "theoretical",
+    "question": "What does keyof produce when applied to an object type?",
+    "options": [
+      "An array of the object values",
+      "A union of its property keys",
+      "The number of properties as a numeric literal",
+      "A type containing only method names"
+    ],
+    "correctIndex": 1,
+    "explanation": "keyof yields a union of the property names of a type, which is often used with indexed access types and mapped types.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof"
+    ]
+  },
+  {
+    "id": 27,
+    "type": "theoretical",
+    "question": "What does typeof do when used in a type position?",
+    "options": [
+      "Converts a type into its JavaScript equivalent",
+      "Checks the runtime type of a value and returns a string",
+      "Produces the type of a referenced value or declaration",
+      "Creates a new object at compile time"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a type annotation, typeof references the type of an existing value, which lets you reuse inferred types without writing them manually.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof"
+    ]
+  },
+  {
+    "id": 28,
+    "type": "theoretical",
+    "question": "What does the satisfies operator provide?",
+    "options": [
+      "It suppresses all type errors in a file",
+      "It declares a variable without a value",
+      "It changes a value at runtime to match a type",
+      "It checks an expression against a type while keeping the precise inferred type"
+    ],
+    "correctIndex": 3,
+    "explanation": "satisfies validates that an expression fits a target type without widening the expression type, so literal information remains available.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies"
+    ]
+  },
+  {
+    "id": 29,
+    "type": "theoretical",
+    "question": "What is narrowing in TypeScript?",
+    "options": [
+      "Deleting unused properties from a type",
+      "Converting all types to union types",
+      "Increasing the number of allowed values for a variable",
+      "Reducing a broad type to a more specific type through control flow"
+    ],
+    "correctIndex": 3,
+    "explanation": "Control flow analysis narrows a variable after checks such as typeof, truthiness tests, or discriminant comparisons, enabling type specific operations.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing"
+    ]
+  },
+  {
+    "id": 30,
+    "type": "theoretical",
+    "question": "What is a type guard?",
+    "options": [
+      "An annotation that disables checking for one line",
+      "An expression or function whose check narrows a value to a more specific type",
+      "A compiler flag that removes all unions",
+      "A decorator applied to a function parameter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Type guards include typeof checks and user defined predicates whose return type uses x is T, telling the compiler which branch of a union is active.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards"
+    ]
+  },
+  {
+    "id": 31,
+    "type": "theoretical",
+    "question": "What makes a union a discriminated union?",
+    "options": [
+      "Every member is declared in a separate module",
+      "Every member has exactly the same properties",
+      "Members share a common literal property used to distinguish them",
+      "The union contains only primitive types"
+    ],
+    "correctIndex": 2,
+    "explanation": "A shared discriminant such as kind with literal values lets control flow narrow the union safely by comparing that property.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions"
+    ]
+  },
+  {
+    "id": 32,
+    "type": "theoretical",
+    "question": "What does the private access modifier allow?",
+    "options": [
+      "Access from any code in the same file",
+      "Access only from within the declaring class",
+      "Access only from subclasses",
+      "Access only after the object is frozen"
+    ],
+    "correctIndex": 1,
+    "explanation": "A private member can be used only inside its declaring class. TypeScript reports an error when code outside tries to read or write it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 33,
+    "type": "theoretical",
+    "question": "Which statement about abstract classes is correct?",
+    "options": [
+      "They can be instantiated directly",
+      "They cannot have constructors",
+      "They may declare abstract members that derived classes must implement",
+      "They can only contain static members"
+    ],
+    "correctIndex": 2,
+    "explanation": "An abstract class cannot be instantiated and may declare abstract methods or properties that concrete subclasses are required to implement.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes"
+    ]
+  },
+  {
+    "id": 34,
+    "type": "theoretical",
+    "question": "What is a TypeScript module?",
+    "options": [
+      "A namespace that cannot be imported",
+      "A compiled output folder",
+      "A block of code that shares globals with the whole page",
+      "A file with its own scope that can import and export values and types"
+    ],
+    "correctIndex": 3,
+    "explanation": "A module has its own scope and declares dependencies with import and export. Modules do not add names to the global scope.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 35,
+    "type": "theoretical",
+    "question": "What is a declaration file?",
+    "options": [
+      "A file with a d.ts extension describing types without runtime code",
+      "A file containing only compiled JavaScript",
+      "A file that lists compiler errors",
+      "A file that defines CSS classes for a page"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declaration files describe the shape of existing JavaScript libraries or modules so TypeScript can check their use without emitting runtime code.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 36,
+    "type": "theoretical",
+    "question": "What is a namespace in TypeScript?",
+    "options": [
+      "A folder containing only tests",
+      "A named scope that groups related declarations and can be merged",
+      "An alternative name for a generic parameter",
+      "A keyword that disables type checking"
+    ],
+    "correctIndex": 1,
+    "explanation": "Namespaces place declarations inside a named container and can be split across files and merged, though modules are preferred for most modern code.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 37,
+    "type": "theoretical",
+    "question": "What does enabling strict mode do?",
+    "options": [
+      "Disables declaration emit",
+      "Turns all code into JavaScript automatically",
+      "Enables a family of stricter checks including noImplicitAny and strictNullChecks",
+      "Removes all type annotations from a project"
+    ],
+    "correctIndex": 2,
+    "explanation": "The strict flag turns on a group of related compiler checks that catch more errors, and individual options can still be overridden.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 38,
+    "type": "theoretical",
+    "question": "What is the role of tsconfig.json?",
+    "options": [
+      "It configures compiler options, included files, and project references",
+      "It lists all installed packages",
+      "It defines TypeScript syntax highlighting",
+      "It stores compiled output at runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "tsconfig.json marks a project root and tells the compiler which files to include and which options to apply.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 39,
+    "type": "theoretical",
+    "question": "What does declaration emit produce?",
+    "options": [
+      "Source maps for debugging",
+      "d.ts files describing the public types of a project",
+      "A list of unused variables",
+      "Only minified JavaScript"
+    ],
+    "correctIndex": 1,
+    "explanation": "With declaration enabled, the compiler emits d.ts files alongside JavaScript so consumers can type check against the library without reading its source.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit"
+    ]
+  },
+  {
+    "id": 40,
+    "type": "theoretical",
+    "question": "What is the purpose of project references?",
+    "options": [
+      "They let projects depend on one another with incremental builds and clean boundaries",
+      "They disable type checking between projects",
+      "They automatically publish packages",
+      "They merge all projects into one output file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Project references express build dependencies so the compiler can build only what changed and use the emitted declarations of referenced projects.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references"
+    ]
+  },
+  {
+    "id": 41,
+    "type": "theoretical",
+    "question": "What does the noImplicitAny option report?",
+    "options": [
+      "Declarations whose type the compiler cannot infer and that would become any",
+      "All unused imports",
+      "All functions without a return statement",
+      "Every explicit any annotation"
+    ],
+    "correctIndex": 0,
+    "explanation": "noImplicitAny produces an error when a variable or parameter would silently have type any because no type information is available.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 42,
+    "type": "theoretical",
+    "question": "What is a decorator in TypeScript?",
+    "options": [
+      "A compiler flag that renames files",
+      "A comment recognized by the compiler",
+      "A special function applied to a class or member to observe or modify it",
+      "A type that accepts only class values"
+    ],
+    "correctIndex": 2,
+    "explanation": "Decorators are applied with an @ expression to classes and their members and can attach metadata or replace declarations, subject to the configured decorator standard.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts"
+    ]
+  },
+  {
+    "id": 43,
+    "type": "theoretical",
+    "question": "What type is inferred for let x = 0, and why?",
+    "options": [
+      "any, because no annotation is present",
+      "undefined, because there is no return value",
+      "0, because let preserves literal types",
+      "number, because let bindings with mutable values widen to the primitive type"
+    ],
+    "correctIndex": 3,
+    "explanation": "A mutable let binding initialized with 0 is widened to number, while a const binding would preserve the literal type 0.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "types"
+    ]
+  },
+  {
+    "id": 44,
+    "type": "theoretical",
+    "question": "What does the readonly modifier on a property do?",
+    "options": [
+      "Allows only string values",
+      "Makes the property invisible to other modules",
+      "Prevents assignment to the property after initialization",
+      "Deletes the property in emitted JavaScript"
+    ],
+    "correctIndex": 2,
+    "explanation": "readonly allows a property to be set during initialization but reports later assignments, giving shallow immutability for that property.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types"
+    ]
+  },
+  {
+    "id": 45,
+    "type": "theoretical",
+    "question": "What must happen before a value of type unknown can be used as a string?",
+    "options": [
+      "The value must be placed in a class",
+      "The compiler option allowUnknown must be enabled",
+      "Nothing, since unknown is assignable to string",
+      "The value must be narrowed by a check or asserted to string"
+    ],
+    "correctIndex": 3,
+    "explanation": "A typeof check or a type assertion establishes a string type, after which string operations are allowed. Direct use of unknown members is an error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 46,
+    "type": "theoretical",
+    "question": "Which statement describes a tuple type?",
+    "options": [
+      "An array whose length and element types at each position are fixed",
+      "An object with only numeric keys",
+      "A type that can hold any number of values of any type",
+      "A function with no parameters"
+    ],
+    "correctIndex": 0,
+    "explanation": "A tuple such as [string, number] describes an array with a known length and position specific element types.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types"
+    ]
+  },
+  {
+    "id": 47,
+    "type": "theoretical",
+    "question": "What values does Array<string> accept?",
+    "options": [
+      "Any object with a length property",
+      "Only arrays declared with the const keyword",
+      "Only a single string",
+      "An array whose elements are strings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Array<string> is the generic form of string[] and describes an array whose elements all have type string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types"
+    ]
+  },
+  {
+    "id": 48,
+    "type": "theoretical",
+    "question": "How does TypeScript determine the return type of a function with no return annotation?",
+    "options": [
+      "It infers a type from the values returned by the function body",
+      "It uses the type of the first parameter",
+      "It always uses void",
+      "It always uses any"
+    ],
+    "correctIndex": 0,
+    "explanation": "Return type inference combines the types of all return expressions, so a function returning numbers is inferred to return number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference"
+    ]
+  },
+  {
+    "id": 49,
+    "type": "theoretical",
+    "question": "What does as const do when applied to a value?",
+    "options": [
+      "Converts the value to a string at runtime",
+      "Makes the expression deeply readonly and preserves literal types",
+      "Disables all checking for that expression",
+      "Marks the value as optional"
+    ],
+    "correctIndex": 1,
+    "explanation": "A const assertion narrows inferred literal types and makes arrays and objects readonly, which is useful for fixed configuration values.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals"
+    ]
+  },
+  {
+    "id": 50,
+    "type": "theoretical",
+    "question": "What does structural typing mean in TypeScript?",
+    "options": [
+      "Types are compatible when their members match, regardless of how they were declared",
+      "Only classes can be assigned to interfaces",
+      "The compiler compares variable names before types",
+      "Types are compatible only when they share a declared name"
+    ],
+    "correctIndex": 0,
+    "explanation": "TypeScript compares the shape of types rather than their names, so an object literal with the required members satisfies an interface without explicitly implementing it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "types"
+    ]
+  },
+  {
+    "id": 51,
+    "type": "practical",
+    "question": "What is the inferred type of x in this code?\\nconst x = 42;",
+    "options": [
+      "unknown",
+      "number",
+      "42",
+      "any"
+    ],
+    "correctIndex": 2,
+    "explanation": "A const binding initialized with a numeric literal keeps the literal type 42 instead of widening to number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "literals"
+    ]
+  },
+  {
+    "id": 52,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\nlet y = \"hello\";\\ny = 5;",
+    "options": [
+      "It compiles because y is inferred as any",
+      "It compiles because y is widened to unknown",
+      "An error, because number is not assignable to the inferred type string",
+      "An error, because let variables cannot be reassigned"
+    ],
+    "correctIndex": 2,
+    "explanation": "The initializer infers string for y, so assigning the number 5 is rejected even without an explicit annotation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types",
+      "type-annotations"
+    ]
+  },
+  {
+    "id": 53,
+    "type": "practical",
+    "question": "What is the inferred return type of add?\\nfunction add(a: number, b: number) {\\n  return a + b;\\n}",
+    "options": [
+      "string",
+      "number",
+      "void",
+      "any"
+    ],
+    "correctIndex": 1,
+    "explanation": "The body returns the sum of two numbers, so the compiler infers a return type of number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "function-types"
+    ]
+  },
+  {
+    "id": 54,
+    "type": "practical",
+    "question": "Does this code compile?\\ninterface Person {\\n  name: string;\\n  age?: number;\\n}\\nconst p: Person = { name: \"Ada\" };",
+    "options": [
+      "No, because age is required",
+      "Yes, because age is optional and may be omitted",
+      "No, because interfaces require readonly fields",
+      "Yes, but only outside strict mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "An optional property may be absent, so an object containing only name satisfies Person.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 55,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ntype ID = string | number;\\nconst id: ID = true;",
+    "options": [
+      "An error, because boolean is not in the ID union",
+      "An error, because type aliases cannot describe unions",
+      "It compiles because boolean is assignable to number",
+      "It compiles because unions accept any primitive"
+    ],
+    "correctIndex": 0,
+    "explanation": "ID permits only string and number values, so assigning the boolean true is a type error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "type-aliases",
+      "unions"
+    ]
+  },
+  {
+    "id": 56,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\nconst t: [string, number] = [\"a\", 1];\\nt[0] = 2;",
+    "options": [
+      "An error, because index 0 must be a string",
+      "An error, because tuples are readonly by default",
+      "It compiles because tuple elements are all any",
+      "It compiles only with strict mode off"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first tuple slot is declared as string, so assigning a number there is rejected. Tuples are mutable unless declared readonly.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types"
+    ]
+  },
+  {
+    "id": 57,
+    "type": "practical",
+    "question": "What is the runtime value of c?\\nenum Color { Red, Green }\\nconst c: Color = Color.Green;",
+    "options": [
+      "0",
+      "1",
+      "\"Green\"",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Numeric enums start at 0 by default, so Red is 0 and Green is 1 at runtime.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums"
+    ]
+  },
+  {
+    "id": 58,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\nlet value: unknown = \"text\";\\nvalue.toUpperCase();",
+    "options": [
+      "An error, because the value must be narrowed before calling a method",
+      "An error, because unknown cannot hold a string",
+      "It compiles because unknown allows any operation",
+      "It compiles and prints TEXT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Values of type unknown cannot be used directly; a typeof check or assertion is required before calling string methods.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 59,
+    "type": "practical",
+    "question": "What is the inferred return type of fail?\\nfunction fail(): never {\\n  throw new Error(\"stop\");\\n}",
+    "options": [
+      "Error",
+      "any",
+      "void",
+      "never"
+    ],
+    "correctIndex": 3,
+    "explanation": "A function that always throws has no reachable return, which is represented by the never type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "function-types"
+    ]
+  },
+  {
+    "id": 60,
+    "type": "practical",
+    "question": "Which type is inferred for f?\\nconst f: (n: number) => string = (n) => n.toFixed(1);",
+    "options": [
+      "(n: number) => number",
+      "(n: number) => string",
+      "(n: string) => string",
+      "any"
+    ],
+    "correctIndex": 1,
+    "explanation": "The annotation gives f the function type taking a number and returning string, and toFixed(1) returns a string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "function-types"
+    ]
+  },
+  {
+    "id": 61,
+    "type": "practical",
+    "question": "What is the type of title inside greet?\\nfunction greet(name: string, title?: string) {\\n  return title + \" \" + name;\\n}",
+    "options": [
+      "string",
+      "string | undefined",
+      "undefined",
+      "any"
+    ],
+    "correctIndex": 1,
+    "explanation": "An optional parameter has type string | undefined inside the body, since callers may omit it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 62,
+    "type": "practical",
+    "question": "What value does sum return?\\nfunction sum(...nums: number[]) {\\n  return nums.reduce((a, b) => a + b, 0);\\n}\\nsum(1, 2, 3);",
+    "options": [
+      "6",
+      "NaN",
+      "1",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "The rest parameter collects the arguments into [1, 2, 3], and reduce with seed 0 produces the sum 6.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters"
+    ]
+  },
+  {
+    "id": 63,
+    "type": "practical",
+    "question": "What happens at the last line?\\nfunction pick(x: string): string;\\nfunction pick(x: number): number;\\nfunction pick(x: any) { return x; }\\npick(true);",
+    "options": [
+      "An error, because no overload accepts a boolean",
+      "It returns undefined",
+      "An error, because overload implementations are not allowed",
+      "It returns true because the implementation accepts any"
+    ],
+    "correctIndex": 0,
+    "explanation": "Callers can see only the two overload signatures, and neither accepts a boolean, so the call is rejected.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads"
+    ]
+  },
+  {
+    "id": 64,
+    "type": "practical",
+    "question": "What is the inferred type of n?\\nfunction identity<T>(value: T): T {\\n  return value;\\n}\\nconst n = identity(5);",
+    "options": [
+      "unknown",
+      "T",
+      "any",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "The type argument T is inferred as number from the argument, and identity returns that same type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "inference"
+    ]
+  },
+  {
+    "id": 65,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\nfunction len<T extends { length: number }>(x: T) {\\n  return x.length;\\n}\\nlen(3);",
+    "options": [
+      "An error, because generic constraints require classes",
+      "It compiles and returns 0",
+      "An error, because number does not satisfy the constraint",
+      "It compiles because T is inferred as any"
+    ],
+    "correctIndex": 2,
+    "explanation": "The constraint requires a length property, which a number does not have, so the call fails type checking.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "generics"
+    ]
+  },
+  {
+    "id": 66,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ntype A = { id: number };\\ntype B = A & { name: string };\\nconst b: B = { id: 1 };",
+    "options": [
+      "It compiles because intersections make properties optional",
+      "It compiles because name is inherited from A",
+      "An error, because the name property is missing",
+      "An error, because type aliases cannot use intersections"
+    ],
+    "correctIndex": 2,
+    "explanation": "An intersection requires all members of both types, so B needs both id and name.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 67,
+    "type": "practical",
+    "question": "What is the inferred type of K?\\nconst obj = { kind: \"circle\" as const, r: 2 };\\ntype K = typeof obj.kind;",
+    "options": [
+      "number",
+      "unknown",
+      "string",
+      "\"circle\""
+    ],
+    "correctIndex": 3,
+    "explanation": "The const assertion preserves the literal type of the property, so typeof obj.kind is the literal type \"circle\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "literals"
+    ]
+  },
+  {
+    "id": 68,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ntype Keys = keyof { a: number; b: string };\\nconst k: Keys = \"c\";",
+    "options": [
+      "It compiles only with strict mode off",
+      "An error, because Keys is \"a\" | \"b\"",
+      "An error, because keyof requires an interface",
+      "It compiles because keys are strings"
+    ],
+    "correctIndex": 1,
+    "explanation": "keyof produces the union \"a\" | \"b\", so the string \"c\" is not assignable to Keys.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof"
+    ]
+  },
+  {
+    "id": 69,
+    "type": "practical",
+    "question": "What is the inferred type of config?\\nconst config = { url: \"/\" } satisfies { url: string };",
+    "options": [
+      "{ url: string }",
+      "unknown",
+      "any",
+      "{ url: \"/\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "satisfies checks the constraint but keeps the precise inferred type, which here has the literal property type \"/\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies"
+    ]
+  },
+  {
+    "id": 70,
+    "type": "practical",
+    "question": "What is the type of x inside the if branch?\\nfunction isString(x: unknown): x is string {\\n  return typeof x === \"string\";\\n}\\nif (isString(value)) { value.toUpperCase(); }",
+    "options": [
+      "string",
+      "any",
+      "never",
+      "unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "The predicate x is string tells the compiler that the guarded value is string inside the true branch, so string methods are allowed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 71,
+    "type": "practical",
+    "question": "Which property allows narrowing in this code?\\ntype Shape =\\n  { kind: \"circle\"; r: number } |\\n  { kind: \"square\"; s: number };\\nfunction area(sh: Shape) {\\n  if (sh.kind === \"circle\") return sh.r;\\n  return sh.s;\\n}",
+    "options": [
+      "r",
+      "s",
+      "kind",
+      "area"
+    ],
+    "correctIndex": 2,
+    "explanation": "kind is the discriminant: its literal values distinguish the union members, so checking it narrows sh in each branch.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 72,
+    "type": "practical",
+    "question": "What is the type of x after the typeof check?\\ntype NumOrStr = number | string;\\nfunction f(x: NumOrStr) {\\n  if (typeof x === \"number\") return x.toFixed(1);\\n  return x;\\n}",
+    "options": [
+      "string",
+      "unknown",
+      "NumOrStr",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inside the true branch, the typeof guard narrows x from number | string to number, allowing toFixed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 73,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ntype Read = Readonly<{ a: number }>;\\nconst r: Read = { a: 1 };\\nr.a = 2;",
+    "options": [
+      "It compiles only in strict mode",
+      "An error, because a is readonly",
+      "An error, because Readonly removes properties",
+      "It compiles and r.a becomes 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Readonly marks every property as readonly, so assigning to r.a after initialization is rejected.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types"
+    ]
+  },
+  {
+    "id": 74,
+    "type": "practical",
+    "question": "What happens with strictNullChecks enabled?\\ntype Maybe = string | undefined;\\nfunction f(x: Maybe) {\\n  return x.length;\\n}",
+    "options": [
+      "An error, because x may be undefined",
+      "It compiles because undefined is ignored",
+      "An error, because unions cannot contain undefined",
+      "It compiles and returns the length"
+    ],
+    "correctIndex": 0,
+    "explanation": "With strictNullChecks on, undefined remains in the union and must be excluded before accessing length.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "unions"
+    ]
+  },
+  {
+    "id": 75,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ntype Pair<T> = { first: T; second: T };\\nconst p: Pair<string> = { first: \"a\", second: 1 };",
+    "options": [
+      "It compiles because 1 is assignable to string",
+      "An error, because second must be a string",
+      "An error, because generic type aliases need two parameters",
+      "It compiles because T can differ per property"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both properties of Pair<string> use the same type argument, so the numeric value for second is invalid.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 76,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ntype Flags = \"on\" | \"off\";\\nfunction set(f: Flags) {}\\nset(\"maybe\");",
+    "options": [
+      "It compiles because all strings are valid",
+      "An error, because \"maybe\" is not one of the literal members",
+      "It compiles because Flags is a string alias",
+      "An error, because functions cannot have union parameters"
+    ],
+    "correctIndex": 1,
+    "explanation": "The parameter accepts only the literal types \"on\" and \"off\", so an arbitrary string is rejected.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "unions"
+    ]
+  },
+  {
+    "id": 77,
+    "type": "practical",
+    "question": "What is the value of scores.b?\\nconst scores: { [key: string]: number } = { a: 1 };\\nscores.b = 2;",
+    "options": [
+      "undefined",
+      "0",
+      "2",
+      "NaN"
+    ],
+    "correctIndex": 2,
+    "explanation": "The index signature permits assigning the number 2 under key b, so reading scores.b yields 2.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 78,
+    "type": "practical",
+    "question": "What happens at the last line?\\nclass C {\\n  private x = 1;\\n}\\nnew C().x;",
+    "options": [
+      "It returns 1",
+      "It returns undefined",
+      "An error, because x is private",
+      "An error, because fields need annotations"
+    ],
+    "correctIndex": 2,
+    "explanation": "A private member is accessible only inside the declaring class, so reading it from an instance outside is an error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 79,
+    "type": "practical",
+    "question": "What happens at the last line?\\nabstract class Shape {\\n  abstract area(): number;\\n}\\nnew Shape();",
+    "options": [
+      "An error, because abstract classes cannot be instantiated",
+      "An error, because area has no body and no return type",
+      "It creates an instance of Shape",
+      "It returns 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Abstract classes are meant to be extended, and direct construction is a compile error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "classes"
+    ]
+  },
+  {
+    "id": 80,
+    "type": "practical",
+    "question": "What is the inferred type of R?\\ntype Result<T> = T extends string ? \"text\" : \"other\";\\ntype R = Result<number>;",
+    "options": [
+      "string",
+      "boolean",
+      "\"text\"",
+      "\"other\""
+    ],
+    "correctIndex": 3,
+    "explanation": "number is not assignable to string, so the conditional type selects the false branch \"other\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 81,
+    "type": "practical",
+    "question": "What value does f return?\\nfunction f(x: number = 0) {\\n  return x;\\n}\\nf();",
+    "options": [
+      "0",
+      "NaN",
+      "null",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "A parameter default supplies 0 when the argument is omitted, so the function returns 0.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 82,
+    "type": "practical",
+    "question": "What is the inferred type of T?\\nconst arr = [1, \"two\"] as const;\\ntype T = (typeof arr)[1];",
+    "options": [
+      "number",
+      "1 | \"two\"",
+      "string",
+      "\"two\""
+    ],
+    "correctIndex": 3,
+    "explanation": "The const assertion makes the tuple element types literal, and indexed access at position 1 yields \"two\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "literals",
+      "typeof"
+    ]
+  },
+  {
+    "id": 83,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ninterface Box<T> { value: T }\\nconst b: Box<number> = { value: \"x\" };",
+    "options": [
+      "It compiles because T is optional",
+      "An error, because value must be a number",
+      "An error, because interfaces cannot be generic",
+      "It compiles because interfaces accept any value"
+    ],
+    "correctIndex": 1,
+    "explanation": "The type argument number makes value a number, so the string literal is invalid.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "generics"
+    ]
+  },
+  {
+    "id": 84,
+    "type": "practical",
+    "question": "What does the compiler report for this code?\\nlet a: any = 5;\\na.foo.bar;",
+    "options": [
+      "An error, because variables with any must be initialized as objects",
+      "An error, because number has no foo property",
+      "An error, because any cannot be dereferenced",
+      "No compile error, but the code may fail at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "The any type suppresses checking for property access, so the compiler accepts the expression even though it can throw at runtime.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 85,
+    "type": "practical",
+    "question": "What value does f(1, 2, 3) return?\\ntype Fn = (...args: number[]) => number;\\nconst f: Fn = (...args) => args.length;\\nf(1, 2, 3);",
+    "options": [
+      "3",
+      "6",
+      "1",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "The rest parameter collects three arguments, and the function returns the array length 3.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 86,
+    "type": "practical",
+    "question": "What is the inferred type of r?\\nfunction f(x: string): number;\\nfunction f(x: number): string;\\nfunction f(x: any) { return x; }\\nconst r = f(1);",
+    "options": [
+      "unknown",
+      "number",
+      "string",
+      "any"
+    ],
+    "correctIndex": 2,
+    "explanation": "The numeric argument selects the second overload signature, whose declared return type is string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads"
+    ]
+  },
+  {
+    "id": 87,
+    "type": "practical",
+    "question": "What is the value of s.size?\\nconst s = new Set([1, 2, 2]);\\ns.size;",
+    "options": [
+      "3",
+      "undefined",
+      "1",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Set keeps unique values, so the duplicate 2 is stored once and size is 2.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types"
+    ]
+  },
+  {
+    "id": 88,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\nenum E { A = \"a\", B = \"b\" }\\nconst v: E = \"a\";",
+    "options": [
+      "It compiles only when strict mode is disabled",
+      "It compiles because \"a\" is a member value",
+      "An error, because a string literal is not assignable to the enum type",
+      "An error, because string enums cannot exist"
+    ],
+    "correctIndex": 2,
+    "explanation": "String enum types require a member such as E.A; a raw string literal is not assignable to E.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "literals"
+    ]
+  },
+  {
+    "id": 89,
+    "type": "practical",
+    "question": "What is the inferred type of m.x?\\ntype M = { [K in \"x\" | \"y\"]?: number };\\nconst m: M = {};",
+    "options": [
+      "any",
+      "never",
+      "number",
+      "number | undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "The mapped type makes both properties optional, so reading m.x has type number | undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 90,
+    "type": "practical",
+    "question": "Which statement about this code is true?\\nfunction assertString(x: unknown): asserts x is string {\\n  if (typeof x !== \"string\") throw new Error(\"bad\");\\n}\\nlet v: unknown = \"ok\";\\nassertString(v);\\nv.toUpperCase();",
+    "options": [
+      "v remains unknown after the call",
+      "The call to toUpperCase is a type error",
+      "v is narrowed to string after the assertion call",
+      "The assertion function returns a boolean"
+    ],
+    "correctIndex": 2,
+    "explanation": "An assertion function with asserts x is string narrows the argument in the calling scope once the call completes.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 91,
+    "type": "practical",
+    "question": "Does this declaration compile?\\ntype Json = string | number | { [key: string]: Json };\\nconst j: Json = { a: 1 };",
+    "options": [
+      "No, because aliases cannot refer to themselves",
+      "No, because index signatures cannot hold aliases",
+      "Yes, because recursive type aliases are allowed",
+      "Yes, but only inside an interface"
+    ],
+    "correctIndex": 2,
+    "explanation": "A type alias may refer to itself, which permits recursive shapes like JSON trees.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 92,
+    "type": "practical",
+    "question": "What is the inferred type of v?\\nfunction g<T>(arr: T[]): T {\\n  return arr[0];\\n}\\nconst v = g([1, 2]);",
+    "options": [
+      "number",
+      "number[]",
+      "unknown",
+      "any"
+    ],
+    "correctIndex": 0,
+    "explanation": "The argument infers T as number from the element type of the array, and the declared return type is T.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics"
+    ]
+  },
+  {
+    "id": 93,
+    "type": "practical",
+    "question": "What is the inferred type of V?\\nconst o = { a: 1, b: \"x\" };\\ntype V = (typeof o)[keyof typeof o];",
+    "options": [
+      "number",
+      "string",
+      "number | string",
+      "\"a\" | \"b\""
+    ],
+    "correctIndex": 2,
+    "explanation": "keyof typeof o gives the keys, and indexing by those keys produces the union of the property types, number | string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "typeof"
+    ]
+  },
+  {
+    "id": 94,
+    "type": "practical",
+    "question": "What is the inferred type of m?\\nlet n: number | null = null;\\nn = 1;\\nconst m = n!;",
+    "options": [
+      "number | null",
+      "null",
+      "any",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "The non-null assertion removes null and undefined from the type, so m has type number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing"
+    ]
+  },
+  {
+    "id": 95,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\ninterface A { x: number }\\ninterface B { y: string }\\nconst c: A & B = { x: 1 };",
+    "options": [
+      "It compiles because B is unused",
+      "An error, because interfaces cannot be intersected",
+      "It compiles because intersections are optional",
+      "An error, because the y property is missing"
+    ],
+    "correctIndex": 3,
+    "explanation": "The intersection A & B requires both x and y, and y is absent from the object literal.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 96,
+    "type": "practical",
+    "question": "What value does cbf return?\\nfunction cbf(cb: (n: number) => number) {\\n  return cb(2);\\n}\\ncbf((n) => n * 3);",
+    "options": [
+      "3",
+      "6",
+      "undefined",
+      "2"
+    ],
+    "correctIndex": 1,
+    "explanation": "The callback receives 2 and returns 2 * 3, so cbf returns 6.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "function-types"
+    ]
+  },
+  {
+    "id": 97,
+    "type": "practical",
+    "question": "What happens at runtime?\\nconst obj: Record<string, number> = { a: 1 };\\nobj.b.toFixed(1);",
+    "options": [
+      "It prints \"undefined\"",
+      "It returns 0",
+      "It throws a TypeError because obj.b is undefined",
+      "It throws a compile error because b is not declared"
+    ],
+    "correctIndex": 2,
+    "explanation": "Record allows any string key, so the compiler accepts obj.b, but the missing property is undefined at runtime and has no toFixed method.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 98,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\\nlet x = \"a\" as const;\\nx = \"b\";",
+    "options": [
+      "It compiles only in strict mode",
+      "An error, because as const is invalid on variables",
+      "It compiles because x widens to string",
+      "An error, because x has the literal type \"a\""
+    ],
+    "correctIndex": 3,
+    "explanation": "The const assertion gives x the literal type \"a\", so assigning another string literal is rejected.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals"
+    ]
+  },
+  {
+    "id": 99,
+    "type": "practical",
+    "question": "What does o.f() return?\\nfunction f(this: { n: number }) {\\n  return this.n;\\n}\\nconst o = { n: 3, f };\\no.f();",
+    "options": [
+      "undefined",
+      "0",
+      "3",
+      "An error, because this is not an argument"
+    ],
+    "correctIndex": 2,
+    "explanation": "The this parameter describes the receiver type and is erased at runtime, so calling o.f returns this.n, which is 3.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "this-parameter",
+      "function-types"
+    ]
+  },
+  {
+    "id": 100,
+    "type": "practical",
+    "question": "What is the inferred type of S?\\ntype S = Exclude<\"a\" | \"b\" | \"c\", \"b\">;",
+    "options": [
+      "string",
+      "never",
+      "\"a\" | \"c\"",
+      "\"b\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Exclude removes union members assignable to the second type argument, leaving \"a\" | \"c\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 101,
+    "type": "theoretical",
+    "question": "What does a constraint of the form K extends keyof T require of K?",
+    "options": [
+      "K must be a number",
+      "K must be a supertype of T",
+      "K must be one of the property keys of T",
+      "K must be a value stored in T"
+    ],
+    "correctIndex": 2,
+    "explanation": "The keyof operator produces the union of property keys of T, and extends restricts K to that union. This is commonly used to make indexed access type safe.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "keyof"
+    ]
+  },
+  {
+    "id": 102,
+    "type": "theoretical",
+    "question": "Which function parameter is omitted when the function is called?",
+    "options": [
+      "The first ordinary parameter",
+      "A parameter declared with the name this",
+      "A rest parameter",
+      "A parameter with a default value"
+    ],
+    "correctIndex": 1,
+    "explanation": "A this parameter describes the required receiver and is checked specially by the compiler. Callers do not pass it as an argument.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "this-parameter",
+      "function-types"
+    ]
+  },
+  {
+    "id": 103,
+    "type": "theoretical",
+    "question": "What does a callback passed to Array.map receive for each element?",
+    "options": [
+      "Only the final array length",
+      "The array itself but no element",
+      "A fixed boolean flag",
+      "The element, its index, and the original array"
+    ],
+    "correctIndex": 3,
+    "explanation": "The map callback is called with the current element, its index, and the source array. Its return value becomes the corresponding element of the new array.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "function-types"
+    ]
+  },
+  {
+    "id": 104,
+    "type": "theoretical",
+    "question": "What does an optional property in an object type allow?",
+    "options": [
+      "The property may be absent, and reads include undefined",
+      "The property must be removed after use",
+      "The property can only be read once",
+      "The property always holds a function"
+    ],
+    "correctIndex": 0,
+    "explanation": "A question mark after a property name makes that member optional. Under strictNullChecks, reading it yields the declared type unioned with undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types"
+    ]
+  },
+  {
+    "id": 105,
+    "type": "theoretical",
+    "question": "What does a numeric index signature such as [key: number]: string describe?",
+    "options": [
+      "Only properties whose keys are written as numbers in literals",
+      "A method that converts keys into numbers",
+      "Values reachable through numeric keys must be strings",
+      "Every string key must map to a number"
+    ],
+    "correctIndex": 2,
+    "explanation": "A numeric index signature constrains the value type for numeric keys. Numeric-like string keys are also covered because JavaScript property access converts them to strings.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures",
+      "object-types"
+    ]
+  },
+  {
+    "id": 106,
+    "type": "theoretical",
+    "question": "Which modifier removes optionality from every property in a mapped type?",
+    "options": [
+      "+?",
+      "-?",
+      "readonly",
+      "?"
+    ],
+    "correctIndex": 1,
+    "explanation": "The minus question mark modifier removes the optional marker from each mapped property. The plus question mark modifier does the opposite and makes properties optional.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 107,
+    "type": "theoretical",
+    "question": "What does Required<T> produce?",
+    "options": [
+      "A type where every property is optional",
+      "A type with only readonly properties",
+      "A type with all properties removed",
+      "A type where every property is required"
+    ],
+    "correctIndex": 3,
+    "explanation": "Required<T> is a mapped type that removes optional modifiers from all properties of T. It does not change readonly modifiers.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 108,
+    "type": "theoretical",
+    "question": "When does a conditional type distribute over a union?",
+    "options": [
+      "When the checked type is a naked type parameter",
+      "When the union appears only in the false branch",
+      "When both branches are object types",
+      "Never; conditional types are always evaluated as a whole"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distribution occurs when the type being checked is a naked type parameter rather than a wrapped type expression. Each union member is then evaluated separately and the results are unioned.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 109,
+    "type": "theoretical",
+    "question": "How many literal members result when a template literal type inserts a two-member union into one fixed text position?",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each union member produces one literal type in that position, so two members yield two results. Multiple union positions produce the Cartesian product of their combinations.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "literals"
+    ]
+  },
+  {
+    "id": 110,
+    "type": "theoretical",
+    "question": "What is keyof of a type that has only a string index signature?",
+    "options": [
+      "never",
+      "string only",
+      "number only",
+      "string | number"
+    ],
+    "correctIndex": 3,
+    "explanation": "A string index signature permits string keys and also numeric-like keys. TypeScript therefore reports string | number as the key set.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 111,
+    "type": "theoretical",
+    "question": "What does typeof capture when used in a type position?",
+    "options": [
+      "The runtime tag of a variable",
+      "The return type of the enclosing function",
+      "The inferred type of a value",
+      "The set of keys of an object"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a type position, typeof refers to the type of an existing value or property. It is often combined with keyof to derive key unions from a value.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "inference"
+    ]
+  },
+  {
+    "id": 112,
+    "type": "theoretical",
+    "question": "What does satisfies add to an expression?",
+    "options": [
+      "A check that the expression fits a type while preserving its inferred type",
+      "A runtime assertion that throws on mismatch",
+      "A conversion of every property to readonly",
+      "A new name for the expression type"
+    ],
+    "correctIndex": 0,
+    "explanation": "The satisfies operator verifies assignability to a target type without widening the expression to that type. The inferred type of the value stays as precise as possible.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "inference"
+    ]
+  },
+  {
+    "id": 113,
+    "type": "theoretical",
+    "question": "Which construct does not narrow a union type in a control-flow branch?",
+    "options": [
+      "An if check on a discriminant",
+      "Reading the variable without any check",
+      "A switch on a literal discriminant",
+      "A typeof check on a primitive union"
+    ],
+    "correctIndex": 1,
+    "explanation": "Narrowing requires a check that eliminates union members, such as a discriminant comparison or typeof test. Simply reading the variable provides no new type information.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "unions"
+    ]
+  },
+  {
+    "id": 114,
+    "type": "theoretical",
+    "question": "What is required in a user-defined type predicate return type?",
+    "options": [
+      "A boolean literal true only",
+      "The keyword asserts followed by any type",
+      "The name of the function",
+      "A parameter name followed by is and a target type"
+    ],
+    "correctIndex": 3,
+    "explanation": "A predicate return type written as param is Target tells the compiler what the boolean result means. When the function returns true, callers narrow param to Target.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 115,
+    "type": "theoretical",
+    "question": "Why does a discriminated union need a literal-typed discriminant?",
+    "options": [
+      "Equality checks on it can select exactly one union member",
+      "It makes all other properties optional",
+      "It allows the union to be assigned to any object",
+      "It turns the union into an intersection"
+    ],
+    "correctIndex": 0,
+    "explanation": "A shared property with distinct literal values acts as a tag for each member. Comparing that tag with a literal lets control-flow analysis pick the matching member and narrow it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 116,
+    "type": "theoretical",
+    "question": "How does protected differ from private?",
+    "options": [
+      "protected is only available in the same file",
+      "private allows subclass access",
+      "protected allows access in subclasses while private does not",
+      "protected makes a property static"
+    ],
+    "correctIndex": 2,
+    "explanation": "private restricts access to the declaring class only. protected also permits access from derived classes.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 117,
+    "type": "theoretical",
+    "question": "Can an abstract class contain a fully implemented method?",
+    "options": [
+      "No, every member must be abstract",
+      "Yes, abstract classes may mix abstract and concrete members",
+      "Only if the class has no constructor",
+      "Only when the method is private"
+    ],
+    "correctIndex": 1,
+    "explanation": "Abstract classes can provide concrete implementations alongside abstract members. The abstract members must be implemented by concrete derived classes.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "classes"
+    ]
+  },
+  {
+    "id": 118,
+    "type": "theoretical",
+    "question": "What does export default do in a module?",
+    "options": [
+      "Exports every declaration automatically",
+      "Creates a global variable",
+      "Prevents any other export in the file",
+      "Provides a default export imported without braces"
+    ],
+    "correctIndex": 3,
+    "explanation": "A default export is imported with a locally chosen name and no braces. A module may also have named exports alongside the default one.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 119,
+    "type": "theoretical",
+    "question": "What does declare module provide in a declaration file?",
+    "options": [
+      "An ambient module declaration describing an external module",
+      "A runtime wrapper around a module",
+      "A new implementation of the module",
+      "A build script for the module"
+    ],
+    "correctIndex": 0,
+    "explanation": "An ambient module declaration tells the compiler the shape of a module without providing its implementation. It is useful for untyped libraries and declaration files.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 120,
+    "type": "theoretical",
+    "question": "What happens when two namespaces share a name in the same program?",
+    "options": [
+      "The second one is ignored",
+      "A duplicate identifier error is always reported",
+      "Their exported members are merged into one namespace",
+      "All members become private"
+    ],
+    "correctIndex": 2,
+    "explanation": "Namespace declarations with the same name are merged. Exported members from each declaration become part of the single merged namespace.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 121,
+    "type": "theoretical",
+    "question": "Which tsconfig field explicitly lists files to include without glob patterns?",
+    "options": [
+      "exclude",
+      "files",
+      "include",
+      "extends"
+    ],
+    "correctIndex": 1,
+    "explanation": "The files field takes an explicit list of file paths. The include field instead supports glob patterns and is usually paired with exclude.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 122,
+    "type": "theoretical",
+    "question": "When strict is enabled, which related check is turned on?",
+    "options": [
+      "allowJs",
+      "noEmit",
+      "skipLibCheck",
+      "strictNullChecks"
+    ],
+    "correctIndex": 3,
+    "explanation": "The strict master switch enables a family of checks including strictNullChecks, noImplicitAny, and strictFunctionTypes. Individual checks can still be turned off explicitly.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 123,
+    "type": "theoretical",
+    "question": "What does noUnusedLocals report?",
+    "options": [
+      "Declared but never read local variables",
+      "Missing return annotations",
+      "All implicit any parameters",
+      "Files outside the include list"
+    ],
+    "correctIndex": 0,
+    "explanation": "noUnusedLocals reports local declarations that are never read. It helps remove dead code but does not require explicit return annotations.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 124,
+    "type": "theoretical",
+    "question": "What does emitDeclarationOnly produce?",
+    "options": [
+      "Only JavaScript files",
+      "Source maps but no declarations",
+      "Only declaration files",
+      "Only the compiled module registry"
+    ],
+    "correctIndex": 2,
+    "explanation": "With emitDeclarationOnly, TypeScript writes .d.ts files and skips JavaScript output. The option requires declaration or composite to be enabled.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 125,
+    "type": "theoretical",
+    "question": "What does composite enable for a project used by project references?",
+    "options": [
+      "Disabling type checking",
+      "Declaration output and incremental builds",
+      "Automatic npm publishing",
+      "Global namespace merging"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting composite forces declaration output and incremental compilation. These are the requirements for a project that other projects can reference.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 126,
+    "type": "theoretical",
+    "question": "What is the main purpose of tsc --build?",
+    "options": [
+      "Formatting source files",
+      "Running a test suite",
+      "Emitting only declarations for one file",
+      "Building projects and their references incrementally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Build mode reads project references, checks whether outputs are up to date, and rebuilds only what changed. It is the intended driver for multi-project solutions.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "project-references"
+    ]
+  },
+  {
+    "id": 127,
+    "type": "theoretical",
+    "question": "What happens after a call to an assertion function?",
+    "options": [
+      "The caller continues with the asserted type",
+      "The function returns a boolean that must be checked",
+      "The argument is widened to unknown",
+      "The compiler emits a runtime assertion object"
+    ],
+    "correctIndex": 0,
+    "explanation": "An assertion function has a return type such as asserts x is string. After the call, control-flow analysis treats x as narrowed on the normal path.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 128,
+    "type": "theoretical",
+    "question": "What changed in TypeScript 3.7 for recursive type aliases?",
+    "options": [
+      "They were banned entirely",
+      "They became limited to interfaces only",
+      "They are evaluated lazily so self-referential aliases are allowed",
+      "They require the any type"
+    ],
+    "correctIndex": 2,
+    "explanation": "TypeScript 3.7 deferred type alias resolution so aliases can refer to themselves directly. This made recursive shapes such as JSON trees easier to express.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 129,
+    "type": "theoretical",
+    "question": "What is a default type parameter?",
+    "options": [
+      "A parameter that always infers any",
+      "A type parameter with a fallback used when inference cannot supply one",
+      "A parameter whose value is optional at runtime",
+      "A parameter declared after a rest parameter"
+    ],
+    "correctIndex": 1,
+    "explanation": "A type parameter can have a default written with an equals sign. When no candidate is inferred, the compiler uses that default type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "inference"
+    ]
+  },
+  {
+    "id": 130,
+    "type": "theoretical",
+    "question": "What is contextual typing?",
+    "options": [
+      "Adding annotations after compilation",
+      "Inferring a type from a variable name",
+      "Converting a union to an intersection",
+      "Inferring parameter types from the expected type at a call site"
+    ],
+    "correctIndex": 3,
+    "explanation": "When a function expression is used where a function type is expected, parameter types flow inward from that expected type. This lets callbacks omit annotations in many cases.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 131,
+    "type": "theoretical",
+    "question": "What must a value satisfy to be assignable to an intersection of two object types?",
+    "options": [
+      "All members of both object types",
+      "Either one of the two object types",
+      "Only the first object type",
+      "Only the properties with matching names"
+    ],
+    "correctIndex": 0,
+    "explanation": "An intersection requires a value to satisfy every constituent type at once. For object types this means providing the members required by both.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "object-types"
+    ]
+  },
+  {
+    "id": 132,
+    "type": "theoretical",
+    "question": "What does widening of a literal type mean?",
+    "options": [
+      "Replacing a literal with its union",
+      "Converting the literal to a runtime string",
+      "Expanding a narrow literal type to a broader type such as string",
+      "Removing the literal from the source code"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mutable locations often widen a literal type to its primitive base type. For example, a string literal in a mutable object property usually becomes string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "inference"
+    ]
+  },
+  {
+    "id": 133,
+    "type": "theoretical",
+    "question": "What is a heterogeneous enum?",
+    "options": [
+      "An enum with only computed members",
+      "An enum containing members of different value types",
+      "An enum declared inside a function",
+      "An enum with no members"
+    ],
+    "correctIndex": 1,
+    "explanation": "A heterogeneous enum mixes member value kinds such as string and numeric members. TypeScript permits this even though homogeneous enums are more common.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums"
+    ]
+  },
+  {
+    "id": 134,
+    "type": "theoretical",
+    "question": "What is the return type of a function whose switch exhausts a union and throws in the default branch?",
+    "options": [
+      "void",
+      "undefined",
+      "unknown",
+      "never"
+    ],
+    "correctIndex": 3,
+    "explanation": "An exhaustive switch handles every union member and the default throws, so no normal return is possible. TypeScript treats the function return type as never.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 135,
+    "type": "theoretical",
+    "question": "What does a call signature in an interface describe?",
+    "options": [
+      "That instances can be invoked like functions",
+      "That the interface extends a class",
+      "That a property is private",
+      "That the interface has only static members"
+    ],
+    "correctIndex": 0,
+    "explanation": "A call signature such as (n: number): string makes values of the interface type callable with that parameter and return shape. It is useful for objects that also carry properties.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "function-types",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 136,
+    "type": "theoretical",
+    "question": "Can a required parameter follow an optional parameter in a function signature?",
+    "options": [
+      "Yes, if it has a default",
+      "Yes, always",
+      "No, required parameters must come before optional ones",
+      "Only in overload signatures"
+    ],
+    "correctIndex": 2,
+    "explanation": "Optional and default-initialized parameters must come after all required parameters. Otherwise a call could not supply the required argument without also supplying the optional one.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 137,
+    "type": "theoretical",
+    "question": "What does a tuple rest parameter such as ...args: [string, number] express?",
+    "options": [
+      "Any number of strings",
+      "Exactly a string followed by a number",
+      "A string array with optional numbers",
+      "Only the first two arguments are checked"
+    ],
+    "correctIndex": 1,
+    "explanation": "A rest parameter can use a tuple type to require a fixed sequence of trailing arguments. Calls must supply those positions with the matching types.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 138,
+    "type": "theoretical",
+    "question": "Why must an overload implementation signature be compatible with every overload?",
+    "options": [
+      "Because overloads are emitted as separate functions",
+      "Because it becomes an additional public overload",
+      "Because it hides the parameter names",
+      "Because the implementation must handle all calls the overloads allow"
+    ],
+    "correctIndex": 3,
+    "explanation": "The implementation body is the single runtime function behind all overloads. Its parameter and return types must be broad enough to accept every declared call shape.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 139,
+    "type": "theoretical",
+    "question": "What is the key difference between an index signature and a mapped type?",
+    "options": [
+      "An index signature constrains many possible keys, while a mapped type creates properties from a key set",
+      "A mapped type only works at runtime",
+      "An index signature can only use string keys",
+      "They are identical syntax with different names"
+    ],
+    "correctIndex": 0,
+    "explanation": "An index signature gives one value type to a whole family of keys. A mapped type iterates over a concrete key union to produce a specific set of properties.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures",
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 140,
+    "type": "theoretical",
+    "question": "When a string index signature is present, what must explicit properties do?",
+    "options": [
+      "Use only numeric names",
+      "Be declared as methods",
+      "Have types assignable to the index signature value type",
+      "Be omitted from the type"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every declared property must also fit the index signature value type. Otherwise the explicit property would conflict with the rule for all string keys.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures",
+      "object-types"
+    ]
+  },
+  {
+    "id": 141,
+    "type": "theoretical",
+    "question": "What constraint does Pick<T, K> place on K?",
+    "options": [
+      "K must be a primitive",
+      "K must extend keyof T",
+      "K must be a function type",
+      "K must be a readonly key"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pick is declared with K extends keyof T. Any key outside T is rejected at compile time.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "keyof"
+    ]
+  },
+  {
+    "id": 142,
+    "type": "theoretical",
+    "question": "Which mapped type form makes every property readonly?",
+    "options": [
+      "{ [K in keyof T]: T[K] }",
+      "{ [K in keyof T]?: T[K] }",
+      "{ [K: keyof T]: T[K] }",
+      "{ readonly [K in keyof T]: T[K] }"
+    ],
+    "correctIndex": 3,
+    "explanation": "The readonly modifier placed before the mapped property clause makes each produced property readonly. Indexed access with T[K] preserves the original property types.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 143,
+    "type": "theoretical",
+    "question": "What does infer do inside a conditional type?",
+    "options": [
+      "It introduces a type variable to be inferred from the checked type",
+      "It performs a runtime cast",
+      "It narrows a value in a branch",
+      "It marks a type as optional"
+    ],
+    "correctIndex": 0,
+    "explanation": "The infer keyword declares a type variable whose value is deduced during conditional type evaluation. It is only legal in the extends clause of a conditional type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "inference"
+    ]
+  },
+  {
+    "id": 144,
+    "type": "theoretical",
+    "question": "Which intrinsic types operate on string literal types in template literal type positions?",
+    "options": [
+      "Array, Promise, and Record",
+      "Partial, Required, and Pick",
+      "Uppercase, Lowercase, Capitalize, and Uncapitalize",
+      "keyof, typeof, and satisfies"
+    ],
+    "correctIndex": 2,
+    "explanation": "TypeScript provides four intrinsic string manipulation types for transforming string literal types. They are evaluated by the compiler and need no runtime helper.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "literals"
+    ]
+  },
+  {
+    "id": 145,
+    "type": "theoretical",
+    "question": "Does satisfies widen the inferred type of a value?",
+    "options": [
+      "Yes, it always widens to the checked type",
+      "No, it keeps the precise inferred type while checking assignability",
+      "Only for numeric literals",
+      "Only when the value is an array"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike a type annotation, satisfies does not replace the inferred type with the target type. It only verifies that the expression fits the target, retaining precision.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "inference"
+    ]
+  },
+  {
+    "id": 146,
+    "type": "theoretical",
+    "question": "What does a truthiness check narrow a union to?",
+    "options": [
+      "The union members with literal types only",
+      "The empty set always",
+      "The full union unchanged",
+      "The members that can be truthy in the true branch"
+    ],
+    "correctIndex": 3,
+    "explanation": "In the true branch of an if statement, TypeScript removes union members that cannot be truthy. This commonly eliminates null, undefined, zero, and empty string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 147,
+    "type": "theoretical",
+    "question": "What does the in operator narrow in a type guard?",
+    "options": [
+      "A union to members that declare the tested property",
+      "A string to a number",
+      "An object to a primitive",
+      "A readonly property to mutable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Checking that a property name is in an object narrows the object type to union members that have that property. The opposite branch narrows to members known not to have it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 148,
+    "type": "theoretical",
+    "question": "In a fully exhaustive discriminated union, what type is the value in the default branch?",
+    "options": [
+      "unknown",
+      "any",
+      "never",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "After every discriminant has been handled, no union member remains possible. TypeScript narrows the value to never, which enables exhaustive checks.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 149,
+    "type": "theoretical",
+    "question": "Why is an explicit this parameter not useful in an arrow function?",
+    "options": [
+      "Arrow functions cannot have parameters",
+      "Arrow functions capture this from the surrounding scope",
+      "Arrow functions cannot be assigned to variables",
+      "Arrow functions are always async"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arrow functions do not have their own this binding. They capture this lexically, so a this parameter cannot describe a dynamic receiver for them.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "this-parameter",
+      "function-types"
+    ]
+  },
+  {
+    "id": 150,
+    "type": "theoretical",
+    "question": "What is the benefit of typing a callback return as void?",
+    "options": [
+      "It forces the callback to return undefined only",
+      "It makes the callback asynchronous",
+      "It prevents passing named functions",
+      "It allows functions that return any value to be passed"
+    ],
+    "correctIndex": 3,
+    "explanation": "A void-returning callback type means the caller ignores the result. Functions returning values are still assignable to that callback type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "function-types"
+    ]
+  },
+  {
+    "id": 151,
+    "type": "practical",
+    "question": "What is the inferred type of v?\nfunction first<T extends { length: number }>(x: T) {\n  return x.length;\n}\nconst v = first([1, 2]);",
+    "options": [
+      "T[]",
+      "number",
+      "string",
+      "Compile error: number has no length"
+    ],
+    "correctIndex": 1,
+    "explanation": "An array satisfies the length constraint, so T is inferred as number[]. The property x.length is a number, making v a number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "inference"
+    ]
+  },
+  {
+    "id": 152,
+    "type": "practical",
+    "question": "What happens at the last line?\nfunction f(this: { n: number }) {\n  return this.n;\n}\nf();",
+    "options": [
+      "It returns undefined",
+      "It returns 0",
+      "It logs an error at runtime only",
+      "Compile error: this context is not compatible"
+    ],
+    "correctIndex": 3,
+    "explanation": "The this parameter requires a receiver with a numeric n property. A bare call supplies a void receiver, which does not satisfy that requirement.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "this-parameter",
+      "function-types"
+    ]
+  },
+  {
+    "id": 153,
+    "type": "practical",
+    "question": "What is the value of result?\nconst nums = [1, 2, 3];\nconst result = nums.filter((n) => n > 1).length;",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "The callback keeps 2 and 3 because both are greater than 1. The filtered array has length 2.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "inference"
+    ]
+  },
+  {
+    "id": 154,
+    "type": "practical",
+    "question": "What is the inferred type of y?\ntype Point = { x: number; y?: number };\nconst p: Point = { x: 1 };\nconst y = p.y?.toFixed(1);",
+    "options": [
+      "number",
+      "string",
+      "string | undefined",
+      "Compile error: y may be missing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Optional chaining short-circuits to undefined when y is absent. Otherwise toFixed returns a string, so the result is string | undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types",
+      "inference"
+    ]
+  },
+  {
+    "id": 155,
+    "type": "practical",
+    "question": "What is the inferred type of value?\nconst dict: { [key: string]: number | undefined } = {};\nconst value = dict.missing;",
+    "options": [
+      "number",
+      "number | undefined",
+      "undefined",
+      "any"
+    ],
+    "correctIndex": 1,
+    "explanation": "A read through a string index signature has the declared value type. Because undefined is included, the result is number | undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures",
+      "inference"
+    ]
+  },
+  {
+    "id": 156,
+    "type": "practical",
+    "question": "Which members does ro have?\ntype M<T> = { readonly [K in keyof T]?: T[K] };\ntype ro = M<{ a: number }>;",
+    "options": [
+      "A required mutable a of type number",
+      "No members because the key set is empty",
+      "An index signature for all keys",
+      "An optional readonly a of type number"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mapping over keyof produces the a property, then readonly and question mark modifiers are applied. Reads of that property include undefined under strictNullChecks.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 157,
+    "type": "practical",
+    "question": "What is the type of P?\ntype Base = { a: number; b?: string };\ntype P = Required<Base>;",
+    "options": [
+      "{ a: number; b: string }",
+      "{ a?: number; b?: string }",
+      "{ readonly a: number; readonly b: string }",
+      "{ a: number }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Required removes the optional modifier from every property. The b property remains in the type but is now required.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 158,
+    "type": "practical",
+    "question": "What is the inferred type of T?\ntype E<T> = T extends string | number ? T : never;\ntype T = E<boolean>;",
+    "options": [
+      "boolean",
+      "string | number",
+      "never",
+      "unknown"
+    ],
+    "correctIndex": 2,
+    "explanation": "Boolean does not extend string or number. The conditional type therefore selects its false branch, which is never.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 159,
+    "type": "practical",
+    "question": "What is the inferred type of U?\ntype U = Uppercase<\"on\" | \"off\">;",
+    "options": [
+      "\"on\" | \"off\"",
+      "\"ON\" | \"OFF\"",
+      "string",
+      "\"On\" | \"Off\""
+    ],
+    "correctIndex": 1,
+    "explanation": "The intrinsic Uppercase type is applied to each union member. The result is the union of the two uppercase literals.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "literals"
+    ]
+  },
+  {
+    "id": 160,
+    "type": "practical",
+    "question": "What is the inferred type of K?\ntype K = keyof { [key: string]: number };",
+    "options": [
+      "never",
+      "\"key\"",
+      "number",
+      "string | number"
+    ],
+    "correctIndex": 3,
+    "explanation": "A string index signature allows string keys and numeric-like keys. TypeScript reports string | number for its keyof type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 161,
+    "type": "practical",
+    "question": "What is the inferred type of T?\nconst cfg = { retries: 3, mode: \"fast\" as const };\ntype T = typeof cfg;",
+    "options": [
+      "{ retries: number; mode: \"fast\" }",
+      "{ retries: 3; mode: \"fast\" }",
+      "{ retries: number; mode: string }",
+      "{ retries: 3; mode: string }"
+    ],
+    "correctIndex": 0,
+    "explanation": "The mutable object property retries widens to number. The as const assertion on mode keeps that property as the literal type fast.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "inference"
+    ]
+  },
+  {
+    "id": 162,
+    "type": "practical",
+    "question": "What happens at the last line?\nconst c = { port: 80, host: \"localhost\" } satisfies { port: number };\nc.port = \"80\";",
+    "options": [
+      "It compiles because satisfies sets port to string",
+      "It returns 80 at runtime",
+      "Compile error: string is not assignable to number",
+      "Compile error: host is missing from the checked type"
+    ],
+    "correctIndex": 2,
+    "explanation": "Satisfies checks the object but preserves the inferred number type for port. The extra host property is allowed because the checked type does not forbid it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "object-types"
+    ]
+  },
+  {
+    "id": 163,
+    "type": "practical",
+    "question": "What is the type of x in the final return?\nfunction f(x: string | number | boolean) {\n  if (typeof x === \"string\" || typeof x === \"number\") return x;\n  return x;\n}",
+    "options": [
+      "string | number",
+      "boolean",
+      "string | number | boolean",
+      "never"
+    ],
+    "correctIndex": 1,
+    "explanation": "The early return removes string and number from the union. Only boolean remains in the final branch.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 164,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\nfunction isArr(x: unknown): x is number[] {\n  return Array.isArray(x) && x.every((n) => typeof n === \"number\");\n}\nlet v: unknown = [\"a\"];\nif (isArr(v)) v[0].toFixed(1);",
+    "options": [
+      "Compile error: Array.isArray returns boolean only",
+      "Compile error: the predicate cannot use Array.isArray",
+      "It throws at compile time because v is unknown",
+      "It compiles and v is narrowed to number[] inside the if"
+    ],
+    "correctIndex": 3,
+    "explanation": "A user-defined predicate narrows v inside the guarded branch. The runtime value contains a string, so that branch would not execute here.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 165,
+    "type": "practical",
+    "question": "What is the type of sh in the default branch?\ntype Shape = { kind: \"circle\"; r: number } | { kind: \"square\"; s: number };\nfunction f(sh: Shape) {\n  switch (sh.kind) {\n    case \"circle\": return sh.r;\n    case \"square\": return sh.s;\n    default: return sh;\n  }\n}",
+    "options": [
+      "never",
+      "Shape",
+      "unknown",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both possible discriminant values are handled before the default branch. No union member remains, so sh narrows to never.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 166,
+    "type": "practical",
+    "question": "What happens at the last line?\nclass A {\n  protected x = 1;\n}\nconst a = new A();\na.x;",
+    "options": [
+      "It returns 1",
+      "It returns undefined",
+      "Compile error: protected members are not accessible here",
+      "It logs the property name"
+    ],
+    "correctIndex": 2,
+    "explanation": "A protected member is accessible only inside the declaring class and derived classes. A plain variable outside the class hierarchy cannot read it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 167,
+    "type": "practical",
+    "question": "What happens when run is called?\nabstract class Base {\n  abstract run(): void;\n  log() { console.log(\"ok\"); }\n}\nclass Impl extends Base {\n  run() { this.log(); }\n}\nnew Impl().run();",
+    "options": [
+      "Compile error: abstract classes cannot define concrete methods",
+      "It logs ok",
+      "Compile error: Impl must implement log",
+      "It throws because run is abstract"
+    ],
+    "correctIndex": 1,
+    "explanation": "An abstract class may provide concrete methods alongside abstract ones. Impl implements run, and the call reaches the inherited log method.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "classes"
+    ]
+  },
+  {
+    "id": 168,
+    "type": "practical",
+    "question": "What is exported from this module?\nexport const a = 1;\nconst b = 2;\nexport default a;",
+    "options": [
+      "Only b",
+      "Both a and b as named exports",
+      "Nothing because default hides named exports",
+      "A named export a and a default export with value 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "The export keyword on a makes it a named export. The export default clause makes the value of a available as the default export as well.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 169,
+    "type": "practical",
+    "question": "What does this declaration allow?\ndeclare module \"legacy-lib\" {\n  export function run(): void;\n}",
+    "options": [
+      "Typed imports of run from legacy-lib without an implementation",
+      "A runtime implementation of run",
+      "A class named module",
+      "Automatic inclusion of the library source"
+    ],
+    "correctIndex": 0,
+    "explanation": "An ambient module declaration supplies type information for an existing module. It emits no runtime implementation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 170,
+    "type": "practical",
+    "question": "What does o.value equal?\nnamespace Utils {\n  export const value = 2;\n}\nconst o = { value: Utils.value };",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Compile error: namespaces cannot have const members"
+    ],
+    "correctIndex": 2,
+    "explanation": "The exported const inside the namespace holds 2. Reading Utils.value produces that value for the object property.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 171,
+    "type": "practical",
+    "question": "What happens with this config?\nconst x: number = 1;\n{\n  \"compilerOptions\": { \"strict\": true },\n  \"include\": [\"app.ts\"]\n}",
+    "options": [
+      "app.ts is skipped because strict is enabled",
+      "app.ts is checked with strict mode enabled",
+      "Only declaration files are emitted",
+      "The const x is emitted but not type checked"
+    ],
+    "correctIndex": 1,
+    "explanation": "The include field selects app.ts as an input file. The strict compiler option enables the strict family of checks for that file.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 172,
+    "type": "practical",
+    "question": "What happens when strict is true?\nclass C {\n  x: number;\n}",
+    "options": [
+      "x is inferred as any",
+      "x is initialized to 0",
+      "The class becomes abstract",
+      "Compile error: property x has no initializer and is not definitely assigned"
+    ],
+    "correctIndex": 3,
+    "explanation": "Strict mode enables strictPropertyInitialization. A property declared as number must be initialized at declaration or in the constructor.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "classes"
+    ]
+  },
+  {
+    "id": 173,
+    "type": "practical",
+    "question": "What does noUnusedLocals report here?\nconst used = 1;\nconst unused = 2;\nconsole.log(used);",
+    "options": [
+      "unused is declared but never read",
+      "used is declared but never read",
+      "Missing type annotation on used",
+      "The console object is unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "used is read by the console.log call. unused has no reads, so noUnusedLocals flags it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 174,
+    "type": "practical",
+    "question": "What is emitted for this file when emitDeclarationOnly is true?\nexport const n = 1;",
+    "options": [
+      "Only n.js",
+      "Both n.js and n.d.ts",
+      "Only a declaration file with the exported n",
+      "No output at all"
+    ],
+    "correctIndex": 2,
+    "explanation": "Emit declaration only mode writes declaration files and skips JavaScript output. The exported constant is described in the generated declaration file.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 175,
+    "type": "practical",
+    "question": "Which project setting is required for referenced builds?\nexport const build = true;\n{\n  \"compilerOptions\": { \"composite\": true }\n}",
+    "options": [
+      "allowJs",
+      "composite",
+      "noEmitHelpers",
+      "preserveConstEnums"
+    ],
+    "correctIndex": 1,
+    "explanation": "A referenced project must set composite to true. That setting forces declaration output and incremental information for build mode.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 176,
+    "type": "practical",
+    "question": "Which command builds this setup incrementally?\nexport const ready = true;\n{\n  \"files\": [],\n  \"references\": [{ \"path\": \"./app\" }]\n}",
+    "options": [
+      "tsc --noEmit",
+      "tsc --init",
+      "tsc --watch only",
+      "tsc --build"
+    ],
+    "correctIndex": 3,
+    "explanation": "Build mode follows project references and checks which outputs need rebuilding. The tsc --build command is the standard entry point.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "project-references"
+    ]
+  },
+  {
+    "id": 177,
+    "type": "practical",
+    "question": "What is the inferred type of n?\nfunction assertString(x: unknown): asserts x is string {\n  if (typeof x !== \"string\") throw new Error(\"bad\");\n}\nlet v: unknown = \"ok\";\nassertString(v);\nconst n = v.length;",
+    "options": [
+      "number",
+      "string",
+      "unknown",
+      "never"
+    ],
+    "correctIndex": 0,
+    "explanation": "The assertion function narrows v to string after the call. The length property of a string is a number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 178,
+    "type": "practical",
+    "question": "What is the inferred type of node?\ntype Node = { value: number; next?: Node };\nconst node: Node = { value: 1, next: { value: 2 } };",
+    "options": [
+      "{ value: number }",
+      "any",
+      "Node",
+      "never"
+    ],
+    "correctIndex": 2,
+    "explanation": "The annotation gives node the recursive Node type. The nested object is checked against the same type for the optional next property.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 179,
+    "type": "practical",
+    "question": "What is inferred for pair?\nfunction makePair<T>(a: T, b: T): [T, T] {\n  return [a, b];\n}\nconst pair = makePair(1, 2);",
+    "options": [
+      "number[]",
+      "[number, number]",
+      "[1, 2]",
+      "[unknown, unknown]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both arguments infer T as number. The declared return tuple then has two number positions.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "inference"
+    ]
+  },
+  {
+    "id": 180,
+    "type": "practical",
+    "question": "What is the contextual type of n?\nfunction run(cb: (n: number) => string) {}\nrun((n) => n.toFixed(1));",
+    "options": [
+      "any",
+      "string",
+      "number | string",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "The expected callback signature gives n the number type. The callback body returns a string, matching the expected result type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "callbacks"
+    ]
+  },
+  {
+    "id": 181,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\ntype A = { kind: \"a\"; x: number };\ntype B = { kind: \"b\"; y: number };\nconst c: A & B = { kind: \"a\", x: 1, y: 2 };",
+    "options": [
+      "Compile error: kind must satisfy both \"a\" and \"b\"",
+      "It compiles because y is extra",
+      "It compiles and kind becomes string",
+      "Compile error: intersections cannot contain literals"
+    ],
+    "correctIndex": 0,
+    "explanation": "The intersection requires kind to be both the literal a and the literal b. That combination is never, so the object literal is rejected.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "literals"
+    ]
+  },
+  {
+    "id": 182,
+    "type": "practical",
+    "question": "What is the inferred type of v?\nlet v = { status: \"ok\" };\nv.status = \"error\";",
+    "options": [
+      "{ status: \"ok\" }",
+      "{ status: \"error\" }",
+      "{ status: string }",
+      "Compile error: status is readonly"
+    ],
+    "correctIndex": 2,
+    "explanation": "A mutable object property widens its string literal initializer to string. Assigning another string is therefore allowed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "inference"
+    ]
+  },
+  {
+    "id": 183,
+    "type": "practical",
+    "question": "What is the value of x?\nenum E { A = 1, B = A + 2 }\nconst x: E = E.B;",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Member B is computed from the previous member A plus 2. Its value is 3.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums"
+    ]
+  },
+  {
+    "id": 184,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\nfunction exhaustive(x: \"a\" | \"b\"): never {\n  if (x === \"a\") throw new Error(\"a\");\n  if (x === \"b\") throw new Error(\"b\");\n}\nexhaustive(\"a\");",
+    "options": [
+      "Compile error: not all code paths return a value",
+      "Compile error: never cannot be a return type",
+      "It returns undefined at runtime",
+      "It compiles because every path throws"
+    ],
+    "correctIndex": 3,
+    "explanation": "Both members of the union lead to a throw, so the function never returns normally. That satisfies the explicit never return annotation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 185,
+    "type": "practical",
+    "question": "What is the inferred type of handler?\ntype Handler = { (n: number): string };\nconst handler: Handler = (n) => n.toFixed(0);",
+    "options": [
+      "(n: number) => string",
+      "(n: number) => number",
+      "(n: string) => string",
+      "any"
+    ],
+    "correctIndex": 0,
+    "explanation": "The call signature supplies the parameter type number, and toFixed returns a string. The annotated variable therefore has that function type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "function-types",
+      "inference"
+    ]
+  },
+  {
+    "id": 186,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\nfunction f(a?: number, b: number) {\n  return a + b;\n}",
+    "options": [
+      "It compiles and b defaults to 0",
+      "It compiles because optional parameters can be skipped anywhere",
+      "Compile error: a required parameter cannot follow an optional parameter",
+      "Compile error: a must be initialized"
+    ],
+    "correctIndex": 2,
+    "explanation": "An optional parameter must come after all required parameters. Here the required b follows the optional a, which is not allowed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 187,
+    "type": "practical",
+    "question": "What is the inferred type of r?\nfunction f(...rest: [string, number]) {\n  return rest;\n}\nconst r = f(\"a\", 1);",
+    "options": [
+      "(string | number)[]",
+      "[string, number]",
+      "string[]",
+      "[string, number?]"
+    ],
+    "correctIndex": 1,
+    "explanation": "A tuple rest parameter keeps the exact sequence of trailing argument types. The call supplies a string and a number, so r is a two-element tuple.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "inference"
+    ]
+  },
+  {
+    "id": 188,
+    "type": "practical",
+    "question": "What happens at the last line?\nfunction f(x: string): number;\nfunction f(x: number): string;\nfunction f(x: string | number): string | number {\n  return typeof x === \"string\" ? x.length : String(x);\n}\nconst r = f(true);",
+    "options": [
+      "r is string",
+      "r is number",
+      "r is string | number",
+      "Compile error: no overload matches boolean"
+    ],
+    "correctIndex": 3,
+    "explanation": "Callers see only the two overload signatures, neither of which accepts a boolean. The implementation signature is not part of the public overload set.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 189,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\ntype P = { x: number };\nconst p: P = { x: 1, y: 2 };",
+    "options": [
+      "Compile error: object literal may only specify known properties",
+      "It compiles and y is ignored",
+      "It compiles and y is added to P",
+      "Compile error: x must be a string"
+    ],
+    "correctIndex": 0,
+    "explanation": "Excess property checking rejects unknown properties in an object literal assigned to a type without an index signature. The property y is not declared in P.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 190,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\nconst d: { [key: string]: number } = { a: 1 };\nd.b = \"2\";",
+    "options": [
+      "It compiles because b is new",
+      "It returns 2 at runtime",
+      "Compile error: string is not assignable to number",
+      "Compile error: index signatures are readonly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every write through a string index signature must use the declared value type. A string cannot be assigned where number is required.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 191,
+    "type": "practical",
+    "question": "What is the inferred type of R?\ntype R = Readonly<Pick<{ a: number; b: string }, \"a\">>;",
+    "options": [
+      "{ a: number }",
+      "{ readonly a: number }",
+      "{ readonly a: number; readonly b: string }",
+      "{ a?: number }"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pick first selects the a property. Readonly then marks that selected property readonly while keeping its number type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 192,
+    "type": "practical",
+    "question": "What is the inferred type of M?\ntype M = { [K in \"a\" | \"b\"]: K };",
+    "options": [
+      "{ a: string; b: string }",
+      "{ a: \"b\"; b: \"a\" }",
+      "string[]",
+      "{ a: \"a\"; b: \"b\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "The mapped type creates one property for each key in the union. The value type is the key itself, so each property holds its own literal key.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "literals"
+    ]
+  },
+  {
+    "id": 193,
+    "type": "practical",
+    "question": "What is the inferred type of U?\ntype Unwrap<T> = T extends Array<infer E> ? E : T;\ntype U = Unwrap<string[]>;",
+    "options": [
+      "string",
+      "string[]",
+      "never",
+      "unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "The checked type matches Array<infer E>, so E is inferred as string. The conditional type returns that inferred element type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "inference"
+    ]
+  },
+  {
+    "id": 194,
+    "type": "practical",
+    "question": "What is the inferred type of P?\ntype P = Capitalize<\"click\" | \"hover\">;",
+    "options": [
+      "\"click\" | \"hover\"",
+      "string",
+      "\"Click\" | \"Hover\"",
+      "\"CLICK\" | \"HOVER\""
+    ],
+    "correctIndex": 2,
+    "explanation": "The intrinsic Capitalize type uppercases the first character of each string literal member. It does not change the remaining characters.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "literals"
+    ]
+  },
+  {
+    "id": 195,
+    "type": "practical",
+    "question": "What is the inferred type of c?\nconst c = { a: 1, b: \"x\" } satisfies Record<string, number | string>;",
+    "options": [
+      "Record<string, number | string>",
+      "{ a: number; b: string }",
+      "{ a: 1; b: \"x\" }",
+      "any"
+    ],
+    "correctIndex": 1,
+    "explanation": "Satisfies verifies the object against the Record type but preserves its own inferred shape. Mutable object properties widen their literal initializers, giving number and string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 196,
+    "type": "practical",
+    "question": "What is the type of x after the check?\nfunction f(x: string | null) {\n  if (!x) return;\n  return x.length;\n}",
+    "options": [
+      "string | null",
+      "null",
+      "never",
+      "string"
+    ],
+    "correctIndex": 3,
+    "explanation": "Returning from the falsy branch removes null from the union. The remaining type in the code after the check is string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 197,
+    "type": "practical",
+    "question": "What happens when this code is compiled?\nfunction isDate(x: unknown): x is Date {\n  return x instanceof Date;\n}\nlet v: unknown = new Date();\nif (isDate(v)) v.toISOString();",
+    "options": [
+      "It compiles and v is narrowed to Date inside the if",
+      "Compile error: instanceof is not allowed in predicates",
+      "Compile error: unknown cannot hold a Date",
+      "It narrows v to object only"
+    ],
+    "correctIndex": 0,
+    "explanation": "The predicate return type narrows v to Date when the function returns true. The Date method call is then valid inside the branch.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 198,
+    "type": "practical",
+    "question": "What is the inferred type of r?\ntype Msg = { type: \"text\"; body: string } | { type: \"image\"; url: string };\nfunction f(m: Msg) {\n  if (m.type === \"image\") return m.url;\n  return m.body;\n}\nconst r = f({ type: \"text\", body: \"hi\" });",
+    "options": [
+      "\"hi\"",
+      "string | undefined",
+      "string",
+      "never"
+    ],
+    "correctIndex": 2,
+    "explanation": "The discriminant check narrows the image branch to its url property, and the remaining branch to body. Both return expressions are strings, so r is string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 199,
+    "type": "practical",
+    "question": "What happens at the last line?\nconst obj = {\n  n: 1,\n  get(this: { n: number }) { return this.n; }\n};\nconst get = obj.get;\nget();",
+    "options": [
+      "It returns 1",
+      "Compile error: extracted function has an incompatible this context",
+      "It returns undefined",
+      "It logs the method body"
+    ],
+    "correctIndex": 1,
+    "explanation": "Extracting the method loses its original receiver. The bare call has a void this context, which does not match the declared this type.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "this-parameter",
+      "function-types"
+    ]
+  },
+  {
+    "id": 200,
+    "type": "practical",
+    "question": "What is the value of total?\nfunction apply(cb: (n: number) => number) {\n  return cb(3);\n}\nconst total = apply((n) => n * n) + apply((n) => n + 1);",
+    "options": [
+      "10",
+      "12",
+      "6",
+      "13"
+    ],
+    "correctIndex": 3,
+    "explanation": "The first callback receives 3 and returns 9. The second returns 4, so the sum stored in total is 13.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "function-types"
+    ]
+  },
+  {
+    "id": 201,
+    "type": "theoretical",
+    "question": "What is a parameter property in a TypeScript class?",
+    "options": [
+      "A property declared with a getter only",
+      "A property whose type is always unknown",
+      "A property whose type is inferred from a decorator",
+      "A constructor parameter marked public, private, protected, or readonly that also creates a property"
+    ],
+    "correctIndex": 3,
+    "explanation": "Marking a constructor parameter with an access modifier or readonly both declares and initializes an instance property from the argument. It avoids writing a separate field and assignment.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 202,
+    "type": "theoretical",
+    "question": "What does the readonly modifier on a class property prevent?",
+    "options": [
+      "Assignment after construction, except in the constructor",
+      "Reading the property from outside the class",
+      "Subclassing the containing class",
+      "Using the property as a type argument"
+    ],
+    "correctIndex": 0,
+    "explanation": "A readonly property can be initialized at its declaration or in the constructor, but later assignments are errors. It does not by itself change visibility.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 203,
+    "type": "theoretical",
+    "question": "What is the default access level of a class member when no modifier is written?",
+    "options": [
+      "private",
+      "protected",
+      "public",
+      "internal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Members are public by default, so they can be read and written wherever the class is visible. An explicit public keyword documents the same behavior.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 204,
+    "type": "theoretical",
+    "question": "Which modifier allows access from the declaring class and its subclasses but not from unrelated code?",
+    "options": [
+      "readonly",
+      "public",
+      "private",
+      "protected"
+    ],
+    "correctIndex": 3,
+    "explanation": "protected permits access through instances of the declaring class or its subclasses. Unrelated code cannot read or write a protected member.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 205,
+    "type": "theoretical",
+    "question": "How does a # private field differ from a member declared with the private keyword?",
+    "options": [
+      "A # field is erased from emitted JavaScript entirely",
+      "The private keyword enforces privacy at runtime while # does not",
+      "A # field uses JavaScript private field syntax and cannot be accessed outside the class body, while private is enforced only by the checker",
+      "The private keyword only works on static members"
+    ],
+    "correctIndex": 2,
+    "explanation": "TypeScript private is erased and enforced only during checking, so bracket access can bypass it at runtime. JavaScript # fields are enforced by the runtime and are not string-keyed properties.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 206,
+    "type": "theoretical",
+    "question": "What happens when you try to instantiate an abstract class with new?",
+    "options": [
+      "It creates an instance with abstract methods set to undefined",
+      "It compiles only under strict mode",
+      "It returns the subclass constructor",
+      "It produces a compile error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Abstract classes are intended only as base classes, so new on one is a compile error. A concrete subclass must be instantiated instead.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "classes"
+    ]
+  },
+  {
+    "id": 207,
+    "type": "theoretical",
+    "question": "What does an abstract method declaration specify?",
+    "options": [
+      "A private implementation shared by subclasses",
+      "A static method that cannot be overridden",
+      "A signature that every concrete subclass must implement",
+      "A method whose body is generated at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "An abstract method declares only a signature, with no body. Concrete derived classes must provide an implementation with a compatible signature.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes"
+    ]
+  },
+  {
+    "id": 208,
+    "type": "theoretical",
+    "question": "What is a decorator in TypeScript?",
+    "options": [
+      "A type-only alias for an interface",
+      "A compiler flag that disables checking",
+      "A runtime assertion library",
+      "A function applied to a class or member to observe, modify, or replace it"
+    ],
+    "correctIndex": 3,
+    "explanation": "Decorators are expressions invoked for classes, methods, accessors, fields, or parameters. They run when the declaration is evaluated, not when an instance is created.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts"
+    ]
+  },
+  {
+    "id": 209,
+    "type": "theoretical",
+    "question": "What is a decorator factory?",
+    "options": [
+      "A decorator applied only to parameters",
+      "A function that takes arguments and returns the decorator function to apply",
+      "A built-in decorator that creates a class",
+      "A compiler option that generates decorators"
+    ],
+    "correctIndex": 1,
+    "explanation": "Writing @factory(options) first calls factory with those options, then applies the returned function as the decorator. This pattern lets decorators be configured.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts"
+    ]
+  },
+  {
+    "id": 210,
+    "type": "theoretical",
+    "question": "Which tsconfig option enables the legacy decorator syntax supported by TypeScript?",
+    "options": [
+      "experimentalDecorators",
+      "declaration",
+      "emitDecoratorMetadata",
+      "allowSyntheticDefaultImports"
+    ],
+    "correctIndex": 0,
+    "explanation": "experimentalDecorators turns on classic decorator emit and checking. emitDecoratorMetadata is a separate option that adds design-time type metadata.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 211,
+    "type": "theoretical",
+    "question": "What does a file with a top-level export or import become in TypeScript?",
+    "options": [
+      "A script sharing global variables",
+      "An ambient declaration file",
+      "A module with its own scope",
+      "A namespace automatically merged with global scope"
+    ],
+    "correctIndex": 2,
+    "explanation": "Any file containing a top-level import or export is a module, so its declarations are not global. Other files must import what they need.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 212,
+    "type": "theoretical",
+    "question": "What does import type { T } from a module do?",
+    "options": [
+      "Imports T as a runtime value and a type",
+      "Copies the implementation of T into the current file",
+      "Renames T to a local variable named type",
+      "Imports T only for type positions and is erased from emitted JavaScript"
+    ],
+    "correctIndex": 3,
+    "explanation": "An import type clause can only be used in type positions and is removed during emit. It expresses that no runtime dependency is needed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules",
+      "type-annotations"
+    ]
+  },
+  {
+    "id": 213,
+    "type": "theoretical",
+    "question": "How is a default export imported without using a named binding?",
+    "options": [
+      "import { default as name } is the only form",
+      "export name from the module",
+      "require name from the module",
+      "import name from the module"
+    ],
+    "correctIndex": 3,
+    "explanation": "A default export can be imported with any local name using a default import. It can also be imported explicitly as import { default as name }.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 214,
+    "type": "theoretical",
+    "question": "What is the effect of export * from another module?",
+    "options": [
+      "It re-exports all named exports of that module, but not its default export",
+      "It copies the source file text into the current file",
+      "It makes that module a global script",
+      "It re-exports only the default export"
+    ],
+    "correctIndex": 0,
+    "explanation": "A star re-export forwards every named export from the target module. The default export is deliberately excluded and must be re-exported separately.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 215,
+    "type": "theoretical",
+    "question": "What is the main purpose of a .d.ts declaration file?",
+    "options": [
+      "To contain executable application code",
+      "To describe the types of an existing JavaScript library without implementation bodies",
+      "To configure the module bundler",
+      "To store compiled JavaScript output"
+    ],
+    "correctIndex": 1,
+    "explanation": "Declaration files declare the shape of values, types, and modules while containing no runtime implementation. They let TypeScript check code that uses plain JavaScript.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 216,
+    "type": "theoretical",
+    "question": "What does the declare modifier do in a declaration file?",
+    "options": [
+      "It emits a runtime stub for the declaration",
+      "It marks a symbol as deprecated",
+      "It introduces a declaration that is assumed to exist elsewhere, with no emitted code",
+      "It forces the symbol to be private"
+    ],
+    "correctIndex": 2,
+    "explanation": "declare introduces an ambient declaration, telling the checker that a value or module exists at runtime without emitting code for it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 217,
+    "type": "theoretical",
+    "question": "What does an ambient module declaration such as declare module for a library provide?",
+    "options": [
+      "A description of the exports of a module that has no available types",
+      "An implementation of the library written in TypeScript",
+      "A build script for the library",
+      "A rename of the library to another package"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ambient module declarations describe an external module shape so imports can be typed even when no declaration file ships with the package. They emit no JavaScript.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 218,
+    "type": "theoretical",
+    "question": "What is a TypeScript namespace primarily used for?",
+    "options": [
+      "Declaring a union of object types",
+      "Defining a generic constraint",
+      "Replacing ES modules in all new code",
+      "Organizing declarations into a named scope and grouping related exports"
+    ],
+    "correctIndex": 3,
+    "explanation": "Namespaces group related values and types under a single name and can be split across files. ES modules are generally preferred for new code.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 219,
+    "type": "theoretical",
+    "question": "Which members of a namespace are visible from outside it?",
+    "options": [
+      "All members by default",
+      "Only static members",
+      "Only members marked public",
+      "Only members marked export"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inside a namespace, members must be exported to be accessible through the namespace name. Unexported members remain private to the namespace.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 220,
+    "type": "theoretical",
+    "question": "What does a triple-slash reference directive with a path attribute do?",
+    "options": [
+      "Imports a default export at runtime",
+      "Emits a JavaScript import statement",
+      "Adds another file to the compilation and makes its declarations visible",
+      "Declares a global variable"
+    ],
+    "correctIndex": 2,
+    "explanation": "A triple-slash reference instructs the compiler to include another file, which is useful for ordering declaration files. It is different from a runtime import.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces",
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 221,
+    "type": "theoretical",
+    "question": "Where do compiler options live in a tsconfig.json file?",
+    "options": [
+      "In the files array only",
+      "Under the scripts object",
+      "Under the compilerOptions object",
+      "In a separate package.json field named typescript"
+    ],
+    "correctIndex": 2,
+    "explanation": "compilerOptions holds settings such as target, module, and strict. The include and exclude arrays select which files are part of the program.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 222,
+    "type": "theoretical",
+    "question": "What does the include array in tsconfig.json control?",
+    "options": [
+      "Which packages are installed",
+      "Which files are part of the compilation",
+      "Which JavaScript features are emitted",
+      "Which editor theme is used"
+    ],
+    "correctIndex": 1,
+    "explanation": "include uses glob patterns to select source files for the program. exclude can then remove files matched by include.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 223,
+    "type": "theoretical",
+    "question": "What does extending another tsconfig file do?",
+    "options": [
+      "It runs the base config as a script",
+      "It merges the source files into one file",
+      "It inherits the base options, which the child may override",
+      "It disables type checking in the base config"
+    ],
+    "correctIndex": 2,
+    "explanation": "The extends field loads another configuration file and merges its options into the current one, with local settings taking precedence.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 224,
+    "type": "theoretical",
+    "question": "What does the strict compiler flag do?",
+    "options": [
+      "Turns off all error reporting",
+      "Only affects emitted JavaScript formatting",
+      "Enables decorators",
+      "Enables a family of strict type-checking options"
+    ],
+    "correctIndex": 3,
+    "explanation": "strict enables options such as noImplicitAny, strictNullChecks, strictFunctionTypes, and strictPropertyInitialization. Individual options can still be turned off.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 225,
+    "type": "theoretical",
+    "question": "Under strictNullChecks, what is the type of an optional property value when it is read?",
+    "options": [
+      "The declared type unioned with undefined",
+      "Always the declared type with no undefined",
+      "unknown",
+      "never"
+    ],
+    "correctIndex": 0,
+    "explanation": "An optional property may be absent, so reading it produces the declared type plus undefined. A guard or optional chaining is needed before use.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 226,
+    "type": "theoretical",
+    "question": "What error does noImplicitAny report?",
+    "options": [
+      "An unused import",
+      "A variable or parameter whose type can only be inferred as any",
+      "A missing return statement in a void function",
+      "An enum member without a value"
+    ],
+    "correctIndex": 1,
+    "explanation": "noImplicitAny reports declarations where TypeScript would otherwise silently choose any. Adding an annotation or improving inference resolves it.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 227,
+    "type": "theoretical",
+    "question": "What does strictFunctionTypes enforce for function parameter positions?",
+    "options": [
+      "Parameters are always bivariant",
+      "Return types are ignored",
+      "A function accepting a wider parameter type is assignable where a narrower one is expected, but not the reverse",
+      "All parameters must be optional"
+    ],
+    "correctIndex": 2,
+    "explanation": "Function parameters are checked contravariantly: a handler that accepts more is safe where a handler accepting less is expected. Methods are exempt from this stricter check.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "function-types"
+    ]
+  },
+  {
+    "id": 228,
+    "type": "theoretical",
+    "question": "What does the target compiler option control?",
+    "options": [
+      "The directory where output is written",
+      "The module package manager",
+      "The maximum number of errors reported",
+      "The ECMAScript version of emitted JavaScript"
+    ],
+    "correctIndex": 3,
+    "explanation": "target selects the JavaScript language version for output, so newer syntax may be downleveled. It also affects the default lib.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 229,
+    "type": "theoretical",
+    "question": "What does the module compiler option determine?",
+    "options": [
+      "The module code generation format, such as CommonJS or ES modules",
+      "The names of type declarations",
+      "The source file encoding",
+      "The order of compilation"
+    ],
+    "correctIndex": 0,
+    "explanation": "module controls how import and export syntax is emitted, for example require calls for CommonJS or native ES module syntax. It is distinct from target.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "modules"
+    ]
+  },
+  {
+    "id": 230,
+    "type": "theoretical",
+    "question": "What does noEmit do?",
+    "options": [
+      "Deletes all emitted files",
+      "Skips type checking",
+      "Runs the compiler in watch mode",
+      "Checks types without writing output files"
+    ],
+    "correctIndex": 3,
+    "explanation": "noEmit keeps type checking but writes no JavaScript or declaration files. It is commonly used when another tool handles transpilation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 231,
+    "type": "theoretical",
+    "question": "What does the lib compiler option specify?",
+    "options": [
+      "Third-party packages to install",
+      "The output file names",
+      "The set of built-in library declaration files available to the program",
+      "The list of decorators to enable"
+    ],
+    "correctIndex": 2,
+    "explanation": "lib selects built-in declarations such as DOM or ES2020. With a restricted lib, globals such as document may be unknown.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 232,
+    "type": "theoretical",
+    "question": "What does the declaration compiler option produce?",
+    "options": [
+      "A source map for each file",
+      "A JavaScript bundle",
+      "A list of unused declarations",
+      "A .d.ts file describing the public types of the compiled source"
+    ],
+    "correctIndex": 3,
+    "explanation": "declaration emits .d.ts files alongside JavaScript output so consumers get type information without the implementation.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 233,
+    "type": "theoretical",
+    "question": "What does emitDeclarationOnly require and do?",
+    "options": [
+      "It requires declaration and writes only .d.ts files, emitting no JavaScript",
+      "It requires noEmit and writes only source maps",
+      "It works without declaration and writes only .js",
+      "It emits declarations into a single bundle file"
+    ],
+    "correctIndex": 0,
+    "explanation": "emitDeclarationOnly can only be used when declaration is enabled and suppresses JavaScript output. Another tool is then responsible for transpiling.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 234,
+    "type": "theoretical",
+    "question": "What does declarationMap add when declaration emit is enabled?",
+    "options": [
+      "An index of all exported symbols",
+      "A map from generated declarations back to the original TypeScript source",
+      "A copy of each .d.ts file in JavaScript form",
+      "An inline copy of the implementation"
+    ],
+    "correctIndex": 1,
+    "explanation": "declarationMap emits .d.ts.map files so editors can navigate from a declaration to its original source instead of the generated file.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 235,
+    "type": "theoretical",
+    "question": "What does setting composite to true require?",
+    "options": [
+      "The project must have exactly one source file",
+      "The project cannot import from other projects",
+      "All files must be included in the project and declaration emit must be enabled",
+      "The project must disable incremental builds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Composite projects need a discoverable file list and declaration output so other projects can consume them. TypeScript enables declaration by default for composite projects.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 236,
+    "type": "theoretical",
+    "question": "What does the references array in tsconfig.json list?",
+    "options": [
+      "npm packages to install",
+      "Files to exclude from the build",
+      "Global type declarations",
+      "Other projects that this project depends on"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each reference names a composite project whose output this project may import. The build tool uses these edges to order builds.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 237,
+    "type": "theoretical",
+    "question": "What does tsc --build do for a solution with project references?",
+    "options": [
+      "Builds projects that are out of date in dependency order",
+      "Compiles every file twice",
+      "Ignores project references entirely",
+      "Only type checks the root project"
+    ],
+    "correctIndex": 0,
+    "explanation": "Build mode walks the reference graph and rebuilds only projects whose inputs or outputs are stale. It uses build info files to track up-to-date state.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "build-tools"
+    ]
+  },
+  {
+    "id": 238,
+    "type": "theoretical",
+    "question": "What does the incremental compiler option add?",
+    "options": [
+      "Automatic code formatting",
+      "A .tsbuildinfo file that records program state between builds",
+      "A bundled output file",
+      "Parallel type checking threads"
+    ],
+    "correctIndex": 1,
+    "explanation": "incremental writes a build info file that lets later builds reuse information about unchanged files. Composite projects enable it automatically.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 239,
+    "type": "theoretical",
+    "question": "What does TypeScript watch mode do?",
+    "options": [
+      "Watches the npm registry for updates",
+      "Reformats files on save",
+      "Rebuilds the program when source files change",
+      "Runs the emitted JavaScript after each save"
+    ],
+    "correctIndex": 2,
+    "explanation": "The --watch flag keeps the compiler running and recompiles when included files change. Incremental information makes repeated builds faster.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 240,
+    "type": "theoretical",
+    "question": "What does an asserts parameterName is Type return type do?",
+    "options": [
+      "Returns a boolean that can be stored",
+      "Throws only in strict mode",
+      "Declares a type guard usable in filters only",
+      "Narrows the asserted expression in the caller after a successful call"
+    ],
+    "correctIndex": 3,
+    "explanation": "An assertion function returns void at runtime but tells control flow analysis that the asserted condition holds after the call. A failed assertion must throw.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 241,
+    "type": "theoretical",
+    "question": "What is required for TypeScript to apply an assertion signature at a call site?",
+    "options": [
+      "The call target must have an explicit type annotation",
+      "The function must be async",
+      "The argument must be a literal",
+      "The file must be a module"
+    ],
+    "correctIndex": 0,
+    "explanation": "Assertion calls require every name in the call target to be declared with an explicit type annotation, otherwise TypeScript reports TS2775. A plain function declaration with an asserts return type satisfies this.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions"
+    ]
+  },
+  {
+    "id": 242,
+    "type": "theoretical",
+    "question": "Which TypeScript release made type aliases able to reference themselves directly?",
+    "options": [
+      "TypeScript 2.0",
+      "TypeScript 5.0",
+      "TypeScript 3.0",
+      "TypeScript 3.7"
+    ],
+    "correctIndex": 3,
+    "explanation": "TypeScript 3.7 allowed recursive type aliases, enabling types such as JSON trees or linked lists to refer to themselves. Conditional types can also recurse.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 243,
+    "type": "theoretical",
+    "question": "What does a type such as a node with a value and a next node or null describe?",
+    "options": [
+      "An invalid circular reference that cannot be compiled",
+      "An array with a fixed length",
+      "A recursive structure where each node may point to another node or null",
+      "A union of number and null only"
+    ],
+    "correctIndex": 2,
+    "explanation": "A self reference is legal in a type alias and describes linked data of arbitrary depth. Null terminates the chain.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types"
+    ]
+  },
+  {
+    "id": 244,
+    "type": "theoretical",
+    "question": "What does a class expression produce when assigned to a variable?",
+    "options": [
+      "A singleton instance",
+      "A plain object literal",
+      "A type alias only",
+      "A constructor function value that can be called with new"
+    ],
+    "correctIndex": 3,
+    "explanation": "A class expression evaluates to the constructor itself, so assigning it gives a value usable with new, and its instance type can be referenced with InstanceType.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 245,
+    "type": "theoretical",
+    "question": "How do getters and setters appear in a class type?",
+    "options": [
+      "As methods named getX and setX",
+      "As a single property whose type is the getter return type, writable only if a setter exists",
+      "As private fields",
+      "As static members only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accessors are modeled as properties in the type system. A getter without a setter produces a readonly property.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 246,
+    "type": "theoretical",
+    "question": "Can a subclass widen a private member to public when overriding?",
+    "options": [
+      "Yes, but only with the override keyword",
+      "Yes, modifiers do not affect assignability",
+      "No, a derived class cannot access or override a private member at all",
+      "No, but it can rename the member"
+    ],
+    "correctIndex": 2,
+    "explanation": "Private members are confined to the declaring class, so a subclass neither sees nor overrides them. A protected member, by contrast, can be made public in a derived class.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 247,
+    "type": "theoretical",
+    "question": "What happens when two interfaces with the same name are declared in the same scope?",
+    "options": [
+      "The second declaration is an error",
+      "The first declaration is discarded",
+      "They create a union type",
+      "They merge into a single interface combining their members"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interface declarations merge, which is useful for adding members to existing types such as global interfaces. Type aliases cannot merge in the same way.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces"
+    ]
+  },
+  {
+    "id": 248,
+    "type": "theoretical",
+    "question": "What is a difference between a type alias of an object shape and an interface?",
+    "options": [
+      "Interfaces cannot be implemented by classes",
+      "Type aliases can describe unions and primitives, while interfaces describe object shapes and can merge",
+      "Type aliases cannot be exported",
+      "Interfaces cannot have optional members"
+    ],
+    "correctIndex": 1,
+    "explanation": "Type aliases name any type expression, including unions and tuples; interfaces declare object shapes and participate in declaration merging. Classes can implement either.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "type-aliases",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 249,
+    "type": "theoretical",
+    "question": "What does a generic class allow?",
+    "options": [
+      "Only one instance to exist",
+      "Methods that always return any",
+      "Type parameters that are fixed when the instance is created",
+      "Inheritance from multiple classes"
+    ],
+    "correctIndex": 2,
+    "explanation": "A class can declare type parameters used in fields and method signatures. Each instantiation supplies its own type arguments.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "classes"
+    ]
+  },
+  {
+    "id": 250,
+    "type": "theoretical",
+    "question": "What is contextual typing?",
+    "options": [
+      "Inferring a parameter type from the expected function type at the call site",
+      "Inferring a variable type from its own initializer only",
+      "Converting every literal to its widest primitive",
+      "Deciding module resolution from file names"
+    ],
+    "correctIndex": 0,
+    "explanation": "When a function expression is assigned to a typed target, its parameters take their types from that target. This is why callback parameters often need no annotation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "function-types"
+    ]
+  },
+  {
+    "id": 251,
+    "type": "practical",
+    "question": "What is the inferred type of p.name?\nclass P {\n  constructor(public name: string) {}\n}\nconst p = new P(\"Ada\");\np.name;",
+    "options": [
+      "string",
+      "unknown",
+      "any",
+      "P"
+    ],
+    "correctIndex": 0,
+    "explanation": "The constructor parameter marked public is a parameter property, so it creates and initializes a name field. Reading it yields string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 252,
+    "type": "practical",
+    "question": "What happens at the last line?\nclass C {\n  readonly id = 1;\n}\nconst c = new C();\nc.id = 2;",
+    "options": [
+      "It compiles and changes id to 2",
+      "It logs a warning but compiles",
+      "It is a compile error because id is readonly",
+      "It throws a runtime TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "readonly permits initialization at declaration or in the constructor only. An assignment through an instance is a compile error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 253,
+    "type": "practical",
+    "question": "What happens at the last line?\nclass A {\n  private secret = 1;\n}\nconst a = new A();\na.secret;",
+    "options": [
+      "It returns 1",
+      "It returns undefined",
+      "It is a compile error because secret is private",
+      "It throws at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "TypeScript private members are only accessible inside the declaring class, so the property access is rejected during checking.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 254,
+    "type": "practical",
+    "question": "What does log() return?\nclass A {\n  protected value = 7;\n}\nclass B extends A {\n  log() { return this.value; }\n}\nconsole.log(new B().log());",
+    "options": [
+      "undefined",
+      "0",
+      "A compile error because value is protected",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Protected members are visible inside subclasses, so B can read value through this. Calling log prints 7.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 255,
+    "type": "practical",
+    "question": "What happens at the last line?\nclass A {\n  #count = 3;\n  get() { return this.#count; }\n}\nnew A().get();",
+    "options": [
+      "It returns 3",
+      "It is a compile error because #count cannot be read inside the class",
+      "It returns undefined",
+      "It throws because private fields need a constructor"
+    ],
+    "correctIndex": 0,
+    "explanation": "JavaScript # fields are accessible anywhere inside the class body, including methods. The getter returns 3.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 256,
+    "type": "practical",
+    "question": "What happens when this file is compiled?\nabstract class Shape {\n  abstract area(): number;\n}\nconst s = new Shape();",
+    "options": [
+      "It compiles and s.area() returns undefined",
+      "It is a compile error because an abstract class cannot be instantiated",
+      "It compiles because area has no body",
+      "It throws only at runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "new on an abstract class is a compile error. A concrete subclass must implement area before it can be instantiated.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes"
+    ]
+  },
+  {
+    "id": 257,
+    "type": "practical",
+    "question": "What does this code print?\nabstract class Base {\n  abstract run(): number;\n  log() { return this.run(); }\n}\nclass Impl extends Base {\n  run() { return 5; }\n}\nconsole.log(new Impl().log());",
+    "options": [
+      "0",
+      "undefined",
+      "A compile error because log cannot call an abstract method",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Impl supplies the required run implementation, so the concrete subclass can be instantiated. log calls run and returns 5.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "classes"
+    ]
+  },
+  {
+    "id": 258,
+    "type": "practical",
+    "question": "What does this code log?\nfunction mark(target: Function) { console.log(\"decorated\"); }\n@mark\nclass A {}\nnew A();",
+    "options": [
+      "decorated twice",
+      "Nothing",
+      "decorated once, when the class is defined",
+      "decorated once, when new A() runs"
+    ],
+    "correctIndex": 2,
+    "explanation": "A class decorator is applied once when the class declaration is evaluated, before any instance is constructed. It does not run on each instantiation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts"
+    ]
+  },
+  {
+    "id": 259,
+    "type": "practical",
+    "question": "Which tsconfig change makes this snippet compile?\nfunction sealed(target: Function) { return target; }\n@sealed\nclass A {}",
+    "options": [
+      "Set declaration to true",
+      "Set experimentalDecorators to true",
+      "Set allowJs to true",
+      "Set noEmit to true"
+    ],
+    "correctIndex": 1,
+    "explanation": "Legacy decorator syntax requires the experimentalDecorators compiler option. Without it, TypeScript reports that decorators are not valid here.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 260,
+    "type": "practical",
+    "question": "What is the value of n at runtime?\n// a.ts\nexport const n = 2;\n// b.ts\nimport { n } from \"./a\";\nconsole.log(n);",
+    "options": [
+      "undefined",
+      "2",
+      "A compile error because n is not exported",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "The named import binds to the exported value from a.ts, so the log prints 2.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 261,
+    "type": "practical",
+    "question": "What is the value of answer?\n// a.ts\nexport default 42;\n// b.ts\nimport result from \"./a\";\nconst answer = result;",
+    "options": [
+      "undefined",
+      "42",
+      "A compile error because default exports need braces",
+      "null"
+    ],
+    "correctIndex": 1,
+    "explanation": "A default import may use any local name, here result. It binds to the value 42 exported by a.ts.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 262,
+    "type": "practical",
+    "question": "What happens in b.ts?\n// a.ts\nexport const one = 1;\n// b.ts\nimport { two } from \"./a\";\nconsole.log(two);",
+    "options": [
+      "It prints undefined",
+      "It prints 1",
+      "It is a compile error because two is not exported from ./a",
+      "It compiles only with allowJs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Named imports must match an exported name. Since a.ts exports only one, the import of two is a compile error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 263,
+    "type": "practical",
+    "question": "What is the inferred type of value?\ndeclare module \"legacy\" {\n  export function run(): number;\n}\nimport { run } from \"legacy\";\nconst value = run();",
+    "options": [
+      "any",
+      "number",
+      "unknown",
+      "never"
+    ],
+    "correctIndex": 1,
+    "explanation": "The ambient module declaration gives run a number return type, so the call expression is inferred as number. No implementation is emitted for the declaration.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 264,
+    "type": "practical",
+    "question": "What does this declaration allow?\ndeclare const VERSION: string;\nconsole.log(VERSION.toUpperCase());",
+    "options": [
+      "It declares a global string value assumed to exist at runtime",
+      "It creates a string constant in emitted JavaScript",
+      "It is a compile error because declare cannot be used in a .ts file",
+      "It changes VERSION to a number"
+    ],
+    "correctIndex": 0,
+    "explanation": "declare introduces an ambient value: TypeScript knows its type but emits no code and assumes the runtime provides it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 265,
+    "type": "practical",
+    "question": "What does this print?\nnamespace Utils {\n  export const double = (n: number) => n * 2;\n}\nconsole.log(Utils.double(3));",
+    "options": [
+      "3",
+      "undefined",
+      "A compile error because double is not exported",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "double is exported from the namespace and therefore accessible as Utils.double. Multiplying 3 by 2 prints 6.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 266,
+    "type": "practical",
+    "question": "What happens at the last line?\nnamespace Utils {\n  const secret = 1;\n  export const get = () => secret;\n}\nUtils.secret;",
+    "options": [
+      "It returns 1",
+      "It returns undefined",
+      "It is a compile error because secret is not exported from the namespace",
+      "It compiles because namespace members are public by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unexported namespace members are private to the namespace. Only get is visible from outside.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces"
+    ]
+  },
+  {
+    "id": 267,
+    "type": "practical",
+    "question": "With compilerOptions.strict set to true, what happens here?\nlet count: number = null;\nconsole.log(count);",
+    "options": [
+      "It compiles because null is assignable to number",
+      "It compiles only in non-strict mode and is an error under strictNullChecks",
+      "It logs null at runtime",
+      "It infers count as any"
+    ],
+    "correctIndex": 1,
+    "explanation": "strict turns on strictNullChecks, so null is not assignable to number. The declaration requires number | null or a non-null value.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 268,
+    "type": "practical",
+    "question": "A child config extends a base with strict set to true. What happens here?\nfunction identity(x) {\n  return x;\n}\nidentity(1);",
+    "options": [
+      "It compiles because strict does not affect parameters",
+      "It reports an implicit any error for x",
+      "It infers x as number",
+      "It reports an unused variable error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inherited strict enables noImplicitAny, so a parameter with no inferable type is an error. Adding a type annotation fixes it.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 269,
+    "type": "practical",
+    "question": "With noImplicitAny enabled, which line is an error?\nfunction first(x) {\n  return x[0];\n}\nfirst([1]);",
+    "options": [
+      "Line 1, because x implicitly has an any type",
+      "Line 2, because indexing is not allowed",
+      "Line 3, because the argument is an array",
+      "No line; inference succeeds"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without an annotation or contextual type, x would be any, which noImplicitAny forbids. Array indexing itself is fine once x is typed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 270,
+    "type": "practical",
+    "question": "With target set to ES5, what is the emitted JavaScript for this line?\nconst answer: number = 42;",
+    "options": [
+      "const answer = 42;",
+      "var answer = 42;",
+      "let answer = 42;",
+      "var answer: number = 42;"
+    ],
+    "correctIndex": 1,
+    "explanation": "ES5 output downlevels const declarations to var. Type annotations are erased regardless of target.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 271,
+    "type": "practical",
+    "question": "With noEmit set to true, what happens when compiling this file?\nexport const port = 8080;",
+    "options": [
+      "No JavaScript file is written but types are checked",
+      "A JavaScript file is written with no type checking",
+      "The file is deleted",
+      "A declaration file is always written instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "noEmit suppresses output while keeping type checking enabled. Another tool must handle transpilation.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 272,
+    "type": "practical",
+    "question": "With lib set to ES2020 only, what happens here?\nconst el = document.querySelector(\"p\");",
+    "options": [
+      "It compiles because DOM is built in",
+      "It is a compile error because document is not declared in the selected libs",
+      "It returns any",
+      "It emits a runtime import for document"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lib option chooses which built-in declarations are available. Without DOM, the global document is unknown to the compiler.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 273,
+    "type": "practical",
+    "question": "With declaration set to true, which .d.ts body is emitted?\nexport function greet(name: string): string {\n  return \"hi \" + name;\n}",
+    "options": [
+      "export declare function greet(name: string): string;",
+      "export function greet(name: string) { return string; }",
+      "export const greet: (name: string) => void;",
+      "declare const greet: any;"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declaration emit keeps the exported signature and removes the implementation body. The annotated return type is preserved.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 274,
+    "type": "practical",
+    "question": "With emitDeclarationOnly and declaration both true, what is produced?\nexport const n: number = 1;",
+    "options": [
+      "Only a .js file",
+      "Both a .js file and a .d.ts file",
+      "Only a .d.ts file",
+      "A source map only"
+    ],
+    "correctIndex": 2,
+    "explanation": "emitDeclarationOnly writes declaration files and suppresses JavaScript output. It requires declaration to be enabled.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 275,
+    "type": "practical",
+    "question": "With composite set to true, what error can occur if this file is not matched by include?\nexport const value = 1;",
+    "options": [
+      "TS6307, the file is not listed within the file list of the project",
+      "TS2304, cannot find name value",
+      "TS2322, type mismatch",
+      "No error; composite ignores include"
+    ],
+    "correctIndex": 0,
+    "explanation": "Composite projects require every source file to be listed in the project file list. Unmatched files are reported with TS6307.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 276,
+    "type": "practical",
+    "question": "The root tsconfig references a composite project in ./core. What does tsc --build do?\nimport { helper } from \"./core\";\nhelper();",
+    "options": [
+      "It skips the referenced project entirely",
+      "It builds ./core first if it is out of date, then the root project",
+      "It builds the root project first and ignores core",
+      "It publishes the output to npm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Build mode respects the reference graph, building dependencies before dependents. Rebuilds are limited to projects that are out of date.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "build-tools"
+    ]
+  },
+  {
+    "id": 277,
+    "type": "practical",
+    "question": "With incremental set to true, what extra artifact appears after a build?\nexport const ready = true;",
+    "options": [
+      "A .tsbuildinfo file",
+      "A .css file",
+      "A package-lock.json file",
+      "A .d.ts.map file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Incremental builds write a .tsbuildinfo file recording the state of the program. Later builds use it to skip unchanged work.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 278,
+    "type": "practical",
+    "question": "What does running tsc --watch do with this file?\nexport const value = 1;",
+    "options": [
+      "It compiles once and exits",
+      "It recompiles whenever value or other included files change",
+      "It starts a web server",
+      "It only formats the file"
+    ],
+    "correctIndex": 1,
+    "explanation": "Watch mode keeps the compiler alive and rebuilds after changes to included files. Combined with incremental, repeated builds are faster.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 279,
+    "type": "practical",
+    "question": "What is the type of x on the last line?\nfunction assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"bad\");\n}\nlet x: unknown = \"ok\";\nassertString(x);\nx.toUpperCase();",
+    "options": [
+      "unknown",
+      "never",
+      "any",
+      "string"
+    ],
+    "correctIndex": 3,
+    "explanation": "The assertion signature narrows x to string after the call because a non-string value would have thrown.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 280,
+    "type": "practical",
+    "question": "What error is reported at the last line?\nfunction assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"bad\");\n}\nconst check = assertString;\nlet value: unknown = \"ok\";\ncheck(value);",
+    "options": [
+      "TS2775, the call target needs an explicit type annotation",
+      "TS2322, unknown is not assignable to string",
+      "TS2304, cannot find name check",
+      "No error"
+    ],
+    "correctIndex": 0,
+    "explanation": "An assertion call requires every name in the call target to have an explicit type annotation. The alias check has an inferred type, so TS2775 is reported; annotating the alias fixes it.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions"
+    ]
+  },
+  {
+    "id": 281,
+    "type": "practical",
+    "question": "What is the inferred type of first.value?\ntype Node = { value: number; next: Node | null };\nconst first: Node = { value: 1, next: { value: 2, next: null } };\nfirst.value;",
+    "options": [
+      "number",
+      "Node",
+      "unknown",
+      "number | null"
+    ],
+    "correctIndex": 0,
+    "explanation": "Node is a legal recursive alias, and value is declared as number on every node. Reading first.value therefore has type number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 282,
+    "type": "practical",
+    "question": "Which value satisfies Json?\ntype Json = string | number | boolean | null | Json[] | { [key: string]: Json };",
+    "options": [
+      "{ a: [1, { b: true }] }",
+      "new Date()",
+      "{ a: () => 1 }",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recursive aliases allow arrays and objects whose members are themselves Json values. Functions, undefined, and class instances are not part of this union.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 283,
+    "type": "practical",
+    "question": "What is the inferred type of tuple?\nconst tuple = [1, \"a\"];",
+    "options": [
+      "number[]",
+      "readonly [1, \"a\"]",
+      "[number, string]",
+      "(string | number)[]"
+    ],
+    "correctIndex": 3,
+    "explanation": "An array literal without as const is inferred as an array of the union of its element types, not as a tuple. Use as const for a readonly tuple of literal types.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "literals"
+    ]
+  },
+  {
+    "id": 284,
+    "type": "practical",
+    "question": "What is the type of x in the last line?\nfunction f(x: string | number) {\n  if (typeof x === \"string\") return x.length;\n  return x;\n}",
+    "options": [
+      "string | number",
+      "string",
+      "number",
+      "never"
+    ],
+    "correctIndex": 2,
+    "explanation": "After the early return, control flow excludes string, leaving number. The final expression therefore has type number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 285,
+    "type": "practical",
+    "question": "What is the type of K?\nconst config = { host: \"localhost\", port: 80 };\ntype K = keyof typeof config;",
+    "options": [
+      "\"host\" | \"port\"",
+      "string",
+      "keyof any",
+      "number"
+    ],
+    "correctIndex": 0,
+    "explanation": "typeof config gives the object type, and keyof produces the union of its literal property names.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "typeof"
+    ]
+  },
+  {
+    "id": 286,
+    "type": "practical",
+    "question": "What is the inferred type of copy?\nconst original = { id: 1 };\nconst copy: typeof original = { id: 2 };",
+    "options": [
+      "any",
+      "{ id: 1 }",
+      "{ id: number }",
+      "object"
+    ],
+    "correctIndex": 2,
+    "explanation": "A const object property is inferred as number, not a literal type, so typeof original is { id: number }. Adding as const to the object would preserve the literal.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "inference"
+    ]
+  },
+  {
+    "id": 287,
+    "type": "practical",
+    "question": "What happens at the last line?\nconst settings = { port: 80, host: \"localhost\" } satisfies { port: number };\nsettings.port = \"80\";",
+    "options": [
+      "It compiles because port is a string",
+      "It is a compile error because port is inferred as number",
+      "It changes host to a number",
+      "It is a compile error because satisfies forbids extra properties"
+    ],
+    "correctIndex": 1,
+    "explanation": "satisfies checks the object against the target type while preserving its precise inferred types. port remains number, so assigning a string is an error; extra properties are allowed.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "inference"
+    ]
+  },
+  {
+    "id": 288,
+    "type": "practical",
+    "question": "What is the type of Result?\ntype E<T> = T extends string ? \"yes\" : \"no\";\ntype Result = E<\"a\" | 1>;",
+    "options": [
+      "\"yes\"",
+      "\"no\"",
+      "\"yes\" | \"no\"",
+      "never"
+    ],
+    "correctIndex": 2,
+    "explanation": "The checked type is a naked type parameter, so the conditional distributes over the union. Each branch is evaluated separately and the results are unioned.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 289,
+    "type": "practical",
+    "question": "What is the type of Optional?\ntype Optional<T> = { [K in keyof T]?: T[K] };\ntype Optional = Optional<{ a: number; b: string }>;",
+    "options": [
+      "{ a: number; b: string }",
+      "{ a?: number; b?: string }",
+      "{ a?: unknown; b?: unknown }",
+      "Partial<never>"
+    ],
+    "correctIndex": 1,
+    "explanation": "A mapped type iterates over keyof T and the question mark marks each mapped property optional. Property types are taken from T[K].",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "keyof"
+    ]
+  },
+  {
+    "id": 290,
+    "type": "practical",
+    "question": "What is the type of Picked?\ntype Picked = Pick<{ a: number; b: string; c: boolean }, \"a\" | \"c\">;",
+    "options": [
+      "{ a: number; c: boolean }",
+      "{ a: number; b: string }",
+      "{ b: string }",
+      "{ a?: number; c?: boolean }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pick constructs a type from the named keys of T. The selected properties keep their original types and optionality.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "keyof"
+    ]
+  },
+  {
+    "id": 291,
+    "type": "practical",
+    "question": "What is the inferred type of result?\nfunction identity<T>(value: T): T {\n  return value;\n}\nconst result = identity(\"hi\");",
+    "options": [
+      "string",
+      "\"hi\"",
+      "unknown",
+      "T"
+    ],
+    "correctIndex": 0,
+    "explanation": "T is inferred from the argument, and a plain string literal argument is widened to string. The returned value therefore has type string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "inference"
+    ]
+  },
+  {
+    "id": 292,
+    "type": "practical",
+    "question": "What happens at the last line?\nfunction f(x: string): string;\nfunction f(x: number): number;\nfunction f(x: string | number) { return x; }\nf(true);",
+    "options": [
+      "It returns true",
+      "It returns undefined",
+      "It is a compile error because no overload accepts boolean",
+      "It compiles because the implementation accepts any value"
+    ],
+    "correctIndex": 2,
+    "explanation": "Callers see only the overload signatures, not the implementation signature. boolean matches neither overload, so the call is rejected.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 293,
+    "type": "practical",
+    "question": "What is the inferred type of y?\nfunction f(x: number, y?: number) {\n  return y;\n}\nconst y = f(1);",
+    "options": [
+      "number",
+      "number | undefined",
+      "undefined",
+      "any"
+    ],
+    "correctIndex": 1,
+    "explanation": "An optional parameter has type number | undefined inside the function, and the call may return undefined when the argument is omitted.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 294,
+    "type": "practical",
+    "question": "What is the inferred type of total?\nfunction sum(...nums: number[]) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nconst total = sum(1, 2, 3);",
+    "options": [
+      "number",
+      "number[]",
+      "any",
+      "void"
+    ],
+    "correctIndex": 0,
+    "explanation": "A rest parameter is an array inside the function, and reduce with a numeric initial value returns number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "inference"
+    ]
+  },
+  {
+    "id": 295,
+    "type": "practical",
+    "question": "What does this code print?\nenum Color { Red, Green }\nconsole.log(Color.Green);",
+    "options": [
+      "\"Green\"",
+      "undefined",
+      "0",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Numeric enums auto-increment from zero, so Red is 0 and Green is 1. The runtime enum object holds numeric values.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums"
+    ]
+  },
+  {
+    "id": 296,
+    "type": "practical",
+    "question": "What is the type of dir?\nconst dir = \"left\" as const;",
+    "options": [
+      "string",
+      "\"left\"",
+      "any",
+      "String"
+    ],
+    "correctIndex": 1,
+    "explanation": "A const assertion preserves the literal type instead of widening to string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "type-annotations"
+    ]
+  },
+  {
+    "id": 297,
+    "type": "practical",
+    "question": "What is true about x on the last line?\nfunction fail(): never {\n  throw new Error(\"stop\");\n}\nconst x = fail();",
+    "options": [
+      "x has type any",
+      "x has type never and following code is unreachable",
+      "x has type void",
+      "It is a compile error because never cannot be returned"
+    ],
+    "correctIndex": 1,
+    "explanation": "A function that always throws returns never. A call to it never produces a value, so code after it is treated as unreachable.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "inference"
+    ]
+  },
+  {
+    "id": 298,
+    "type": "practical",
+    "question": "What is the inferred type of the returned expression?\nfunction f(value: unknown) {\n  if (typeof value === \"number\") {\n    return value.toFixed(2);\n  }\n}",
+    "options": [
+      "unknown",
+      "number",
+      "any",
+      "string"
+    ],
+    "correctIndex": 3,
+    "explanation": "The typeof guard narrows value to number inside the branch, and toFixed returns a string. The implicit else path returns undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 299,
+    "type": "practical",
+    "question": "What is the type of shape in the last line?\ntype Shape = { kind: \"circle\"; r: number } | { kind: \"square\"; s: number };\nfunction f(shape: Shape) {\n  if (shape.kind === \"circle\") return shape.r;\n  return shape;\n}",
+    "options": [
+      "Shape",
+      "{ kind: \"square\"; s: number }",
+      "never",
+      "{ kind: \"circle\"; r: number }"
+    ],
+    "correctIndex": 1,
+    "explanation": "Narrowing on the discriminant removes the circle variant in the false branch, leaving the square variant.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 300,
+    "type": "practical",
+    "question": "What happens at the last line?\ninterface Config {\n  readonly port: number;\n}\nconst c: Config = { port: 80 };\nc.port = 90;",
+    "options": [
+      "It compiles and changes port to 90",
+      "It throws at runtime",
+      "It returns undefined",
+      "It is a compile error because port is readonly"
+    ],
+    "correctIndex": 3,
+    "explanation": "A readonly interface property can be set during initialization but not reassigned afterwards. The assignment is a compile error.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "object-types"
+    ]
+  }
 ];

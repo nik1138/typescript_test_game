@@ -1,17 +1,272 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "types",
+    "label": "Types",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "inference",
+    "label": "Inference",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "type-annotations",
+    "label": "Type Annotations",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+  },
+  {
+    "slug": "interfaces",
+    "label": "Interfaces",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html"
+  },
+  {
+    "slug": "type-aliases",
+    "label": "Type Aliases",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  },
+  {
+    "slug": "unions",
+    "label": "Unions",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  },
+  {
+    "slug": "intersections",
+    "label": "Intersections",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html"
+  },
+  {
+    "slug": "literals",
+    "label": "Literal Types",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  },
+  {
+    "slug": "enums",
+    "label": "Enums",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html"
+  },
+  {
+    "slug": "any-unknown-never",
+    "label": "Any, Unknown, and Never",
+    "group": "Fundamentals",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+  },
+  {
+    "slug": "function-types",
+    "label": "Function Types",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  },
+  {
+    "slug": "optional-parameters",
+    "label": "Optional Parameters",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  },
+  {
+    "slug": "rest-parameters",
+    "label": "Rest Parameters",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  },
+  {
+    "slug": "overloads",
+    "label": "Overloads",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  },
+  {
+    "slug": "generics",
+    "label": "Generics",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  },
+  {
+    "slug": "generic-constraints",
+    "label": "Generic Constraints",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+  },
+  {
+    "slug": "this-parameter",
+    "label": "this Parameter",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  },
+  {
+    "slug": "callbacks",
+    "label": "Callbacks",
+    "group": "Functions",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+  },
+  {
+    "slug": "object-types",
+    "label": "Object Types",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  },
+  {
+    "slug": "index-signatures",
+    "label": "Index Signatures",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+  },
+  {
+    "slug": "mapped-types",
+    "label": "Mapped Types",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+  },
+  {
+    "slug": "utility-types",
+    "label": "Utility Types",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+  },
+  {
+    "slug": "conditional-types",
+    "label": "Conditional Types",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+  },
+  {
+    "slug": "template-literal-types",
+    "label": "Template Literal Types",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html"
+  },
+  {
+    "slug": "keyof",
+    "label": "keyof",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+  },
+  {
+    "slug": "typeof",
+    "label": "typeof",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html"
+  },
+  {
+    "slug": "satisfies",
+    "label": "satisfies",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+  },
+  {
+    "slug": "narrowing",
+    "label": "Narrowing",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  },
+  {
+    "slug": "type-guards",
+    "label": "Type Guards",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  },
+  {
+    "slug": "discriminated-unions",
+    "label": "Discriminated Unions",
+    "group": "Type System",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  },
+  {
+    "slug": "classes",
+    "label": "Classes",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  },
+  {
+    "slug": "access-modifiers",
+    "label": "Access Modifiers",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  },
+  {
+    "slug": "abstract-classes",
+    "label": "Abstract Classes",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+  },
+  {
+    "slug": "decorators-ts",
+    "label": "Decorators",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html"
+  },
+  {
+    "slug": "modules",
+    "label": "Modules",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+  },
+  {
+    "slug": "declaration-files",
+    "label": "Declaration Files",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+  },
+  {
+    "slug": "namespaces",
+    "label": "Namespaces",
+    "group": "Classes and Modules",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html"
+  },
+  {
+    "slug": "tsconfig",
+    "label": "tsconfig",
+    "group": "Configuration",
+    "docUrl": "https://www.typescriptlang.org/tsconfig"
+  },
+  {
+    "slug": "strict-mode",
+    "label": "Strict Mode",
+    "group": "Configuration",
+    "docUrl": "https://www.typescriptlang.org/tsconfig"
+  },
+  {
+    "slug": "compiler-options",
+    "label": "Compiler Options",
+    "group": "Configuration",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html"
+  },
+  {
+    "slug": "declaration-emit",
+    "label": "Declaration Emit",
+    "group": "Configuration",
+    "docUrl": "https://www.typescriptlang.org/tsconfig"
+  },
+  {
+    "slug": "project-references",
+    "label": "Project References",
+    "group": "Configuration",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html"
+  },
+  {
+    "slug": "build-tools",
+    "label": "Build Tools",
+    "group": "Configuration",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html"
+  },
+  {
+    "slug": "assertion-functions",
+    "label": "Assertion Functions",
+    "group": "Advanced",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html"
+  },
+  {
+    "slug": "recursive-types",
+    "label": "Recursive Types",
+    "group": "Advanced",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html"
   }
 ]
