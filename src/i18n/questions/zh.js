@@ -5223,7 +5223,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "最后一行 x 有何真？\nfunction fail(): never {\n  throw new Error(\"stop\");\n}\nconst x = fail();",
+    "question": "关于最后一行的 x，哪项正确？",
     "options": [
       "x 类型为 any",
       "x 类型为 never，其后代码不可达",
