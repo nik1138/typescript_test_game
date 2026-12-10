@@ -225,7 +225,7 @@ export const questions = [
   {
     "id": 14,
     "type": "theoretical",
-    "question": "Qu’est-ce qu’un paramètre de reste collecte ?",
+    "question": "Que collecte un paramètre de reste ?",
     "options": [
       "La valeur de retour d’une fonction",
       "Les propriétés de l’objet this",
@@ -1774,7 +1774,7 @@ export const questions = [
   {
     "id": 103,
     "type": "theoretical",
-    "question": "Qu’est-ce qu’un callback passé à Array.map reçoit pour chaque élément ?",
+    "question": "Que reçoit un callback passé à Array.map pour chaque élément ?",
     "options": [
       "Uniquement la longueur finale du tableau",
       "Le tableau lui-même mais aucun élément",
