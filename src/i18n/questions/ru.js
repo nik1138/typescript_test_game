@@ -1,4 +1,6 @@
-// TypeScript questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone TypeScript question bank).
+// type, topics and docUrl metadata are identical across locales; the official
+// TypeScript handbook is English-only, so docUrl is not localized.
 export const questions = [
   {
     "id": 1,
@@ -857,7 +859,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "Какой выведенный тип у x в этом коде?\nconst x = 42;",
+    "question": "Какой выведенный тип у x в этом коде?\n\n```\nconst x = 42;\n```",
     "options": [
       "unknown",
       "number",
@@ -875,7 +877,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nlet y = \"hello\";\ny = 5;",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nlet y = \"hello\";\ny = 5;\n```",
     "options": [
       "Компилируется, поскольку y выводится как any",
       "Компилируется, поскольку y расширяется до unknown",
@@ -893,7 +895,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "Какой выведенный возвращаемый тип у add?\nfunction add(a: number, b: number) {\n  return a + b;\n}",
+    "question": "Какой выведенный возвращаемый тип у add?\n\n```\nfunction add(a: number, b: number) {\n  return a + b;\n}\n```",
     "options": [
       "string",
       "number",
@@ -911,7 +913,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "Компилируется ли этот код?\ninterface Person {\n  name: string;\n  age?: number;\n}\nconst p: Person = { name: \"Ada\" };",
+    "question": "Компилируется ли этот код?\n\n```\ninterface Person {\n  name: string;\n  age?: number;\n}\nconst p: Person = { name: \"Ada\" };\n```",
     "options": [
       "Нет, поскольку age обязателен",
       "Да, поскольку age необязателен и может отсутствовать",
@@ -929,7 +931,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype ID = string | number;\nconst id: ID = true;",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype ID = string | number;\nconst id: ID = true;\n```",
     "options": [
       "Ошибка, поскольку boolean не входит в объединение ID",
       "Ошибка, поскольку псевдонимы типов не могут описывать объединения",
@@ -947,7 +949,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nconst t: [string, number] = [\"a\", 1];\nt[0] = 2;",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nconst t: [string, number] = [\"a\", 1];\nt[0] = 2;\n```",
     "options": [
       "Ошибка, поскольку индекс 0 должен быть строкой",
       "Ошибка, поскольку кортежи по умолчанию readonly",
@@ -964,7 +966,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "Каково значение c во время выполнения?\nenum Color { Red, Green }\nconst c: Color = Color.Green;",
+    "question": "Каково значение c во время выполнения?\n\n```\nenum Color { Red, Green }\nconst c: Color = Color.Green;\n```",
     "options": [
       "0",
       "1",
@@ -981,7 +983,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nlet value: unknown = \"text\";\nvalue.toUpperCase();",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nlet value: unknown = \"text\";\nvalue.toUpperCase();\n```",
     "options": [
       "Ошибка, поскольку значение должно быть сужено перед вызовом метода",
       "Ошибка, поскольку unknown не может хранить строку",
@@ -998,7 +1000,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "Какой выведенный возвращаемый тип у fail?\nfunction fail(): never {\n  throw new Error(\"stop\");\n}",
+    "question": "Какой выведенный возвращаемый тип у fail?\n\n```\nfunction fail(): never {\n  throw new Error(\"stop\");\n}\n```",
     "options": [
       "Error",
       "any",
@@ -1016,7 +1018,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "Какой тип выводится для f?\nconst f: (n: number) => string = (n) => n.toFixed(1);",
+    "question": "Какой тип выводится для f?\n\n```\nconst f: (n: number) => string = (n) => n.toFixed(1);\n```",
     "options": [
       "(n: number) => number",
       "(n: number) => string",
@@ -1033,7 +1035,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "Какой тип у title внутри greet?\nfunction greet(name: string, title?: string) {\n  return title + \" \" + name;\n}",
+    "question": "Какой тип у title внутри greet?\n\n```\nfunction greet(name: string, title?: string) {\n  return title + \" \" + name;\n}\n```",
     "options": [
       "string",
       "string | undefined",
@@ -1050,7 +1052,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "Какое значение возвращает sum?\nfunction sum(...nums: number[]) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nsum(1, 2, 3);",
+    "question": "Какое значение возвращает sum?\n\n```\nfunction sum(...nums: number[]) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nsum(1, 2, 3);\n```",
     "options": [
       "6",
       "NaN",
@@ -1067,7 +1069,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nfunction pick(x: string): string;\nfunction pick(x: number): number;\nfunction pick(x: any) { return x; }\npick(true);",
+    "question": "Что происходит на последней строке?\n\n```\nfunction pick(x: string): string;\nfunction pick(x: number): number;\nfunction pick(x: any) { return x; }\npick(true);\n```",
     "options": [
       "Ошибка, поскольку ни одна перегрузка не принимает boolean",
       "Возвращается undefined",
@@ -1084,7 +1086,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "Какой выведенный тип у n?\nfunction identity<T>(value: T): T {\n  return value;\n}\nconst n = identity(5);",
+    "question": "Какой выведенный тип у n?\n\n```\nfunction identity<T>(value: T): T {\n  return value;\n}\nconst n = identity(5);\n```",
     "options": [
       "unknown",
       "T",
@@ -1102,7 +1104,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nfunction len<T extends { length: number }>(x: T) {\n  return x.length;\n}\nlen(3);",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nfunction len<T extends { length: number }>(x: T) {\n  return x.length;\n}\nlen(3);\n```",
     "options": [
       "Ошибка, поскольку ограничения обобщений требуют классов",
       "Компилируется и возвращает 0",
@@ -1120,7 +1122,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype A = { id: number };\ntype B = A & { name: string };\nconst b: B = { id: 1 };",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype A = { id: number };\ntype B = A & { name: string };\nconst b: B = { id: 1 };\n```",
     "options": [
       "Компилируется, поскольку пересечения делают свойства необязательными",
       "Компилируется, поскольку name наследуется от A",
@@ -1138,7 +1140,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "Какой выведенный тип у K?\nconst obj = { kind: \"circle\" as const, r: 2 };\ntype K = typeof obj.kind;",
+    "question": "Какой выведенный тип у K?\n\n```\nconst obj = { kind: \"circle\" as const, r: 2 };\ntype K = typeof obj.kind;\n```",
     "options": [
       "number",
       "unknown",
@@ -1156,7 +1158,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype Keys = keyof { a: number; b: string };\nconst k: Keys = \"c\";",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype Keys = keyof { a: number; b: string };\nconst k: Keys = \"c\";\n```",
     "options": [
       "Компилируется только при выключенном строгом режиме",
       "Ошибка, поскольку Keys равен \"a\" | \"b\"",
@@ -1173,7 +1175,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "Какой выведенный тип у config?\nconst config = { url: \"/\" } satisfies { url: string };",
+    "question": "Какой выведенный тип у config?\n\n```\nconst config = { url: \"/\" } satisfies { url: string };\n```",
     "options": [
       "{ url: string }",
       "unknown",
@@ -1190,7 +1192,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "Какой тип у x внутри ветви if?\nfunction isString(x: unknown): x is string {\n  return typeof x === \"string\";\n}\nif (isString(value)) { value.toUpperCase(); }",
+    "question": "Какой тип у x внутри ветви if?\n\n```\nfunction isString(x: unknown): x is string {\n  return typeof x === \"string\";\n}\nif (isString(value)) { value.toUpperCase(); }\n```",
     "options": [
       "string",
       "any",
@@ -1208,7 +1210,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "Какое свойство позволяет выполнять сужение в этом коде?\ntype Shape =\n  { kind: \"circle\"; r: number } |\n  { kind: \"square\"; s: number };\nfunction area(sh: Shape) {\n  if (sh.kind === \"circle\") return sh.r;\n  return sh.s;\n}",
+    "question": "Какое свойство позволяет выполнять сужение в этом коде?\n\n```\ntype Shape =\n  { kind: \"circle\"; r: number } |\n  { kind: \"square\"; s: number };\nfunction area(sh: Shape) {\n  if (sh.kind === \"circle\") return sh.r;\n  return sh.s;\n}\n```",
     "options": [
       "r",
       "s",
@@ -1226,7 +1228,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "Какой тип у x после проверки typeof?\ntype NumOrStr = number | string;\nfunction f(x: NumOrStr) {\n  if (typeof x === \"number\") return x.toFixed(1);\n  return x;\n}",
+    "question": "Какой тип у x после проверки typeof?\n\n```\ntype NumOrStr = number | string;\nfunction f(x: NumOrStr) {\n  if (typeof x === \"number\") return x.toFixed(1);\n  return x;\n}\n```",
     "options": [
       "string",
       "unknown",
@@ -1244,7 +1246,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype Read = Readonly<{ a: number }>;\nconst r: Read = { a: 1 };\nr.a = 2;",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype Read = Readonly<{ a: number }>;\nconst r: Read = { a: 1 };\nr.a = 2;\n```",
     "options": [
       "Компилируется только в строгом режиме",
       "Ошибка, поскольку a является readonly",
@@ -1261,7 +1263,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "Что происходит при включённом strictNullChecks?\ntype Maybe = string | undefined;\nfunction f(x: Maybe) {\n  return x.length;\n}",
+    "question": "Что происходит при включённом strictNullChecks?\n\n```\ntype Maybe = string | undefined;\nfunction f(x: Maybe) {\n  return x.length;\n}\n```",
     "options": [
       "Ошибка, поскольку x может быть undefined",
       "Компилируется, поскольку undefined игнорируется",
@@ -1279,7 +1281,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype Pair<T> = { first: T; second: T };\nconst p: Pair<string> = { first: \"a\", second: 1 };",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype Pair<T> = { first: T; second: T };\nconst p: Pair<string> = { first: \"a\", second: 1 };\n```",
     "options": [
       "Компилируется, поскольку 1 присваивается к string",
       "Ошибка, поскольку second должен быть строкой",
@@ -1297,7 +1299,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype Flags = \"on\" | \"off\";\nfunction set(f: Flags) {}\nset(\"maybe\");",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype Flags = \"on\" | \"off\";\nfunction set(f: Flags) {}\nset(\"maybe\");\n```",
     "options": [
       "Компилируется, поскольку все строки допустимы",
       "Ошибка, поскольку \"maybe\" не является одним из литеральных членов",
@@ -1315,7 +1317,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "Каково значение scores.b?\nconst scores: { [key: string]: number } = { a: 1 };\nscores.b = 2;",
+    "question": "Каково значение scores.b?\n\n```\nconst scores: { [key: string]: number } = { a: 1 };\nscores.b = 2;\n```",
     "options": [
       "undefined",
       "0",
@@ -1332,7 +1334,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nclass C {\n  private x = 1;\n}\nnew C().x;",
+    "question": "Что происходит на последней строке?\n\n```\nclass C {\n  private x = 1;\n}\nnew C().x;\n```",
     "options": [
       "Возвращается 1",
       "Возвращается undefined",
@@ -1350,7 +1352,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nabstract class Shape {\n  abstract area(): number;\n}\nnew Shape();",
+    "question": "Что происходит на последней строке?\n\n```\nabstract class Shape {\n  abstract area(): number;\n}\nnew Shape();\n```",
     "options": [
       "Ошибка, поскольку абстрактные классы нельзя создавать напрямую",
       "Ошибка, поскольку у area нет тела и возвращаемого типа",
@@ -1368,7 +1370,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "Какой выведенный тип у R?\ntype Result<T> = T extends string ? \"text\" : \"other\";\ntype R = Result<number>;",
+    "question": "Какой выведенный тип у R?\n\n```\ntype Result<T> = T extends string ? \"text\" : \"other\";\ntype R = Result<number>;\n```",
     "options": [
       "string",
       "boolean",
@@ -1385,7 +1387,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "Какое значение возвращает f?\nfunction f(x: number = 0) {\n  return x;\n}\nf();",
+    "question": "Какое значение возвращает f?\n\n```\nfunction f(x: number = 0) {\n  return x;\n}\nf();\n```",
     "options": [
       "0",
       "NaN",
@@ -1403,7 +1405,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "Какой выведенный тип у T?\nconst arr = [1, \"two\"] as const;\ntype T = (typeof arr)[1];",
+    "question": "Какой выведенный тип у T?\n\n```\nconst arr = [1, \"two\"] as const;\ntype T = (typeof arr)[1];\n```",
     "options": [
       "number",
       "1 | \"two\"",
@@ -1421,7 +1423,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ninterface Box<T> { value: T }\nconst b: Box<number> = { value: \"x\" };",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ninterface Box<T> { value: T }\nconst b: Box<number> = { value: \"x\" };\n```",
     "options": [
       "Компилируется, поскольку T необязателен",
       "Ошибка, поскольку value должен быть числом",
@@ -1439,7 +1441,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "Что сообщает компилятор для этого кода?\nlet a: any = 5;\na.foo.bar;",
+    "question": "Что сообщает компилятор для этого кода?\n\n```\nlet a: any = 5;\na.foo.bar;\n```",
     "options": [
       "Ошибка, поскольку переменные с any должны инициализироваться объектами",
       "Ошибка, поскольку у number нет свойства foo",
@@ -1456,7 +1458,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "Какое значение возвращает f(1, 2, 3)?\ntype Fn = (...args: number[]) => number;\nconst f: Fn = (...args) => args.length;\nf(1, 2, 3);",
+    "question": "Какое значение возвращает f(1, 2, 3)?\n\n```\ntype Fn = (...args: number[]) => number;\nconst f: Fn = (...args) => args.length;\nf(1, 2, 3);\n```",
     "options": [
       "3",
       "6",
@@ -1474,7 +1476,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "Какой выведенный тип у r?\nfunction f(x: string): number;\nfunction f(x: number): string;\nfunction f(x: any) { return x; }\nconst r = f(1);",
+    "question": "Какой выведенный тип у r?\n\n```\nfunction f(x: string): number;\nfunction f(x: number): string;\nfunction f(x: any) { return x; }\nconst r = f(1);\n```",
     "options": [
       "unknown",
       "number",
@@ -1491,7 +1493,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "Каково значение s.size?\nconst s = new Set([1, 2, 2]);\ns.size;",
+    "question": "Каково значение s.size?\n\n```\nconst s = new Set([1, 2, 2]);\ns.size;\n```",
     "options": [
       "3",
       "undefined",
@@ -1508,7 +1510,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nenum E { A = \"a\", B = \"b\" }\nconst v: E = \"a\";",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nenum E { A = \"a\", B = \"b\" }\nconst v: E = \"a\";\n```",
     "options": [
       "Компилируется только при выключенном строгом режиме",
       "Компилируется, поскольку \"a\" — это значение члена",
@@ -1526,7 +1528,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "Какой выведенный тип у m.x?\ntype M = { [K in \"x\" | \"y\"]?: number };\nconst m: M = {};",
+    "question": "Какой выведенный тип у m.x?\n\n```\ntype M = { [K in \"x\" | \"y\"]?: number };\nconst m: M = {};\n```",
     "options": [
       "any",
       "never",
@@ -1543,7 +1545,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "Какое утверждение об этом коде верно?\nfunction assertString(x: unknown): asserts x is string {\n  if (typeof x !== \"string\") throw new Error(\"bad\");\n}\nlet v: unknown = \"ok\";\nassertString(v);\nv.toUpperCase();",
+    "question": "Какое утверждение об этом коде верно?\n\n```\nfunction assertString(x: unknown): asserts x is string {\n  if (typeof x !== \"string\") throw new Error(\"bad\");\n}\nlet v: unknown = \"ok\";\nassertString(v);\nv.toUpperCase();\n```",
     "options": [
       "v остаётся unknown после вызова",
       "Вызов toUpperCase — ошибка типа",
@@ -1561,7 +1563,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "Компилируется ли это объявление?\ntype Json = string | number | { [key: string]: Json };\nconst j: Json = { a: 1 };",
+    "question": "Компилируется ли это объявление?\n\n```\ntype Json = string | number | { [key: string]: Json };\nconst j: Json = { a: 1 };\n```",
     "options": [
       "Нет, поскольку псевдонимы не могут ссылаться на себя",
       "Нет, поскольку индексные сигнатуры не могут хранить псевдонимы",
@@ -1579,7 +1581,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "Какой выведенный тип у v?\nfunction g<T>(arr: T[]): T {\n  return arr[0];\n}\nconst v = g([1, 2]);",
+    "question": "Какой выведенный тип у v?\n\n```\nfunction g<T>(arr: T[]): T {\n  return arr[0];\n}\nconst v = g([1, 2]);\n```",
     "options": [
       "number",
       "number[]",
@@ -1596,7 +1598,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "Какой выведенный тип у V?\nconst o = { a: 1, b: \"x\" };\ntype V = (typeof o)[keyof typeof o];",
+    "question": "Какой выведенный тип у V?\n\n```\nconst o = { a: 1, b: \"x\" };\ntype V = (typeof o)[keyof typeof o];\n```",
     "options": [
       "number",
       "string",
@@ -1614,7 +1616,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "Какой выведенный тип у m?\nlet n: number | null = null;\nn = 1;\nconst m = n!;",
+    "question": "Какой выведенный тип у m?\n\n```\nlet n: number | null = null;\nn = 1;\nconst m = n!;\n```",
     "options": [
       "number | null",
       "null",
@@ -1631,7 +1633,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ninterface A { x: number }\ninterface B { y: string }\nconst c: A & B = { x: 1 };",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ninterface A { x: number }\ninterface B { y: string }\nconst c: A & B = { x: 1 };\n```",
     "options": [
       "Компилируется, поскольку B не используется",
       "Ошибка, поскольку интерфейсы нельзя пересекать",
@@ -1649,7 +1651,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "Какое значение возвращает cbf?\nfunction cbf(cb: (n: number) => number) {\n  return cb(2);\n}\ncbf((n) => n * 3);",
+    "question": "Какое значение возвращает cbf?\n\n```\nfunction cbf(cb: (n: number) => number) {\n  return cb(2);\n}\ncbf((n) => n * 3);\n```",
     "options": [
       "3",
       "6",
@@ -1667,7 +1669,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "Что происходит во время выполнения?\nconst obj: Record<string, number> = { a: 1 };\nobj.b.toFixed(1);",
+    "question": "Что происходит во время выполнения?\n\n```\nconst obj: Record<string, number> = { a: 1 };\nobj.b.toFixed(1);\n```",
     "options": [
       "Печатается \"undefined\"",
       "Возвращается 0",
@@ -1685,7 +1687,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nlet x = \"a\" as const;\nx = \"b\";",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nlet x = \"a\" as const;\nx = \"b\";\n```",
     "options": [
       "Компилируется только в строгом режиме",
       "Ошибка, поскольку as const недопустим для переменных",
@@ -1702,7 +1704,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "Что возвращает o.f()?\nfunction f(this: { n: number }) {\n  return this.n;\n}\nconst o = { n: 3, f };\no.f();",
+    "question": "Что возвращает o.f()?\n\n```\nfunction f(this: { n: number }) {\n  return this.n;\n}\nconst o = { n: 3, f };\no.f();\n```",
     "options": [
       "undefined",
       "0",
@@ -1720,7 +1722,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "Какой выведенный тип у S?\ntype S = Exclude<\"a\" | \"b\" | \"c\", \"b\">;",
+    "question": "Какой выведенный тип у S?\n\n```\ntype S = Exclude<\"a\" | \"b\" | \"c\", \"b\">;\n```",
     "options": [
       "string",
       "never",
@@ -2632,7 +2634,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "Чему равен выводимый тип v?\nfunction first<T extends { length: number }>(x: T) {\n  return x.length;\n}\nconst v = first([1, 2]);",
+    "question": "Чему равен выводимый тип v?\n\n```\nfunction first<T extends { length: number }>(x: T) {\n  return x.length;\n}\nconst v = first([1, 2]);\n```",
     "options": [
       "T[]",
       "number",
@@ -2650,7 +2652,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nfunction f(this: { n: number }) {\n  return this.n;\n}\nf();",
+    "question": "Что происходит на последней строке?\n\n```\nfunction f(this: { n: number }) {\n  return this.n;\n}\nf();\n```",
     "options": [
       "Возвращается undefined",
       "Возвращается 0",
@@ -2668,7 +2670,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "Чему равно значение result?\nconst nums = [1, 2, 3];\nconst result = nums.filter((n) => n > 1).length;",
+    "question": "Чему равно значение result?\n\n```\nconst nums = [1, 2, 3];\nconst result = nums.filter((n) => n > 1).length;\n```",
     "options": [
       "2",
       "1",
@@ -2686,7 +2688,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "Чему равен выводимый тип y?\ntype Point = { x: number; y?: number };\nconst p: Point = { x: 1 };\nconst y = p.y?.toFixed(1);",
+    "question": "Чему равен выводимый тип y?\n\n```\ntype Point = { x: number; y?: number };\nconst p: Point = { x: 1 };\nconst y = p.y?.toFixed(1);\n```",
     "options": [
       "number",
       "string",
@@ -2704,7 +2706,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "Чему равен выводимый тип value?\nconst dict: { [key: string]: number | undefined } = {};\nconst value = dict.missing;",
+    "question": "Чему равен выводимый тип value?\n\n```\nconst dict: { [key: string]: number | undefined } = {};\nconst value = dict.missing;\n```",
     "options": [
       "number",
       "number | undefined",
@@ -2722,7 +2724,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "Какие члены имеет ro?\ntype M<T> = { readonly [K in keyof T]?: T[K] };\ntype ro = M<{ a: number }>;",
+    "question": "Какие члены имеет ro?\n\n```\ntype M<T> = { readonly [K in keyof T]?: T[K] };\ntype ro = M<{ a: number }>;\n```",
     "options": [
       "Обязательный изменяемый член a типа number",
       "Нет членов, потому что набор ключей пуст",
@@ -2739,7 +2741,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "Чему равен тип P?\ntype Base = { a: number; b?: string };\ntype P = Required<Base>;",
+    "question": "Чему равен тип P?\n\n```\ntype Base = { a: number; b?: string };\ntype P = Required<Base>;\n```",
     "options": [
       "{ a: number; b: string }",
       "{ a?: number; b?: string }",
@@ -2757,7 +2759,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "Чему равен выводимый тип T?\ntype E<T> = T extends string | number ? T : never;\ntype T = E<boolean>;",
+    "question": "Чему равен выводимый тип T?\n\n```\ntype E<T> = T extends string | number ? T : never;\ntype T = E<boolean>;\n```",
     "options": [
       "boolean",
       "string | number",
@@ -2774,7 +2776,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "Чему равен выводимый тип U?\ntype U = Uppercase<\"on\" | \"off\">;",
+    "question": "Чему равен выводимый тип U?\n\n```\ntype U = Uppercase<\"on\" | \"off\">;\n```",
     "options": [
       "\"on\" | \"off\"",
       "\"ON\" | \"OFF\"",
@@ -2792,7 +2794,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "Чему равен выводимый тип K?\ntype K = keyof { [key: string]: number };",
+    "question": "Чему равен выводимый тип K?\n\n```\ntype K = keyof { [key: string]: number };\n```",
     "options": [
       "never",
       "\"key\"",
@@ -2810,7 +2812,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "Чему равен выводимый тип T?\nconst cfg = { retries: 3, mode: \"fast\" as const };\ntype T = typeof cfg;",
+    "question": "Чему равен выводимый тип T?\n\n```\nconst cfg = { retries: 3, mode: \"fast\" as const };\ntype T = typeof cfg;\n```",
     "options": [
       "{ retries: number; mode: \"fast\" }",
       "{ retries: 3; mode: \"fast\" }",
@@ -2828,7 +2830,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nconst c = { port: 80, host: \"localhost\" } satisfies { port: number };\nc.port = \"80\";",
+    "question": "Что происходит на последней строке?\n\n```\nconst c = { port: 80, host: \"localhost\" } satisfies { port: number };\nc.port = \"80\";\n```",
     "options": [
       "Компилируется, потому что satisfies устанавливает для port тип string",
       "Во время выполнения возвращается 80",
@@ -2846,7 +2848,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "Чему равен тип x в финальном return?\nfunction f(x: string | number | boolean) {\n  if (typeof x === \"string\" || typeof x === \"number\") return x;\n  return x;\n}",
+    "question": "Чему равен тип x в финальном return?\n\n```\nfunction f(x: string | number | boolean) {\n  if (typeof x === \"string\" || typeof x === \"number\") return x;\n  return x;\n}\n```",
     "options": [
       "string | number",
       "boolean",
@@ -2864,7 +2866,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nfunction isArr(x: unknown): x is number[] {\n  return Array.isArray(x) && x.every((n) => typeof n === \"number\");\n}\nlet v: unknown = [\"a\"];\nif (isArr(v)) v[0].toFixed(1);",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nfunction isArr(x: unknown): x is number[] {\n  return Array.isArray(x) && x.every((n) => typeof n === \"number\");\n}\nlet v: unknown = [\"a\"];\nif (isArr(v)) v[0].toFixed(1);\n```",
     "options": [
       "Ошибка компиляции: Array.isArray возвращает только boolean",
       "Ошибка компиляции: предикат не может использовать Array.isArray",
@@ -2882,7 +2884,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "Чему равен тип sh в ветви default?\ntype Shape = { kind: \"circle\"; r: number } | { kind: \"square\"; s: number };\nfunction f(sh: Shape) {\n  switch (sh.kind) {\n    case \"circle\": return sh.r;\n    case \"square\": return sh.s;\n    default: return sh;\n  }\n}",
+    "question": "Чему равен тип sh в ветви default?\n\n```\ntype Shape = { kind: \"circle\"; r: number } | { kind: \"square\"; s: number };\nfunction f(sh: Shape) {\n  switch (sh.kind) {\n    case \"circle\": return sh.r;\n    case \"square\": return sh.s;\n    default: return sh;\n  }\n}\n```",
     "options": [
       "never",
       "Shape",
@@ -2900,7 +2902,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nclass A {\n  protected x = 1;\n}\nconst a = new A();\na.x;",
+    "question": "Что происходит на последней строке?\n\n```\nclass A {\n  protected x = 1;\n}\nconst a = new A();\na.x;\n```",
     "options": [
       "Возвращается 1",
       "Возвращается undefined",
@@ -2918,7 +2920,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "Что происходит при вызове run?\nabstract class Base {\n  abstract run(): void;\n  log() { console.log(\"ok\"); }\n}\nclass Impl extends Base {\n  run() { this.log(); }\n}\nnew Impl().run();",
+    "question": "Что происходит при вызове run?\n\n```\nabstract class Base {\n  abstract run(): void;\n  log() { console.log(\"ok\"); }\n}\nclass Impl extends Base {\n  run() { this.log(); }\n}\nnew Impl().run();\n```",
     "options": [
       "Ошибка компиляции: абстрактные классы не могут определять конкретные методы",
       "Выводится ok",
@@ -2936,7 +2938,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "Что экспортируется из этого модуля?\nexport const a = 1;\nconst b = 2;\nexport default a;",
+    "question": "Что экспортируется из этого модуля?\n\n```\nexport const a = 1;\nconst b = 2;\nexport default a;\n```",
     "options": [
       "Только b",
       "И a, и b как именованные экспорты",
@@ -2953,7 +2955,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "Что позволяет это объявление?\ndeclare module \"legacy-lib\" {\n  export function run(): void;\n}",
+    "question": "Что позволяет это объявление?\n\n```\ndeclare module \"legacy-lib\" {\n  export function run(): void;\n}\n```",
     "options": [
       "Типизированные импорты run из legacy-lib без реализации",
       "Реализация run во время выполнения",
@@ -2971,7 +2973,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "Чему равно o.value?\nnamespace Utils {\n  export const value = 2;\n}\nconst o = { value: Utils.value };",
+    "question": "Чему равно o.value?\n\n```\nnamespace Utils {\n  export const value = 2;\n}\nconst o = { value: Utils.value };\n```",
     "options": [
       "0",
       "1",
@@ -2988,7 +2990,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "Что происходит с этой конфигурацией?\nconst x: number = 1;\n{\n  \"compilerOptions\": { \"strict\": true },\n  \"include\": [\"app.ts\"]\n}",
+    "question": "Что происходит с этой конфигурацией?\n\n```\nconst x: number = 1;\n{\n  \"compilerOptions\": { \"strict\": true },\n  \"include\": [\"app.ts\"]\n}\n```",
     "options": [
       "app.ts пропускается, потому что включён strict",
       "app.ts проверяется с включённым строгим режимом",
@@ -3006,7 +3008,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "Что происходит, когда strict равен true?\nclass C {\n  x: number;\n}",
+    "question": "Что происходит, когда strict равен true?\n\n```\nclass C {\n  x: number;\n}\n```",
     "options": [
       "Для x выводится тип any",
       "x инициализируется значением 0",
@@ -3024,7 +3026,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "О чём здесь сообщает noUnusedLocals?\nconst used = 1;\nconst unused = 2;\nconsole.log(used);",
+    "question": "О чём здесь сообщает noUnusedLocals?\n\n```\nconst used = 1;\nconst unused = 2;\nconsole.log(used);\n```",
     "options": [
       "unused объявлена, но никогда не читается",
       "used объявлена, но никогда не читается",
@@ -3042,7 +3044,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "Что выдаётся для этого файла, когда emitDeclarationOnly равен true?\nexport const n = 1;",
+    "question": "Что выдаётся для этого файла, когда emitDeclarationOnly равен true?\n\n```\nexport const n = 1;\n```",
     "options": [
       "Только n.js",
       "И n.js, и n.d.ts",
@@ -3060,7 +3062,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "Какая настройка проекта обязательна для сборок со ссылками?\nexport const build = true;\n{\n  \"compilerOptions\": { \"composite\": true }\n}",
+    "question": "Какая настройка проекта обязательна для сборок со ссылками?\n\n```\nexport const build = true;\n{\n  \"compilerOptions\": { \"composite\": true }\n}\n```",
     "options": [
       "allowJs",
       "composite",
@@ -3078,7 +3080,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "Какая команда собирает эту настройку инкрементно?\nexport const ready = true;\n{\n  \"files\": [],\n  \"references\": [{ \"path\": \"./app\" }]\n}",
+    "question": "Какая команда собирает эту настройку инкрементно?\n\n```\nexport const ready = true;\n{\n  \"files\": [],\n  \"references\": [{ \"path\": \"./app\" }]\n}\n```",
     "options": [
       "tsc --noEmit",
       "tsc --init",
@@ -3096,7 +3098,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "Чему равен выводимый тип n?\nfunction assertString(x: unknown): asserts x is string {\n  if (typeof x !== \"string\") throw new Error(\"bad\");\n}\nlet v: unknown = \"ok\";\nassertString(v);\nconst n = v.length;",
+    "question": "Чему равен выводимый тип n?\n\n```\nfunction assertString(x: unknown): asserts x is string {\n  if (typeof x !== \"string\") throw new Error(\"bad\");\n}\nlet v: unknown = \"ok\";\nassertString(v);\nconst n = v.length;\n```",
     "options": [
       "number",
       "string",
@@ -3114,7 +3116,7 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "Чему равен выводимый тип node?\ntype Node = { value: number; next?: Node };\nconst node: Node = { value: 1, next: { value: 2 } };",
+    "question": "Чему равен выводимый тип node?\n\n```\ntype Node = { value: number; next?: Node };\nconst node: Node = { value: 1, next: { value: 2 } };\n```",
     "options": [
       "{ value: number }",
       "any",
@@ -3132,7 +3134,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "Что выводится для pair?\nfunction makePair<T>(a: T, b: T): [T, T] {\n  return [a, b];\n}\nconst pair = makePair(1, 2);",
+    "question": "Что выводится для pair?\n\n```\nfunction makePair<T>(a: T, b: T): [T, T] {\n  return [a, b];\n}\nconst pair = makePair(1, 2);\n```",
     "options": [
       "number[]",
       "[number, number]",
@@ -3150,7 +3152,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "Чему равен контекстный тип n?\nfunction run(cb: (n: number) => string) {}\nrun((n) => n.toFixed(1));",
+    "question": "Чему равен контекстный тип n?\n\n```\nfunction run(cb: (n: number) => string) {}\nrun((n) => n.toFixed(1));\n```",
     "options": [
       "any",
       "string",
@@ -3168,7 +3170,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype A = { kind: \"a\"; x: number };\ntype B = { kind: \"b\"; y: number };\nconst c: A & B = { kind: \"a\", x: 1, y: 2 };",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype A = { kind: \"a\"; x: number };\ntype B = { kind: \"b\"; y: number };\nconst c: A & B = { kind: \"a\", x: 1, y: 2 };\n```",
     "options": [
       "Ошибка компиляции: kind должен одновременно удовлетворять \"a\" и \"b\"",
       "Компилируется, потому что y лишний",
@@ -3186,7 +3188,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "Чему равен выводимый тип v?\nlet v = { status: \"ok\" };\nv.status = \"error\";",
+    "question": "Чему равен выводимый тип v?\n\n```\nlet v = { status: \"ok\" };\nv.status = \"error\";\n```",
     "options": [
       "{ status: \"ok\" }",
       "{ status: \"error\" }",
@@ -3204,7 +3206,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "Чему равно значение x?\nenum E { A = 1, B = A + 2 }\nconst x: E = E.B;",
+    "question": "Чему равно значение x?\n\n```\nenum E { A = 1, B = A + 2 }\nconst x: E = E.B;\n```",
     "options": [
       "1",
       "3",
@@ -3221,7 +3223,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nfunction exhaustive(x: \"a\" | \"b\"): never {\n  if (x === \"a\") throw new Error(\"a\");\n  if (x === \"b\") throw new Error(\"b\");\n}\nexhaustive(\"a\");",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nfunction exhaustive(x: \"a\" | \"b\"): never {\n  if (x === \"a\") throw new Error(\"a\");\n  if (x === \"b\") throw new Error(\"b\");\n}\nexhaustive(\"a\");\n```",
     "options": [
       "Ошибка компиляции: не все пути кода возвращают значение",
       "Ошибка компиляции: never не может быть возвращаемым типом",
@@ -3239,7 +3241,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "Чему равен выводимый тип handler?\ntype Handler = { (n: number): string };\nconst handler: Handler = (n) => n.toFixed(0);",
+    "question": "Чему равен выводимый тип handler?\n\n```\ntype Handler = { (n: number): string };\nconst handler: Handler = (n) => n.toFixed(0);\n```",
     "options": [
       "(n: number) => string",
       "(n: number) => number",
@@ -3257,7 +3259,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nfunction f(a?: number, b: number) {\n  return a + b;\n}",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nfunction f(a?: number, b: number) {\n  return a + b;\n}\n```",
     "options": [
       "Компилируется, и для b по умолчанию устанавливается 0",
       "Компилируется, потому что необязательные параметры можно пропускать в любом месте",
@@ -3275,7 +3277,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "Чему равен выводимый тип r?\nfunction f(...rest: [string, number]) {\n  return rest;\n}\nconst r = f(\"a\", 1);",
+    "question": "Чему равен выводимый тип r?\n\n```\nfunction f(...rest: [string, number]) {\n  return rest;\n}\nconst r = f(\"a\", 1);\n```",
     "options": [
       "(string | number)[]",
       "[string, number]",
@@ -3293,7 +3295,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nfunction f(x: string): number;\nfunction f(x: number): string;\nfunction f(x: string | number): string | number {\n  return typeof x === \"string\" ? x.length : String(x);\n}\nconst r = f(true);",
+    "question": "Что происходит на последней строке?\n\n```\nfunction f(x: string): number;\nfunction f(x: number): string;\nfunction f(x: string | number): string | number {\n  return typeof x === \"string\" ? x.length : String(x);\n}\nconst r = f(true);\n```",
     "options": [
       "r имеет тип string",
       "r имеет тип number",
@@ -3311,7 +3313,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\ntype P = { x: number };\nconst p: P = { x: 1, y: 2 };",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype P = { x: number };\nconst p: P = { x: 1, y: 2 };\n```",
     "options": [
       "Ошибка компиляции: объектный литерал может содержать только известные свойства",
       "Компилируется, и y игнорируется",
@@ -3329,7 +3331,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nconst d: { [key: string]: number } = { a: 1 };\nd.b = \"2\";",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nconst d: { [key: string]: number } = { a: 1 };\nd.b = \"2\";\n```",
     "options": [
       "Компилируется, потому что b новое",
       "Во время выполнения возвращается 2",
@@ -3346,7 +3348,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "Чему равен выводимый тип R?\ntype R = Readonly<Pick<{ a: number; b: string }, \"a\">>;",
+    "question": "Чему равен выводимый тип R?\n\n```\ntype R = Readonly<Pick<{ a: number; b: string }, \"a\">>;\n```",
     "options": [
       "{ a: number }",
       "{ readonly a: number }",
@@ -3364,7 +3366,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "Чему равен выводимый тип M?\ntype M = { [K in \"a\" | \"b\"]: K };",
+    "question": "Чему равен выводимый тип M?\n\n```\ntype M = { [K in \"a\" | \"b\"]: K };\n```",
     "options": [
       "{ a: string; b: string }",
       "{ a: \"b\"; b: \"a\" }",
@@ -3382,7 +3384,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "Чему равен выводимый тип U?\ntype Unwrap<T> = T extends Array<infer E> ? E : T;\ntype U = Unwrap<string[]>;",
+    "question": "Чему равен выводимый тип U?\n\n```\ntype Unwrap<T> = T extends Array<infer E> ? E : T;\ntype U = Unwrap<string[]>;\n```",
     "options": [
       "string",
       "string[]",
@@ -3400,7 +3402,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "Чему равен выводимый тип P?\ntype P = Capitalize<\"click\" | \"hover\">;",
+    "question": "Чему равен выводимый тип P?\n\n```\ntype P = Capitalize<\"click\" | \"hover\">;\n```",
     "options": [
       "\"click\" | \"hover\"",
       "string",
@@ -3418,7 +3420,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "Чему равен выводимый тип c?\nconst c = { a: 1, b: \"x\" } satisfies Record<string, number | string>;",
+    "question": "Чему равен выводимый тип c?\n\n```\nconst c = { a: 1, b: \"x\" } satisfies Record<string, number | string>;\n```",
     "options": [
       "Record<string, number | string>",
       "{ a: number; b: string }",
@@ -3436,7 +3438,7 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "Чему равен тип x после проверки?\nfunction f(x: string | null) {\n  if (!x) return;\n  return x.length;\n}",
+    "question": "Чему равен тип x после проверки?\n\n```\nfunction f(x: string | null) {\n  if (!x) return;\n  return x.length;\n}\n```",
     "options": [
       "string | null",
       "null",
@@ -3454,7 +3456,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "Что происходит при компиляции этого кода?\nfunction isDate(x: unknown): x is Date {\n  return x instanceof Date;\n}\nlet v: unknown = new Date();\nif (isDate(v)) v.toISOString();",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nfunction isDate(x: unknown): x is Date {\n  return x instanceof Date;\n}\nlet v: unknown = new Date();\nif (isDate(v)) v.toISOString();\n```",
     "options": [
       "Компилируется, и внутри if тип v сужается до Date",
       "Ошибка компиляции: instanceof запрещён в предикатах",
@@ -3472,7 +3474,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "Чему равен выводимый тип r?\ntype Msg = { type: \"text\"; body: string } | { type: \"image\"; url: string };\nfunction f(m: Msg) {\n  if (m.type === \"image\") return m.url;\n  return m.body;\n}\nconst r = f({ type: \"text\", body: \"hi\" });",
+    "question": "Чему равен выводимый тип r?\n\n```\ntype Msg = { type: \"text\"; body: string } | { type: \"image\"; url: string };\nfunction f(m: Msg) {\n  if (m.type === \"image\") return m.url;\n  return m.body;\n}\nconst r = f({ type: \"text\", body: \"hi\" });\n```",
     "options": [
       "\"hi\"",
       "string | undefined",
@@ -3490,7 +3492,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nconst obj = {\n  n: 1,\n  get(this: { n: number }) { return this.n; }\n};\nconst get = obj.get;\nget();",
+    "question": "Что происходит на последней строке?\n\n```\nconst obj = {\n  n: 1,\n  get(this: { n: number }) { return this.n; }\n};\nconst get = obj.get;\nget();\n```",
     "options": [
       "Возвращается 1",
       "Ошибка компиляции: у извлечённой функции несовместимый контекст this",
@@ -3508,7 +3510,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "Чему равно значение total?\nfunction apply(cb: (n: number) => number) {\n  return cb(3);\n}\nconst total = apply((n) => n * n) + apply((n) => n + 1);",
+    "question": "Чему равно значение total?\n\n```\nfunction apply(cb: (n: number) => number) {\n  return cb(3);\n}\nconst total = apply((n) => n * n) + apply((n) => n + 1);\n```",
     "options": [
       "10",
       "12",
@@ -3650,15 +3652,15 @@ export const questions = [
   {
     "id": 208,
     "type": "theoretical",
-    "question": "Что в TypeScript называется декоратором?",
+    "question": "При включённом experimentalDecorators что TypeScript генерирует для применения классического декоратора метода?",
     "options": [
-      "Псевдоним типа только для интерфейса",
-      "Флаг компилятора, отключающий проверку",
-      "Библиотеку утверждений во время выполнения",
-      "Функцию, применяемую к классу или члену, чтобы наблюдать, изменять или заменять его"
+      "Вызов __metadata(...), заменяющий тело метода",
+      "Вызов __decorate(...), передающий декоратор, цель, ключ свойства и дескриптор",
+      "Аннотацию только на уровне типов, стираемую из сгенерированного JavaScript",
+      "Сгенерированный подкласс, переопределяющий декорированный метод при каждом вызове"
     ],
-    "correctIndex": 3,
-    "explanation": "Декораторы — это выражения, вызываемые для классов, методов, акцессоров, полей или параметров. Они выполняются при вычислении объявления, а не при создании экземпляра.",
+    "correctIndex": 1,
+    "explanation": "Генерация классических декораторов использует вспомогательную функцию __decorate (встроенную или импортируемую из tslib) с декораторами, целью, ключом свойства и дескриптором или конструктором. Эта функция применяет декораторы при вычислении объявления, а декоратор метода может вернуть замещающий дескриптор; __metadata — отдельная вспомогательная функция для метаданных времени проектирования.",
     "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
     "topics": [
       "decorators-ts"
@@ -4388,15 +4390,15 @@ export const questions = [
   {
     "id": 250,
     "type": "theoretical",
-    "question": "Что такое контекстная типизация?",
+    "question": "В этом фрагменте что обеспечивает контекст, задающий тип event без аннотации параметра?\n\n```\nconst handler: (event: \"click\") => void = (event) => {};\n```",
     "options": [
-      "Вывод типа параметра из ожидаемого типа функции в месте вызова",
-      "Вывод типа переменной только из её собственного инициализатора",
-      "Преобразование каждого литерала к его самому широкому примитиву",
-      "Определение разрешения модулей по именам файлов"
+      "Сам идентификатор event, поскольку имена предполагают литеральные типы",
+      "Возвращаемый тип void, распространяющийся назад к параметрам",
+      "Аннотированный тип handler, чей тип параметра является ожидаемым типом для стрелочной функции",
+      "Резервный any по умолчанию, который позже сужается до \"click\" во время выполнения"
     ],
-    "correctIndex": 0,
-    "explanation": "Когда выражение функции присваивается типизированной цели, её параметры берут типы из этой цели. Поэтому параметрам обратного вызова часто не нужна аннотация.",
+    "correctIndex": 2,
+    "explanation": "Аннотация handler — это ожидаемый (контекстный) тип. TypeScript сопоставляет стрелочную функцию с этим типом функции, поэтому event имеет тип \"click\", хотя у параметра нет собственной аннотации. Без этого ожидаемого типа у параметра не было бы контекстного типа.",
     "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
     "topics": [
       "inference",
@@ -4406,7 +4408,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "Чему равен выводимый тип p.name?\nclass P {\n  constructor(public name: string) {}\n}\nconst p = new P(\"Ada\");\np.name;",
+    "question": "Чему равен выводимый тип p.name?\n\n```\nclass P {\n  constructor(public name: string) {}\n}\nconst p = new P(\"Ada\");\np.name;\n```",
     "options": [
       "string",
       "unknown",
@@ -4424,7 +4426,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nclass C {\n  readonly id = 1;\n}\nconst c = new C();\nc.id = 2;",
+    "question": "Что происходит на последней строке?\n\n```\nclass C {\n  readonly id = 1;\n}\nconst c = new C();\nc.id = 2;\n```",
     "options": [
       "Компилируется и меняет id на 2",
       "Выводит предупреждение, но компилируется",
@@ -4442,7 +4444,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nclass A {\n  private secret = 1;\n}\nconst a = new A();\na.secret;",
+    "question": "Что происходит на последней строке?\n\n```\nclass A {\n  private secret = 1;\n}\nconst a = new A();\na.secret;\n```",
     "options": [
       "Возвращается 1",
       "Возвращается undefined",
@@ -4459,7 +4461,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "Что возвращает log()?\nclass A {\n  protected value = 7;\n}\nclass B extends A {\n  log() { return this.value; }\n}\nconsole.log(new B().log());",
+    "question": "Что возвращает log()?\n\n```\nclass A {\n  protected value = 7;\n}\nclass B extends A {\n  log() { return this.value; }\n}\nconsole.log(new B().log());\n```",
     "options": [
       "undefined",
       "0",
@@ -4477,7 +4479,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nclass A {\n  #count = 3;\n  get() { return this.#count; }\n}\nnew A().get();",
+    "question": "Что происходит на последней строке?\n\n```\nclass A {\n  #count = 3;\n  get() { return this.#count; }\n}\nnew A().get();\n```",
     "options": [
       "Возвращается 3",
       "Это ошибка компиляции, потому что #count нельзя прочитать внутри класса",
@@ -4495,7 +4497,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "Что происходит при компиляции этого файла?\nabstract class Shape {\n  abstract area(): number;\n}\nconst s = new Shape();",
+    "question": "Что происходит при компиляции этого файла?\n\n```\nabstract class Shape {\n  abstract area(): number;\n}\nconst s = new Shape();\n```",
     "options": [
       "Компилируется, и s.area() возвращает undefined",
       "Это ошибка компиляции, потому что абстрактный класс нельзя создавать",
@@ -4512,7 +4514,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "Что печатает этот код?\nabstract class Base {\n  abstract run(): number;\n  log() { return this.run(); }\n}\nclass Impl extends Base {\n  run() { return 5; }\n}\nconsole.log(new Impl().log());",
+    "question": "Что печатает этот код?\n\n```\nabstract class Base {\n  abstract run(): number;\n  log() { return this.run(); }\n}\nclass Impl extends Base {\n  run() { return 5; }\n}\nconsole.log(new Impl().log());\n```",
     "options": [
       "0",
       "undefined",
@@ -4530,7 +4532,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "Что регистрирует этот код?\nfunction mark(target: Function) { console.log(\"decorated\"); }\n@mark\nclass A {}\nnew A();",
+    "question": "Что регистрирует этот код?\n\n```\nfunction mark(target: Function) { console.log(\"decorated\"); }\n@mark\nclass A {}\nnew A();\n```",
     "options": [
       "decorated дважды",
       "Ничего",
@@ -4547,7 +4549,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "Какое изменение tsconfig заставит этот фрагмент компилироваться?\nfunction sealed(target: Function) { return target; }\n@sealed\nclass A {}",
+    "question": "Какое изменение tsconfig заставит этот фрагмент компилироваться?\n\n```\nfunction sealed(target: Function) { return target; }\n@sealed\nclass A {}\n```",
     "options": [
       "Установить declaration в true",
       "Установить experimentalDecorators в true",
@@ -4565,7 +4567,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "Чему равно n во время выполнения?\n// a.ts\nexport const n = 2;\n// b.ts\nimport { n } from \"./a\";\nconsole.log(n);",
+    "question": "Чему равно n во время выполнения?\n\n```\n// a.ts\nexport const n = 2;\n// b.ts\nimport { n } from \"./a\";\nconsole.log(n);\n```",
     "options": [
       "undefined",
       "2",
@@ -4582,7 +4584,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "Чему равно answer?\n// a.ts\nexport default 42;\n// b.ts\nimport result from \"./a\";\nconst answer = result;",
+    "question": "Чему равно answer?\n\n```\n// a.ts\nexport default 42;\n// b.ts\nimport result from \"./a\";\nconst answer = result;\n```",
     "options": [
       "undefined",
       "42",
@@ -4599,7 +4601,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "Что происходит в b.ts?\n// a.ts\nexport const one = 1;\n// b.ts\nimport { two } from \"./a\";\nconsole.log(two);",
+    "question": "Что происходит в b.ts?\n\n```\n// a.ts\nexport const one = 1;\n// b.ts\nimport { two } from \"./a\";\nconsole.log(two);\n```",
     "options": [
       "Печатается undefined",
       "Печатается 1",
@@ -4616,7 +4618,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "Чему равен выводимый тип value?\ndeclare module \"legacy\" {\n  export function run(): number;\n}\nimport { run } from \"legacy\";\nconst value = run();",
+    "question": "Чему равен выводимый тип value?\n\n```\ndeclare module \"legacy\" {\n  export function run(): number;\n}\nimport { run } from \"legacy\";\nconst value = run();\n```",
     "options": [
       "any",
       "number",
@@ -4634,7 +4636,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "Что позволяет это объявление?\ndeclare const VERSION: string;\nconsole.log(VERSION.toUpperCase());",
+    "question": "Что позволяет это объявление?\n\n```\ndeclare const VERSION: string;\nconsole.log(VERSION.toUpperCase());\n```",
     "options": [
       "Оно объявляет глобальное строковое значение, предполагаемое существующим во время выполнения",
       "Оно создаёт строковую константу в сгенерированном JavaScript",
@@ -4651,7 +4653,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "Что это печатает?\nnamespace Utils {\n  export const double = (n: number) => n * 2;\n}\nconsole.log(Utils.double(3));",
+    "question": "Что это печатает?\n\n```\nnamespace Utils {\n  export const double = (n: number) => n * 2;\n}\nconsole.log(Utils.double(3));\n```",
     "options": [
       "3",
       "undefined",
@@ -4668,7 +4670,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nnamespace Utils {\n  const secret = 1;\n  export const get = () => secret;\n}\nUtils.secret;",
+    "question": "Что происходит на последней строке?\n\n```\nnamespace Utils {\n  const secret = 1;\n  export const get = () => secret;\n}\nUtils.secret;\n```",
     "options": [
       "Возвращается 1",
       "Возвращается undefined",
@@ -4685,7 +4687,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "При установленном compilerOptions.strict в true что здесь происходит?\nlet count: number = null;\nconsole.log(count);",
+    "question": "При установленном compilerOptions.strict в true что здесь происходит?\n\n```\nlet count: number = null;\nconsole.log(count);\n```",
     "options": [
       "Компилируется, потому что null присваивается number",
       "Компилируется только в нестрогом режиме и является ошибкой при strictNullChecks",
@@ -4703,7 +4705,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "Дочерняя конфигурация расширяет базовую с установленным strict в true. Что здесь происходит?\nfunction identity(x) {\n  return x;\n}\nidentity(1);",
+    "question": "Дочерняя конфигурация расширяет базовую с установленным strict в true. Что здесь происходит?\n\n```\nfunction identity(x) {\n  return x;\n}\nidentity(1);\n```",
     "options": [
       "Компилируется, потому что strict не влияет на параметры",
       "Сообщается об ошибке неявного any для x",
@@ -4721,7 +4723,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "При включённом noImplicitAny какая строка является ошибкой?\nfunction first(x) {\n  return x[0];\n}\nfirst([1]);",
+    "question": "При включённом noImplicitAny какая строка является ошибкой?\n\n```\nfunction first(x) {\n  return x[0];\n}\nfirst([1]);\n```",
     "options": [
       "Строка 1, потому что x неявно имеет тип any",
       "Строка 2, потому что индексация запрещена",
@@ -4739,7 +4741,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "При target, установленном в ES5, каким будет сгенерированный JavaScript для этой строки?\nconst answer: number = 42;",
+    "question": "При target, установленном в ES5, каким будет сгенерированный JavaScript для этой строки?\n\n```\nconst answer: number = 42;\n```",
     "options": [
       "const answer = 42;",
       "var answer = 42;",
@@ -4757,7 +4759,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "При установленном noEmit в true что происходит при компиляции этого файла?\nexport const port = 8080;",
+    "question": "При установленном noEmit в true что происходит при компиляции этого файла?\n\n```\nexport const port = 8080;\n```",
     "options": [
       "Файл JavaScript не записывается, но типы проверяются",
       "Записывается файл JavaScript без проверки типов",
@@ -4775,7 +4777,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "При lib, установленном только в ES2020, что здесь происходит?\nconst el = document.querySelector(\"p\");",
+    "question": "При lib, установленном только в ES2020, что здесь происходит?\n\n```\nconst el = document.querySelector(\"p\");\n```",
     "options": [
       "Компилируется, потому что DOM встроен",
       "Это ошибка компиляции, потому что document не объявлен в выбранных библиотеках",
@@ -4793,7 +4795,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "При declaration, установленном в true, какое тело .d.ts выдаётся?\nexport function greet(name: string): string {\n  return \"hi \" + name;\n}",
+    "question": "При declaration, установленном в true, какое тело .d.ts выдаётся?\n\n```\nexport function greet(name: string): string {\n  return \"hi \" + name;\n}\n```",
     "options": [
       "export declare function greet(name: string): string;",
       "export function greet(name: string) { return string; }",
@@ -4811,7 +4813,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "При emitDeclarationOnly и declaration, обоих установленных в true, что производится?\nexport const n: number = 1;",
+    "question": "При emitDeclarationOnly и declaration, обоих установленных в true, что производится?\n\n```\nexport const n: number = 1;\n```",
     "options": [
       "Только файл .js",
       "И файл .js, и файл .d.ts",
@@ -4829,7 +4831,7 @@ export const questions = [
   {
     "id": 275,
     "type": "practical",
-    "question": "При composite, установленном в true, какая ошибка может возникнуть, если этот файл не соответствует include?\nexport const value = 1;",
+    "question": "При composite, установленном в true, какая ошибка может возникнуть, если этот файл не соответствует include?\n\n```\nexport const value = 1;\n```",
     "options": [
       "TS6307, файл не перечислен в списке файлов проекта",
       "TS2304, не найдено имя value",
@@ -4847,7 +4849,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "Корневой tsconfig ссылается на composite-проект в ./core. Что делает tsc --build?\nimport { helper } from \"./core\";\nhelper();",
+    "question": "Корневой tsconfig ссылается на composite-проект в ./core. Что делает tsc --build?\n\n```\nimport { helper } from \"./core\";\nhelper();\n```",
     "options": [
       "Он полностью пропускает ссылаемый проект",
       "Он сначала собирает ./core, если он устарел, затем корневой проект",
@@ -4865,7 +4867,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "При incremental, установленном в true, какой дополнительный артефакт появляется после сборки?\nexport const ready = true;",
+    "question": "При incremental, установленном в true, какой дополнительный артефакт появляется после сборки?\n\n```\nexport const ready = true;\n```",
     "options": [
       "Файл .tsbuildinfo",
       "Файл .css",
@@ -4883,7 +4885,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "Что делает запуск tsc --watch с этим файлом?\nexport const value = 1;",
+    "question": "Что делает запуск tsc --watch с этим файлом?\n\n```\nexport const value = 1;\n```",
     "options": [
       "Он компилируется один раз и завершается",
       "Он перекомпилируется при изменении value или других включённых файлов",
@@ -4901,7 +4903,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "Чему равен тип x на последней строке?\nfunction assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"bad\");\n}\nlet x: unknown = \"ok\";\nassertString(x);\nx.toUpperCase();",
+    "question": "Чему равен тип x на последней строке?\n\n```\nfunction assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"bad\");\n}\nlet x: unknown = \"ok\";\nassertString(x);\nx.toUpperCase();\n```",
     "options": [
       "unknown",
       "never",
@@ -4919,7 +4921,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "Какая ошибка сообщается на последней строке?\nfunction assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"bad\");\n}\nconst check = assertString;\nlet value: unknown = \"ok\";\ncheck(value);",
+    "question": "Какая ошибка сообщается на последней строке?\n\n```\nfunction assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"bad\");\n}\nconst check = assertString;\nlet value: unknown = \"ok\";\ncheck(value);\n```",
     "options": [
       "TS2775, цели вызова нужна явная аннотация типа",
       "TS2322, unknown не присваивается string",
@@ -4936,7 +4938,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "Чему равен выводимый тип first.value?\ntype Node = { value: number; next: Node | null };\nconst first: Node = { value: 1, next: { value: 2, next: null } };\nfirst.value;",
+    "question": "Чему равен выводимый тип first.value?\n\n```\ntype Node = { value: number; next: Node | null };\nconst first: Node = { value: 1, next: { value: 2, next: null } };\nfirst.value;\n```",
     "options": [
       "number",
       "Node",
@@ -4954,7 +4956,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Какое значение удовлетворяет Json?\ntype Json = string | number | boolean | null | Json[] | { [key: string]: Json };",
+    "question": "Какое значение удовлетворяет Json?\n\n```\ntype Json = string | number | boolean | null | Json[] | { [key: string]: Json };\n```",
     "options": [
       "{ a: [1, { b: true }] }",
       "new Date()",
@@ -4972,7 +4974,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Чему равен выводимый тип tuple?\nconst tuple = [1, \"a\"];",
+    "question": "Чему равен выводимый тип tuple?\n\n```\nconst tuple = [1, \"a\"];\n```",
     "options": [
       "number[]",
       "readonly [1, \"a\"]",
@@ -4990,7 +4992,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "Чему равен тип x на последней строке?\nfunction f(x: string | number) {\n  if (typeof x === \"string\") return x.length;\n  return x;\n}",
+    "question": "Чему равен тип x на последней строке?\n\n```\nfunction f(x: string | number) {\n  if (typeof x === \"string\") return x.length;\n  return x;\n}\n```",
     "options": [
       "string | number",
       "string",
@@ -5008,7 +5010,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Чему равен тип K?\nconst config = { host: \"localhost\", port: 80 };\ntype K = keyof typeof config;",
+    "question": "Чему равен тип K?\n\n```\nconst config = { host: \"localhost\", port: 80 };\ntype K = keyof typeof config;\n```",
     "options": [
       "\"host\" | \"port\"",
       "string",
@@ -5026,7 +5028,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "Чему равен выводимый тип copy?\nconst original = { id: 1 };\nconst copy: typeof original = { id: 2 };",
+    "question": "Чему равен выводимый тип copy?\n\n```\nconst original = { id: 1 };\nconst copy: typeof original = { id: 2 };\n```",
     "options": [
       "any",
       "{ id: 1 }",
@@ -5044,7 +5046,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nconst settings = { port: 80, host: \"localhost\" } satisfies { port: number };\nsettings.port = \"80\";",
+    "question": "Что происходит на последней строке?\n\n```\nconst settings = { port: 80, host: \"localhost\" } satisfies { port: number };\nsettings.port = \"80\";\n```",
     "options": [
       "Компилируется, потому что port является строкой",
       "Это ошибка компиляции, потому что port выводится как number",
@@ -5062,7 +5064,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "Чему равен тип Result?\ntype E<T> = T extends string ? \"yes\" : \"no\";\ntype Result = E<\"a\" | 1>;",
+    "question": "Чему равен тип Result?\n\n```\ntype E<T> = T extends string ? \"yes\" : \"no\";\ntype Result = E<\"a\" | 1>;\n```",
     "options": [
       "\"yes\"",
       "\"no\"",
@@ -5080,7 +5082,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Чему равен тип Optional?\ntype Optional<T> = { [K in keyof T]?: T[K] };\ntype Optional = Optional<{ a: number; b: string }>;",
+    "question": "Чему равен тип Optional?\n\n```\ntype Optional<T> = { [K in keyof T]?: T[K] };\ntype Optional = Optional<{ a: number; b: string }>;\n```",
     "options": [
       "{ a: number; b: string }",
       "{ a?: number; b?: string }",
@@ -5098,7 +5100,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Чему равен тип Picked?\ntype Picked = Pick<{ a: number; b: string; c: boolean }, \"a\" | \"c\">;",
+    "question": "Чему равен тип Picked?\n\n```\ntype Picked = Pick<{ a: number; b: string; c: boolean }, \"a\" | \"c\">;\n```",
     "options": [
       "{ a: number; c: boolean }",
       "{ a: number; b: string }",
@@ -5116,7 +5118,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "Чему равен выводимый тип result?\nfunction identity<T>(value: T): T {\n  return value;\n}\nconst result = identity(\"hi\");",
+    "question": "Чему равен выводимый тип result?\n\n```\nfunction identity<T>(value: T): T {\n  return value;\n}\nconst result = identity(\"hi\");\n```",
     "options": [
       "string",
       "\"hi\"",
@@ -5134,7 +5136,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Что происходит на последней строке?\nfunction f(x: string): string;\nfunction f(x: number): number;\nfunction f(x: string | number) { return x; }\nf(true);",
+    "question": "Что происходит на последней строке?\n\n```\nfunction f(x: string): string;\nfunction f(x: number): number;\nfunction f(x: string | number) { return x; }\nf(true);\n```",
     "options": [
       "Возвращается true",
       "Возвращается undefined",
@@ -5152,7 +5154,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Чему равен выводимый тип y?\nfunction f(x: number, y?: number) {\n  return y;\n}\nconst y = f(1);",
+    "question": "Чему равен выводимый тип y?\n\n```\nfunction f(x: number, y?: number) {\n  return y;\n}\nconst y = f(1);\n```",
     "options": [
       "number",
       "number | undefined",
@@ -5170,7 +5172,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Чему равен выводимый тип total?\nfunction sum(...nums: number[]) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nconst total = sum(1, 2, 3);",
+    "question": "Чему равен выводимый тип total?\n\n```\nfunction sum(...nums: number[]) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nconst total = sum(1, 2, 3);\n```",
     "options": [
       "number",
       "number[]",
@@ -5188,7 +5190,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "Что печатает этот код?\nenum Color { Red, Green }\nconsole.log(Color.Green);",
+    "question": "Что печатает этот код?\n\n```\nenum Color { Red, Green }\nconsole.log(Color.Green);\n```",
     "options": [
       "\"Green\"",
       "undefined",
@@ -5205,7 +5207,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "Чему равен тип dir?\nconst dir = \"left\" as const;",
+    "question": "Чему равен тип dir?\n\n```\nconst dir = \"left\" as const;\n```",
     "options": [
       "string",
       "\"left\"",
@@ -5223,7 +5225,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "Что верно о x на последней строке?\nfunction fail(): never {\n  throw new Error(\"stop\");\n}\nconst x = fail();",
+    "question": "Что верно о x на последней строке?\n\n```\nfunction fail(): never {\n  throw new Error(\"stop\");\n}\nconst x = fail();\n```",
     "options": [
       "x имеет тип any",
       "x имеет тип never, и следующий код недостижим",
@@ -5241,7 +5243,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "Чему равен выводимый тип возвращаемого выражения?\nfunction f(value: unknown) {\n  if (typeof value === \"number\") {\n    return value.toFixed(2);\n  }\n}",
+    "question": "Чему равен выводимый тип возвращаемого выражения?\n\n```\nfunction f(value: unknown) {\n  if (typeof value === \"number\") {\n    return value.toFixed(2);\n  }\n}\n```",
     "options": [
       "unknown",
       "number",
@@ -5259,7 +5261,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Чему равен тип shape на последней строке?\ntype Shape = { kind: \"circle\"; r: number } | { kind: \"square\"; s: number };\nfunction f(shape: Shape) {\n  if (shape.kind === \"circle\") return shape.r;\n  return shape;\n}",
+    "question": "Чему равен тип shape на последней строке?\n\n```\ntype Shape = { kind: \"circle\"; r: number } | { kind: \"square\"; s: number };\nfunction f(shape: Shape) {\n  if (shape.kind === \"circle\") return shape.r;\n  return shape;\n}\n```",
     "options": [
       "Shape",
       "{ kind: \"square\"; s: number }",
@@ -5277,7 +5279,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Что происходит на последней строке?\ninterface Config {\n  readonly port: number;\n}\nconst c: Config = { port: 80 };\nc.port = 90;",
+    "question": "Что происходит на последней строке?\n\n```\ninterface Config {\n  readonly port: number;\n}\nconst c: Config = { port: 80 };\nc.port = 90;\n```",
     "options": [
       "Компилируется и меняет port на 90",
       "Возникает исключение во время выполнения",
@@ -5290,6 +5292,3605 @@ export const questions = [
     "topics": [
       "interfaces",
       "object-types"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Какие значения принимает тип пустого объекта {} при включённом strictNullChecks?",
+    "options": [
+      "Любое значение, кроме null и undefined, включая числа и строки",
+      "Только обычные объекты, созданные литералами объектов",
+      "Только значения, чей тип — ровно object",
+      "Никакие значения"
+    ],
+    "correctIndex": 0,
+    "explanation": "При включённом strictNullChecks тип {} исключает null и undefined, но по-прежнему принимает примитивы, такие как числа и строки. Редко именно этот тип имеется в виду под обычной формой объекта.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types",
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Какая пара называет два примитивных типа, не входящих в базовые типы значений JavaScript: string, number и boolean?",
+    "options": [
+      "symbol и object",
+      "bigint и symbol",
+      "undefined и null",
+      "never и void"
+    ],
+    "correctIndex": 1,
+    "explanation": "bigint и symbol — оба примитивные типы в TypeScript. object — непримитивный тип, а undefined, null, never и void — специальные конструкции уровня типов, а не обычные категории значений.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "types"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "В каком объявлении строковый литерал сохраняет свой литеральный тип вместо расширения?",
+    "options": [
+      "Переменная let, инициализированная строкой и позже переприсвоенная",
+      "Элемент изменяемого массива, выведенный из смешанного литерала",
+      "Объявление const или значение в контексте as const",
+      "Параметр функции без аннотации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Расширение литералов превращает \"left\" в string для изменяемых привязок, но объявления const и контексты as const сохраняют литеральный тип. Именно это сохранение позволяет нижележащему коду различать точное значение.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "inference"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Чем сигнатуры методов отличаются от свойств с функциональными типами при strictFunctionTypes?",
+    "options": [
+      "Методы проверяются строго, а свойства-функции — бивариантно",
+      "И те, и другие не проверяются на типы параметров",
+      "Свойства-функции ковариантны по своим параметрам",
+      "Параметры методов проверяются бивариантно, а свойства с функциональными типами — контравариантно"
+    ],
+    "correctIndex": 3,
+    "explanation": "strictFunctionTypes делает автономные функциональные типы контравариантными по параметрам, но методы, объявленные в интерфейсах и классах, остаются бивариантными для совместимости. Поэтому свойство, хранящее функциональный тип, строже метода.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "function-types",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Если один параметр типа получает кандидаты на вывод из нескольких несвязанных позиций, как обычно объединяются кандидаты?",
+    "options": [
+      "TypeScript берёт того кандидата, который встретился первым",
+      "TypeScript выводит наилучший общий супертип, часто объединение кандидатов",
+      "TypeScript всегда сообщает ошибку вывода",
+      "TypeScript молча откатывается к any"
+    ],
+    "correctIndex": 1,
+    "explanation": "Несколько мест вывода вносят кандидаты, и TypeScript выбирает наилучший общий тип, часто образуя объединение, такое как string | number. Он не берёт просто первый кандидат и не откатывается к any по умолчанию.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "generics"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Что делает встроенная утилита NoInfer<T> в позиции вывода?",
+    "options": [
+      "Блокирует весь вывод для всей функции",
+      "Делает аргумент ошибкой",
+      "Запрещает вывод из этой позиции, поэтому T выводится вместо этого из других мест",
+      "Расширяет T до unknown"
+    ],
+    "correctIndex": 2,
+    "explanation": "NoInfer<T> помечает позицию как невыводимую, поэтому компилятор не использует этот аргумент для выбора T. Это полезно, когда значение известно только после того, как T зафиксирован другим аргументом.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "generics"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "Что такое keyof (A | B) для двух объектных типов A и B?",
+    "options": [
+      "Все ключи A плюс все ключи B",
+      "Только ключи, являющиеся методами A или B",
+      "Только строки \"a\" и \"b\"",
+      "Пересечение keyof A и keyof B — ключи, общие для обоих"
+    ],
+    "correctIndex": 3,
+    "explanation": "keyof распределяется по объединению путём пересечения множеств ключей, потому что значение объединения гарантированно имеет только ключи, присутствующие у каждого члена. Ключи, найденные только у одного члена, не гарантируются.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "unions"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Что контролирует предложение as внутри отображаемого типа?",
+    "options": [
+      "Оно переименовывает сам псевдоним отображаемого типа",
+      "Оно меняет тип значения каждого свойства",
+      "Оно удаляет все модификаторы из результата",
+      "Оно переотображает каждый ключ в новый тип ключа до создания свойства"
+    ],
+    "correctIndex": 3,
+    "explanation": "В отображаемом типе, таком как { [K in keyof T as `get${Capitalize<K & string>}`]: T[K] }, предложение as преобразует каждый ключ. Отображение значений справа остаётся отдельным от результирующего множества ключей.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "keyof"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "Что делает модификатор -readonly в отображаемом типе?",
+    "options": [
+      "Удаляет readonly у каждого свойства в результате",
+      "Добавляет модификатор readonly каждому свойству",
+      "Делает каждое свойство необязательным",
+      "Удаляет свойства, чьи значения доступны только для чтения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Префиксные модификаторы добавляют или удаляют черты: -readonly снимает readonly, -? убирает необязательность, а +? или +readonly добавляют их. Базовые типы значений при этом не меняются.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "Как можно записать условный тип так, чтобы он не распределялся по объединению?",
+    "options": [
+      "Добавив extends never к проверке",
+      "Обернув проверяемый тип в кортеж, как в [T] extends [string]",
+      "Используя keyof для проверяемого типа",
+      "Записав проверку с infer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Распределение происходит, когда проверяется голый параметр типа. Обёртывание его в кортеж, [T] extends [U], проверяет всё объединение целиком и останавливает распределение.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "В типе T = U extends Array<infer E> ? E : never что захватывает E при U = string[]?",
+    "options": [
+      "Весь тип массива string[]",
+      "Индексный тип number",
+      "Тип элемента string",
+      "Тип длины"
+    ],
+    "correctIndex": 2,
+    "explanation": "infer E в образце extends захватывает то, что заполняет этот слот при сопоставлении с типом массива. Для string[] слот элемента — string, поэтому результирующий тип — string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "generics"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "Что может захватить тип шаблонного литерала с infer из строкового типа?",
+    "options": [
+      "Только строки, начинающиеся с цифры",
+      "Значения во время выполнения из шаблонного выражения",
+      "Только сегменты в верхнем регистре",
+      "Подстроки, соответствующие переменным частям, такие как числа в `${string}-${number}`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Условные типы шаблонных литералов могут выводить части строкового литерального типа, например разбивая \"route-42\" на префикс и числоподобный суффикс. Вывод целиком происходит на уровне типов.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Какое утверждение об объединении строковых литералов, таком как \"on\" | \"off\", верно?",
+    "options": [
+      "Оно принимает ровно перечисленные строки и отклоняет другие строки",
+      "Оно принимает любое строковое значение",
+      "Оно принимает только пустую строку",
+      "Оно идентично типу boolean"
+    ],
+    "correctIndex": 0,
+    "explanation": "Объединение литералов — закрытое множество: разрешены \"on\" и \"off\", а \"maybe\" неприсвояемо, даже будучи строкой. Именно эта закрытость делает объединения литералов полезными для флагов и режимов.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "unions"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Какое обратное отображение существует во время выполнения для строкового enum?",
+    "options": [
+      "Значение в имя, для каждого члена",
+      "Имя в значение, для каждого члена",
+      "Обратное отображение для членов строкового enum не генерируется",
+      "Члены отображаются на номера их порядка объявления"
+    ],
+    "correctIndex": 2,
+    "explanation": "Числовые enum генерируют обратное отображение из значения в имя, но строковые enum генерируют только направление имя-в-значение. Код не должен полагаться на поиск члена строкового enum по его значению.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "literals"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "Как ведёт себя член enum, используемый как тип, по сравнению с его базовым примитивным типом?",
+    "options": [
+      "Enum.Linear — это ровно тип number",
+      "Любая строка присваивается строковому enum",
+      "Конкретный член, такой как Direction.Up, действует как одноэлементный литералоподобный тип для этого члена",
+      "Типы членов enum исчезают после слияния объявлений"
+    ],
+    "correctIndex": 2,
+    "explanation": "У каждого члена enum есть отдельный литералоподобный тип, поэтому Direction.Up сужается сильнее обычного числового или строкового типа. Присвоить обычное число или строку типу enum обычно отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "literals"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "При включённом strictNullChecks какое единственное значение имеет тип undefined как самостоятельная аннотация?",
+    "options": [
+      "Любое ложное (falsy) значение",
+      "null, а также undefined",
+      "Пустая строка",
+      "Только значение undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "При strictNullChecks термин undefined — это единичный тип, содержащий только undefined. Поэтому у необязательных параметров и свойств при чтении тип равен T | undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "types"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "Что выражает запрос типа импорта, такой как type Cfg = import(\"./config\").Config?",
+    "options": [
+      "Импорт модуля config во время выполнения",
+      "Ссылку только на уровне типов на экспортированный тип из другого модуля без генерации импорта",
+      "Значение типа Config, созданное во время выполнения",
+      "Файл объявлений на диске"
+    ],
+    "correctIndex": 1,
+    "explanation": "Тип импорта в стиле typeof, здесь import(\"./config\").Config, называет экспортированный тип из другого модуля в позиции типа. Он не генерирует импорт во время выполнения и не требует оператора импорта верхнего уровня.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "typeof",
+      "modules"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "Какое ограничение действует, когда интерфейс расширяет объектный тип?",
+    "options": [
+      "Интерфейс может расширять только классы",
+      "Интерфейс может свободно расширять любой функциональный тип",
+      "Он может расширять объектные типы, чьи члены статически известны, а не произвольные индексные сигнатуры",
+      "Он не может расширять ничего"
+    ],
+    "correctIndex": 2,
+    "explanation": "Наследование интерфейсов требует статически известных членов, чтобы список наследования оставался явным. Расширение типа с вычисляемой или только индексной сигнатурой формой отклоняется с конкретной ошибкой.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "object-types"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Что описывает гибридный тип функции-объекта с сигнатурой вызова плюс свойствами?",
+    "options": [
+      "Только конструктор класса",
+      "Кортеж с именованными индексами",
+      "Enum с сигнатурами вызова",
+      "Вызываемое значение, которое также несёт свойства, как функция с прикреплённым состоянием"
+    ],
+    "correctIndex": 3,
+    "explanation": "Тип, объединяющий сигнатуру вызова с объявлениями свойств, описывает объект-функцию с дополнительными свойствами. Реальные функции, созданные и затем дополненные свойствами, подходят под эту форму.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types",
+      "function-types"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "В методе класса что гарантирует возврат полиморфного типа this?",
+    "options": [
+      "Результат имеет тип фактического экземпляра подкласса, на котором был вызван метод",
+      "Результат всегда имеет тип базового класса",
+      "Результат — новый экземпляр базы",
+      "Метод становится статическим"
+    ],
+    "correctIndex": 0,
+    "explanation": "Полиморфный this отслеживает тип получателя, поэтому метод цепочки, объявленный как возвращающий this, сохраняет тип подкласса сквозь цепочку. Возврат имени класса расширил бы результат до базового типа.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "this-parameter"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Для чего используется абстрактная сигнатура конструирования?",
+    "options": [
+      "Чтобы вызывать абстрактный класс через new напрямую",
+      "Чтобы объявить тело абстрактного метода",
+      "Чтобы сделать конструктор вызываемым во время выполнения",
+      "Чтобы ограничить generic так, чтобы подклассы должны были быть инстанцируемыми, а само ограничение нельзя было инстанцировать"
+    ],
+    "correctIndex": 3,
+    "explanation": "Абстрактная сигнатура new описывает тип конструктора, который предоставляют реальные подклассы, но который абстрактная сторона не может вызвать сама. Generics используют её, чтобы требовать конструируемый класс, не нуждаясь в конкретном.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "classes"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Что требует опция компилятора noImplicitOverride?",
+    "options": [
+      "Каждый метод должен быть помечен override, даже без базы",
+      "Явно записанный модификатор override у членов, переопределяющих член базы",
+      "Ни один подкласс не может ничего переопределять",
+      "Конструкторы должны использовать super без аргументов"
+    ],
+    "correctIndex": 1,
+    "explanation": "При noImplicitOverride молчаливое переопределение члена базы — ошибка, пока вы не напишете ключевое слово override. Это делает намеренные переопределения видимыми и ловит случайный дрейф сигнатур.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "classes",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Почему два отдельно объявленных класса с приватными членами не совместимы структурно?",
+    "options": [
+      "Приватные члены стираются и игнорируются при совместимости",
+      "Приватные члены должны иметь только одинаковые имена и типы",
+      "Защищённые (protected) не важны, считаются только публичные члены",
+      "Приватные и защищённые члены должны происходить из одного объявления, чтобы два типа были совместимы"
+    ],
+    "correctIndex": 3,
+    "explanation": "Приватные и защищённые члены ведут себя номинально: совместимость требует, чтобы они происходили из одного объявления. Поэтому два похожих класса с собственными приватными полями неприсваиваемы друг другу.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Когда TypeScript сужает через алиасированное условие, сохранённое в const boolean?",
+    "options": [
+      "Для любого выражения доступа к изменяемому свойству",
+      "Только когда алиасированная переменная хранит результат вызова функции",
+      "Когда дискриминант — это readonly-свойство const-объекта или проверка идёт по readonly-дискриминанту, так что алиас остаётся валидным",
+      "Никогда, алиасированные условия не поддерживаются"
+    ],
+    "correctIndex": 2,
+    "explanation": "Сужение по алиасированному условию работает, когда проверяемый дискриминант не может измениться между присваиванием алиаса и ветвью, что проверяющий подтверждает для readonly-дискриминантов. Изменяемое свойство могло бы измениться, поэтому сужение не применяется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "discriminated-unions"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "Типы каких свойств могут служить дискриминантом в дискриминированном объединении?",
+    "options": [
+      "Литеральные типы, такие как литералы string, number, boolean или enum, и типы уникальных символов",
+      "Любой объектный тип",
+      "Другое объединение объектных типов",
+      "Тип any"
+    ],
+    "correctIndex": 0,
+    "explanation": "Дискриминант должен быть литеральным свойством или свойством уникального символа, чьё значение однозначно идентифицирует вариант. Обычные свойства с типами string или объекта не могут зафиксировать один вариант.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "literals"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "Что описывает вариативный тип кортежа, такой как [...string[], number]?",
+    "options": [
+      "Кортеж из ровно одной строки с последующим любым числом чисел",
+      "Кортеж с любым числом строк с последующим одним завершающим числом",
+      "Массив, который должен содержать как минимум одно число и ни одной строки",
+      "Фиксированный кортеж из одной строки и одного числа"
+    ],
+    "correctIndex": 1,
+    "explanation": "Распространение string[] внутри типа кортежа делает этот сегмент вариативным, а завершающее number остаётся единственным фиксированным последним элементом. Результат принимает [\"a\", \"b\", 3], но не [1, \"a\"].",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "types"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Что меняется при включённом exactOptionalPropertyTypes для { name?: string }?",
+    "options": [
+      "Явное присвоение undefined разрешено и означает, что свойство присутствует",
+      "Необязательные свойства всегда должны быть определены до использования",
+      "Присвоение { name: undefined } — ошибка, если сам тип свойства не включает undefined",
+      "Необязательные свойства становятся обязательными"
+    ],
+    "correctIndex": 2,
+    "explanation": "exactOptionalPropertyTypes различает отсутствующее свойство и свойство, присутствующее со значением undefined. Без | undefined в объявленном типе явное присвоение undefined отклоняется, хотя свойство необязательно.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "compiler-options",
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Что добавляет noUncheckedIndexedAccess к типу индексного доступа, такого как dict[key] и arr[0]?",
+    "options": [
+      "Превращает результат в any",
+      "Удаляет undefined из результата",
+      "Добавляет undefined к типу результата, потому что ключ может не существовать",
+      "Делает индексный доступ ошибкой везде"
+    ],
+    "correctIndex": 2,
+    "explanation": "При noUncheckedIndexedAccess чтение dict[key] даёт тип значения, объединённый с undefined, точно как чтение необязательного свойства при strictNullChecks. Код должен сузить значение, прежде чем использовать его как гарантированно присутствующее.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "compiler-options",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "Что производит Extract<T, U>?",
+    "options": [
+      "Члены T, которые присваиваемы U",
+      "Каждый член T плюс каждый член U",
+      "Только члены U, отсутствующие в T",
+      "T с удалёнными null и undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Extract распределяется по T и сохраняет каждый член, присваиваемый U, отбрасывая остальные. Это дополнение к Exclude, который сохраняет члены, не присваиваемые.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "Что удаляет NonNullable<T> из T?",
+    "options": [
+      "Все члены-строковые литералы",
+      "Каждое необязательное свойство",
+      "null и undefined из объединения",
+      "Члены-функции T"
+    ],
+    "correctIndex": 2,
+    "explanation": "NonNullable<T> определяется исключением null и undefined при сохранении остальных членов объединения. Параметр с типом string | null | undefined после применения становится просто string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Чем Awaited<T> отличается от одного уровня развёртывания Promise?",
+    "options": [
+      "Он разворачивает Promise<Promise<number>> только один раз",
+      "Он преобразует любой объект с методом then в unknown",
+      "Он требует, чтобы T был функциональным типом",
+      "Он рекурсивно разворачивает вложенные промисы, пока не останется непромисный тип"
+    ],
+    "correctIndex": 3,
+    "explanation": "Awaited<T> продолжает развёртывание, пока результат сам является промисоподобным типом, поэтому Awaited<Promise<Promise<number>>> равен number. Ручной шаблон Promise<T> снял бы только один слой.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "Какой тип производит Parameters<F> для функционального типа F?",
+    "options": [
+      "Тип кортежа типов параметров F по порядку",
+      "Тип возвращаемого значения F",
+      "Массив значений unknown",
+      "Тип параметра this у F"
+    ],
+    "correctIndex": 0,
+    "explanation": "Parameters<F> извлекает список параметров как кортеж, поэтому Parameters<(a: string, b: number) => void> равен [string, number]. Этот кортеж можно повторно использовать для типизации rest-параметров, переадресующих в F.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "function-types"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "Для типа Greet = (name: string) => string чему равен ReturnType<Greet>?",
+    "options": [
+      "string",
+      "void",
+      "[string]",
+      "(name: string) => string"
+    ],
+    "correctIndex": 0,
+    "explanation": "ReturnType<F> читает аннотацию возвращаемого значения из функционального типа F. Здесь объявленный возврат — string, поэтому ReturnType<Greet> разрешается в string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "function-types"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Что должно выполняться относительно суженного типа в пользовательском предикате, таком как x is T?",
+    "options": [
+      "T должен быть подтипом, или связь супертипа свободна, подходит любой T",
+      "T должен быть присваиваем типу параметра, чтобы предикат был принят",
+      "Параметр должен иметь тип any, чтобы предикат работал",
+      "T всегда должен быть литеральным типом"
+    ],
+    "correctIndex": 1,
+    "explanation": "TypeScript проверяет, что тип предиката T присваиваем объявленному типу параметра, потому что охранник утверждает, что значение становится T. Утверждение несвязанного T — ошибка.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Почему интерфейс может ссылаться на самого себя в члене, как в interface Tree { children: Tree[] }, без достижения лимита рекурсии псевдонимов?",
+    "options": [
+      "Интерфейсы стираются, поэтому рекурсия игнорируется",
+      "Самоссылки разрешены только в enum",
+      "Члены интерфейсов и объектных типов вычисляются лениво, поэтому рекурсивная ссылка откладывается до использования",
+      "Ссылка заменяется на any в местах использования"
+    ],
+    "correctIndex": 2,
+    "explanation": "Члены объектных типов проверяются лениво, что как раз и позволяет напрямую рекурсивные интерфейсы и псевдонимы. Проверяющий следует по ссылке только тогда, когда конкретный член действительно нужен.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "recursive-types",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Что делает блок declare global внутри файла модуля?",
+    "options": [
+      "Делает весь файл скриптом без импортов",
+      "Скрывает все экспорты файла",
+      "Дополняет глобальные объявления и разрешён только в файле модуля",
+      "Создаёт новое пространство имён для файла"
+    ],
+    "correctIndex": 2,
+    "explanation": "Блок declare global в модуле добавляет или переопределяет глобальные объявления для всей программы. Помещение его в файл скрипта не модуля — ошибка, потому что нет области модуля, к которой привязать дополнение.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Какое ограничение действует на присвоение export = в модуле?",
+    "options": [
+      "Его можно свободно сочетать с именованными экспортами",
+      "Его можно использовать только в файлах .d.ts для классов",
+      "Экспортируемая сущность — единственное значение module.exports, и другие формы экспорта нельзя с ним смешивать",
+      "Оно делает модуль пространством имён"
+    ],
+    "correctIndex": 2,
+    "explanation": "export = моделирует CommonJS module.exports = ..., одно значение. Смешивание его с другими объявлениями экспорта — ошибка, а импорт его требует import = require(\"./x\") или esModuleInterop.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules",
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Что происходит, когда объявление функции и пространство имён с одним именем появляются в одной области?",
+    "options": [
+      "Пространство имён удаляется во время выполнения",
+      "Ошибка дублирующего идентификатора во всех случаях",
+      "Функция получает члены пространства имён как экспортированные свойства — форма слияния объявлений",
+      "Функция становится абстрактной"
+    ],
+    "correctIndex": 2,
+    "explanation": "Функции и пространства имён могут сливаться: экспортированные члены пространства имён висят на объекте функции. Это классический шаблон прикрепления помощников к вызываемому значению.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces",
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "На что влияют отображения paths в tsconfig.json?",
+    "options": [
+      "На раскладку выходной папки после компиляции",
+      "Только на разрешение модулей спецификаторов импорта, а не на то, куда файлы выводятся",
+      "На имена генерируемых файлов JavaScript",
+      "На то, генерируются ли файлы объявлений"
+    ],
+    "correctIndex": 1,
+    "explanation": "paths — это алиас на этапе разрешения: он говорит проверяющему, куда разрешается @app/util, но генерируемые спецификаторы импорта и места вывода не меняются. baseUrl задаёт начальную точку, от которой разрешаются эти шаблоны.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "modules"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Что делает skipLibCheck во время компиляции?",
+    "options": [
+      "Пропускает проверку всех библиотечных файлов .d.ts, обменивая их сообщения об ошибках на скорость",
+      "Полностью пропускает генерацию объявлений",
+      "Пропускает проверку только JavaScript в node_modules",
+      "Пропускает финальный этап вывода"
+    ],
+    "correctIndex": 0,
+    "explanation": "skipLibCheck останавливает проверяющего от проверки типов файлов объявлений, включая сторонние. Ошибки внутри ваших собственных файлов .ts по-прежнему сообщаются, но сломанные библиотечные типы останутся незамеченными.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "compiler-options",
+      "build-tools"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "При включённом strict какой тип по умолчанию получает переменная в предложении catch?",
+    "options": [
+      "any",
+      "unknown",
+      "never",
+      "string"
+    ],
+    "correctIndex": 1,
+    "explanation": "useUnknownInCatchVariables, часть strict, типизирует переменные catch как unknown вместо any. Код должен сужать через instanceof или typeof, прежде чем считать перехваченное значение имеющим конкретный тип.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Что делает tsc --build --force иначе, чем обычная инкрементная сборка?",
+    "options": [
+      "Удаляет файлы tsconfig.json",
+      "Собирает без ссылок на проекты",
+      "Принудительно полностью пересобирает ссылаемые проекты, игнорируя актуальное состояние",
+      "Генерирует только файлы объявлений"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обычная сборка пропускает проекты, чьи входные данные не изменились. --force отбрасывает эту проверку актуальности и пересобирает каждый ссылаемый проект с нуля.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "build-tools"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "Что должно сопровождать allowImportingTsExtensions при импорте файла с его расширением .ts?",
+    "options": [
+      "experimentalDecorators должно быть true",
+      "composite должно быть false",
+      "moduleResolution должно быть classic",
+      "Должно быть включено либо noEmit, либо emitDeclarationOnly, поскольку спецификатор нельзя переписать в генерируемом JavaScript"
+    ],
+    "correctIndex": 3,
+    "explanation": "allowImportingTsExtensions разрешает импорты вроде \"./util.ts\" только когда в выводе не ожидается ничего исполняемого, потому что расширение не может сохраниться в реальных импортах JavaScript. Сочетайте его с noEmit или emitDeclarationOnly.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "compiler-options",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Что говорит проверяющему утверждение определённого присвоения, записанное как let x!: string?",
+    "options": [
+      "Что x определённо присвоена до использования, подавляя ошибку определённого присвоения в стиле strictPropertyInitialization для этого объявления",
+      "Что x никогда нельзя переприсваивать",
+      "Что x имеет тип string | undefined",
+      "Что x — глобальная переменная"
+    ],
+    "correctIndex": 0,
+    "explanation": "Утверждение ! в позиции объявления утверждает, что переменная будет присвоена до любого чтения, видимого проверяющему. Оно заглушает жалобы на определённое присвоение для шаблонов, которым проверяющий не может проследить, например присвоение внутри колбэка.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "type-annotations",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "Что изменяет ключевое слово accessor у члена класса в генерируемой семантике?",
+    "options": [
+      "Делает член приватным во время выполнения",
+      "Объявляет автоматический аксессор, чьё вспомогательное хранилище устанавливается семантикой defineProperty, а не обычным полем",
+      "Запрещает наследование класса подклассами",
+      "Превращает член в статический метод"
+    ],
+    "correctIndex": 1,
+    "explanation": "Член accessor получает скрытое вспомогательное хранилище, устанавливаемое для каждого экземпляра с поведением, подобным Object.defineProperty, отличным и от обычных полей, и от вручную написанных геттеров и сеттеров.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "В устаревшей модели experimentalDecorators что может возвращать декоратор класса?",
+    "options": [
+      "Только строку с описанием класса",
+      "Только undefined, всё остальное игнорируется",
+      "Заменяющую функцию-конструктор, которая далее используется как значение класса",
+      "Промис, разрешающийся в класс"
+    ],
+    "correctIndex": 2,
+    "explanation": "Устаревший декоратор класса получает конструктор и может вернуть новый конструктор. Если он возвращает такой, замена — то, во что далее вычисляются ссылки на имя класса.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts",
+      "classes"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "Когда несколько сигнатур перегрузки могут соответствовать вызову, какую выбирает TypeScript?",
+    "options": [
+      "Последнюю подходящую сигнатуру",
+      "Первую подходящую сигнатуру в порядке объявления",
+      "Сигнатуру с наибольшим числом параметров",
+      "Он всегда выбирает сигнатуру реализации"
+    ],
+    "correctIndex": 1,
+    "explanation": "Разрешение перегрузок пробует сигнатуры в порядке их записи и использует первую, принимающую аргументы. Поэтому порядок перегрузок от наиболее конкретной к наиболее общей значим.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Что требует параметр this в типе колбэка, таком как (this: HTMLElement, e: Event) => void, в местах вызова?",
+    "options": [
+      "Колбэк должен быть стрелочной функцией",
+      "Ничего, параметры this чисто документационны",
+      "Вызывающие должны вызывать его с подходящим значением this, а передача обычной функции без этого контекста — ошибка",
+      "Колбэк принимает HTMLElement как свой первый настоящий аргумент"
+    ],
+    "correctIndex": 2,
+    "explanation": "Параметр this — подставной первый параметр: он не передаётся как аргумент, но проверяющий проверяет значение this при каждом вызове. Так API типизируют колбэки, вызываемые через .call(element).",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "this-parameter"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "Что даёт пересечение двух функциональных типов, F & G, для вызываемости?",
+    "options": [
+      "Тип, вызываемый только через F",
+      "Функцию, которую можно вызывать по любой сигнатуре и которая должна удовлетворять обеим",
+      "Только сигнатуру реализации G",
+      "Не вызываемый объект"
+    ],
+    "correctIndex": 1,
+    "explanation": "Пересечение функциональных типов объединяет их сигнатуры вызова подобно набору перегрузок. Значение F & G можно вызывать любым способом, разрешённым любой сигнатурой, и оно должно быть присваиваемо обоим представлениям.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "function-types"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "Если B — подтип A, к чему упрощается объединение A | (A & B) и почему?",
+    "options": [
+      "B",
+      "never",
+      "unknown",
+      "A, потому что каждое значение A & B уже является A"
+    ],
+    "correctIndex": 3,
+    "explanation": "Поскольку A & B — подтип A, добавление его к объединению с A ничего нового не вносит. TypeScript нормализует такие объединения и показывает результат как A.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "unions",
+      "intersections"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "Каков результирующий тип?\n\n```\ntype Renamed = {\n  [K in \"a\" | \"b\" as `x-${K}`]: number;\n};\n```",
+    "options": [
+      "{ \"x-a\": number; \"x-b\": number }",
+      "{ a: number; b: number }",
+      "{ \"x-a\" | \"x-b\": number }",
+      "{ x: number }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Предложение as переотображает каждый ключ K в тип шаблонного литерала `x-${K}`, производя свойства \"x-a\" и \"x-b\". Тип значения остаётся number для обоих.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "template-literal-types"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "Каков выводимый тип B?\n\n```\ntype A = [string, number];\ntype B = [boolean, ...A];\n```",
+    "options": [
+      "[boolean, string, number][]",
+      "[boolean, string, number]",
+      "[string, number, boolean]",
+      "boolean[]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Распространение типа кортежа A внутри B вставляет его элементы на месте после элемента boolean. Результат — фиксированный кортеж [boolean, string, number].",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "types"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "Каков тип R?\n\n```\ntype Wrap<T> = [T] extends [string] ? \"text\" : \"other\";\ntype R = Wrap<string | number>;\n```",
+    "options": [
+      "\"text\"",
+      "\"text\" | \"other\"",
+      "string | number",
+      "\"other\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Обёртывание T в кортеж останавливает распределение, поэтому всё объединение string | number проверяется сразу. Оно не расширяет [string], поэтому результат — \"other\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "Каков выводимый тип R?\n\n```\ntype Ret<F> = F extends (...args: never[]) => infer R ? R : never;\ntype R = Ret<(a: number) => boolean>;\n```",
+    "options": [
+      "boolean",
+      "number",
+      "never",
+      "(a: number) => boolean"
+    ],
+    "correctIndex": 0,
+    "explanation": "Слот infer R соответствует типу возвращаемого значения проверяемого функционального типа. Для (a: number) => boolean этот слот — boolean.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "generics"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "Каков тип E?\n\n```\ntype E = Extract<\"a\" | 1 | \"b\", string>;\n```",
+    "options": [
+      "\"a\" | 1 | \"b\"",
+      "\"a\" | \"b\"",
+      "string",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Extract сохраняет члены объединения, присваиваемые string, и отбрасывает остальные. И \"a\", и \"b\" сохраняются, а числовой член 1 удаляется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "Каков тип N?\n\n```\ntype N = NonNullable<string | null | undefined>;\n```",
+    "options": [
+      "string | null",
+      "string | undefined",
+      "unknown",
+      "string"
+    ],
+    "correctIndex": 3,
+    "explanation": "NonNullable удаляет null и undefined из объединения, оставляя только string. Других членов объединения здесь уже не было.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "Каков тип A?\n\n```\ntype A = Awaited<Promise<Promise<number>>>;\n```",
+    "options": [
+      "number",
+      "Promise<number>",
+      "Promise<Promise<number>>",
+      "unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "Awaited рекурсивно разворачивает промисы, снимая оба слоя Promise, пока не останется непромисный тип. Этот финальный тип — number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Каков тип P?\n\n```\ntype P = Parameters<(name: string, age: number) => void>;\n```",
+    "options": [
+      "string",
+      "[string, number]",
+      "void",
+      "number[]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parameters<F> производит кортеж типов параметров по порядку. Для этого функционального типа кортеж — [string, number], а void вместо этого является его типом возвращаемого значения.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "function-types"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "Каков тип K?\n\n```\ntype K = keyof ({ a: number; b: string } | { a: number; c: boolean });\n```",
+    "options": [
+      "\"a\" | \"b\" | \"c\"",
+      "\"b\" | \"c\"",
+      "never",
+      "\"a\""
+    ],
+    "correctIndex": 3,
+    "explanation": "keyof по объединению пересекает множества ключей, сохраняя только ключи, гарантированные у каждого члена. У обоих членов есть \"a\", и ни \"b\", ни \"c\" не являются общими.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "unions"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "Каков выводимый тип v?\n\n```\nfunction get<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\nconst v = get({ x: 1 }, \"x\");\n```",
+    "options": [
+      "number",
+      "unknown",
+      "{ x: number }",
+      "string"
+    ],
+    "correctIndex": 0,
+    "explanation": "K выводится как литерал \"x\", поэтому индексный доступ T[K] разрешается в тип свойства x объекта, а это number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "generic-constraints"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "При включённом exactOptionalPropertyTypes что происходит на последней строке?\n\n```\ntype Opt = { name?: string };\nconst o: Opt = { name: undefined };\n```",
+    "options": [
+      "Компилируется, и name присутствует со значением undefined",
+      "Это ошибка компиляции, потому что объявленный тип не включает undefined",
+      "Компилируется, и name удаляется из объекта",
+      "Выбрасывает ошибку во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "exactOptionalPropertyTypes считает присутствующее, но undefined-свойство отличным от отсутствующего. Объявленный тип string не включает undefined, поэтому присвоение отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "compiler-options",
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "При включённом noUncheckedIndexedAccess каков выводимый тип v?\n\n```\nconst arr: number[] = [1];\nconst v = arr[0];\n```",
+    "options": [
+      "number",
+      "number | null",
+      "any",
+      "number | undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "noUncheckedIndexedAccess добавляет undefined к результатам индексного доступа, поскольку индекс может выйти за границы. Поэтому v равен number | undefined, хотя этот элемент существует.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "compiler-options",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nconst ro: readonly number[] = [1, 2];\nconst m: number[] = ro;\n```",
+    "options": [
+      "Это ошибка компиляции, потому что readonly-массив не присваиваем изменяемому типу массива",
+      "Компилируется, и m разделяет массив",
+      "Компилируется, но m становится readonly во время выполнения",
+      "Выбрасывает TypeError во время выполнения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Изменяемость однонаправлена: изменяемые массивы присваиваются readonly-массивам, но readonly-массивы нельзя присвоить туда, где ожидается мутация. Присвоение отклоняется во время компиляции.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types",
+      "types"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nconst m: number[] = [1, 2];\nconst ro: readonly number[] = m;\nro.push(3);\n```",
+    "options": [
+      "Компилируется и добавляет 3",
+      "Первые две строки компилируются, а ro.push(3) — ошибка компиляции, потому что push нет у readonly-массивов",
+      "ro — копия, поэтому m не затронут",
+      "Компилируется и выбрасывает во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Присвоение изменяемого массива типу readonly-массива разрешено и создаёт алиас на тот же массив. Но у readonly-массивов нет метода push, поэтому последняя строка — ошибка компиляции.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "object-types",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "Каков тип s внутри ветви if?\n\n```\nfunction f(s: string | number) {\n  const isStr = typeof s === \"string\";\n  if (isStr) {\n    return s.toUpperCase();\n  }\n}\n```",
+    "options": [
+      "string | number",
+      "unknown",
+      "never",
+      "string"
+    ],
+    "correctIndex": 3,
+    "explanation": "TypeScript сужает через алиасированные условия, хранимые в const-переменных, поэтому внутри ветви s — член string. Вызов toUpperCase поэтому разрешён.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "Каков выводимый тип n?\n\n```\nlet x: string | number = \"a\";\nx = 42;\nconst n = x;\n```",
+    "options": [
+      "number",
+      "string | number",
+      "42",
+      "unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "Анализ потока управления сужает x по его последнему присвоению, поэтому после x = 42 переменная имеет тип number. Объявленное объединение по-прежнему управляет будущими присвоениями.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "inference"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "Каков тип pet внутри ветви if?\n\n```\nclass Animal { name = \"\"; }\nclass Dog extends Animal { bark() { return \"woof\"; } }\nfunction f(pet: Animal) {\n  if (pet instanceof Dog) {\n    return pet.bark();\n  }\n}\n```",
+    "options": [
+      "Animal",
+      "Dog",
+      "Animal | Dog",
+      "never"
+    ],
+    "correctIndex": 1,
+    "explanation": "instanceof сужает объявленный параметр Animal до подкласса Dog внутри ветви, где доступен bark. Вне ветви тип остаётся Animal.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "Каков тип v.x внутри ветви if?\n\n```\ntype A = { kind: \"a\"; x: number };\ntype B = { kind: \"b\" };\nfunction f(v: A | B) {\n  if (\"x\" in v) {\n    return v.x;\n  }\n}\n```",
+    "options": [
+      "number | undefined",
+      "unknown",
+      "never",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "Оператор in сужает объединение до членов, объявляющих x, оставляя только A в этой ветви. Поэтому чтение v.x имеет тип number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nenum Dir { Up = \"up\" }\nconst lookup = Dir as unknown as Record<string, string>;\nconsole.log(lookup[\"up\"]);\n```",
+    "options": [
+      "\"Up\"",
+      "\"up\"",
+      "undefined",
+      "0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Строковые enum генерируют только отображение имя-в-значение и без обратного отображения. Поиск значения \"up\" как ключа ничего не находит, поэтому результат — undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "literals"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "Каков выводимый тип d?\n\n```\nenum Direction { Up, Down }\nconst d = Direction.Up;\n```",
+    "options": [
+      "Direction",
+      "Direction.Up",
+      "number",
+      "string"
+    ],
+    "correctIndex": 1,
+    "explanation": "const, инициализированная конкретным членом enum, сохраняет этот тип члена, Direction.Up, вместо расширения до всего enum. Объявление let расширило бы до Direction.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "inference"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого кода?\n\n```\nfunction create<T>(id: T, fallback: NoInfer<T>) {\n  return fallback;\n}\ncreate(1, \"x\");\n```",
+    "options": [
+      "Компилируется и возвращает \"x\"",
+      "Компилируется, и T выводится как string | number",
+      "Компилируется, и T выводится из второго аргумента",
+      "Это ошибка компиляции, потому что fallback должен соответствовать T, выведенному из первого аргумента"
+    ],
+    "correctIndex": 3,
+    "explanation": "NoInfer не даёт второму аргументу влиять на T, который зафиксирован как number первым аргументом. Строка \"x\" затем не проходит проверку типов против NoInfer<number>.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "inference"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "Каков тип P?\n\n```\ntype Parse<S> = S extends `${infer A}-${infer B}` ? [A, B] : never;\ntype P = Parse<\"a-1\">;\n```",
+    "options": [
+      "[\"a\", \"1\"]",
+      "[string, string]",
+      "[\"a-1\"]",
+      "never"
+    ],
+    "correctIndex": 0,
+    "explanation": "Шаблон шаблонного литерала разбивает \"a-1\" по дефису, захватывая \"a\" в A и \"1\" в B. Оба захвата сохраняют свои литеральные типы из исходного строкового типа.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "Каков тип V?\n\n```\ntype Props = { a: { b: number } };\ntype V = Props[\"a\"][\"b\"];\n```",
+    "options": [
+      "{ b: number }",
+      "number",
+      "\"b\"",
+      "Props"
+    ],
+    "correctIndex": 1,
+    "explanation": "Типы индексного доступа цепочкой: Props[\"a\"] равен { b: number }, а индексация этого по \"b\" даёт number. Так считываются типы вложенных свойств из объектного типа.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "object-types",
+      "keyof"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "При включённом strictPropertyInitialization что происходит при компиляции этого класса?\n\n```\nclass C {\n  x!: string;\n  get() { return this.x.length; }\n}\n```",
+    "options": [
+      "Это по-прежнему ошибка, потому что строгий режим запрещает !",
+      "Компилируется, но x — ошибка во время выполнения",
+      "Вместо этого требуется параметр конструктора",
+      "Компилируется, потому что утверждение определённого присвоения обещает, что x будет присвоена до использования"
+    ],
+    "correctIndex": 3,
+    "explanation": "! в x!: string утверждает определённое присвоение, удовлетворяя strictPropertyInitialization для шаблонов, которые проверяющий не может отследить. Без него объявление было бы ошибкой.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\nclass A {\n  #n = 1;\n}\nconst a = new A();\nconsole.log(a.#n);\n```",
+    "options": [
+      "Печатает 1",
+      "Печатает undefined",
+      "Это ошибка компиляции, потому что #n можно ссылаться только внутри тела класса",
+      "Компилируется и обходит приватность как TypeScript private"
+    ],
+    "correctIndex": 2,
+    "explanation": "Поля # в JavaScript ограничены телом класса синтаксически, в отличие от TypeScript private, который является только правилом проверяющего. Ссылка на a.#n вне класса даже не разбирается как доступ к полю.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "Каков выводимый тип r?\n\n```\ntype F = ((a: string) => string) & ((a: number) => number);\ndeclare const f: F;\nconst r = f(1);\n```",
+    "options": [
+      "number",
+      "string",
+      "string | number",
+      "void"
+    ],
+    "correctIndex": 0,
+    "explanation": "Пересечение функциональных типов сливает их сигнатуры вызова в набор перегрузок. Вызов с числом выбирает числовую сигнатуру, поэтому r имеет тип number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "function-types"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Каков тип E?\n\n```\nconst arr = [1, 2] satisfies number[];\ntype E = (typeof arr)[number];\n```",
+    "options": [
+      "1 | 2",
+      "number",
+      "number[]",
+      "never"
+    ],
+    "correctIndex": 1,
+    "explanation": "satisfies проверяет массив против number[], не меняя его выводимый тип, который расширился до number[]. Индексация его по number поэтому даёт number, а не литеральные типы элементов.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "inference"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "Каков тип Full?\n\n```\ntype Full<T> = { [K in keyof T]-?: T[K] };\ntype Full = Full<{ a?: string; b?: number }>;\nconst v: Full = { a: \"x\" };\n```",
+    "options": [
+      "{ a?: string; b?: number }",
+      "{ a: string }",
+      "{ readonly a: string; readonly b: number }",
+      "{ a: string; b: number }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Модификатор -? удаляет необязательность у каждого отображаемого свойства. Последняя строка затем в реальном коде станет ошибкой, потому что b обязательно, что как раз и является целью отображаемого типа.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\ntype Locked<T> = { readonly [K in keyof T]: T[K] };\ntype L = Locked<{ a: number }>;\nconst m: L = { a: 1 };\nm.a = 2;\n```",
+    "options": [
+      "Это ошибка компиляции, потому что a в L доступна только для чтения",
+      "Компилируется и меняет a на 2",
+      "Выбрасывает во время выполнения",
+      "Компилируется, потому что readonly применим только к массивам"
+    ],
+    "correctIndex": 0,
+    "explanation": "Модификатор readonly в отображаемом типе делает каждое свойство результата доступным только для чтения. Переприсвоение m.a после инициализации поэтому является ошибкой компиляции.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "Каков тип R?\n\n```\ntype ToArr<T> = T extends string ? T[] : never;\ntype R = ToArr<string | number>;\n```",
+    "options": [
+      "string[] | number[]",
+      "string[]",
+      "never",
+      "(string | number)[]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Условный тип распределяется по объединению, потому что T голый: string даёт string[], а number даёт never, и объединение этих результатов отбрасывает never. Итог — string[].",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "Каков тип V?\n\n```\ntype Prop<T> = T extends { value: infer V } ? V : never;\ntype V = Prop<{ value: boolean }>;\n```",
+    "options": [
+      "{ value: boolean }",
+      "never",
+      "unknown",
+      "boolean"
+    ],
+    "correctIndex": 3,
+    "explanation": "Образец сопоставляет объекты со свойством value и выводит V как тип этого свойства. Для { value: boolean } захваченный тип — boolean.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "generics"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "Каков тип L?\n\n```\ntype L = Lowercase<\"ON\" | \"Off\">;\n```",
+    "options": [
+      "\"on\" | \"off\"",
+      "\"ON\" | \"Off\"",
+      "string",
+      "\"on\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Lowercase — дистрибутивный встроенный тип манипуляции строками, применяемый к каждому члену объединения отдельно. Оба литерала приводятся к нижнему регистру, давая \"on\" | \"off\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "Каков тип B?\n\n```\ntype Box<T = number> = { v: T };\ntype B = Box;\n```",
+    "options": [
+      "{ v: unknown }",
+      "{ v: number }",
+      "{ v: string }",
+      "Box<number> без аргументов — ошибка"
+    ],
+    "correctIndex": 1,
+    "explanation": "Когда generic-псевдоним типа используется без аргументов, незаполненные параметры откатываются к значениям по умолчанию. Поэтому Box означает Box<number>, объект с числовым свойством v.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "Каков тип R?\n\n```\nfunction id(n: number) {\n  return n;\n}\ntype R = ReturnType<typeof id>;\n```",
+    "options": [
+      "typeof id",
+      "(n: number) => number",
+      "unknown",
+      "number"
+    ],
+    "correctIndex": 3,
+    "explanation": "typeof id читает функциональный тип, ReturnType извлекает его аннотацию возврата, и выводимый здесь тип возврата — number. Тип параметра number не является частью результата.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "typeof"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "Каков тип I?\n\n```\nclass Widget {\n  name = \"\";\n}\ntype I = InstanceType<typeof Widget>;\n```",
+    "options": [
+      "Widget",
+      "typeof Widget",
+      "never",
+      "unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "InstanceType<F> берёт тип конструктора и производит тип его экземпляров. Применённый к typeof Widget, он разрешается в сам Widget.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "classes"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "Каков выводимый тип made?\n\n```\nclass Animal { name = \"\"; }\nclass Dog extends Animal { bark() { return \"woof\"; } }\nfunction make<T extends abstract new () => Animal>(ctor: T): InstanceType<T> {\n  return new ctor();\n}\nconst made = make(Dog);\n```",
+    "options": [
+      "Animal",
+      "Dog",
+      "typeof Dog",
+      "abstract new () => Animal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Абстрактная сигнатура конструирования требует конструктор, производящий Animal, а InstanceType<T> разрешается в тип экземпляра фактического аргумента. Передача Dog поэтому даёт Dog.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "abstract-classes",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\nclass A { private x = 1; }\nclass B { private x = 1; }\nconst a: A = new B();\n```",
+    "options": [
+      "Компилируется, потому что формы совпадают",
+      "Компилируется, но x недоступен",
+      "Выбрасывает во время выполнения",
+      "Это ошибка компиляции, потому что приватные члены должны происходить из одного объявления"
+    ],
+    "correctIndex": 3,
+    "explanation": "Приватные члены делают типы номинальными для совместимости: B неприсваиваем A, потому что его приватный x происходит из другого объявления, хотя формы выглядят одинаково.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "Что происходит внутри этого кода при компиляции в строгом режиме?\n\n```\nclass A { protected x = 1; }\nclass B extends A {\n  read(other: A) { return other.x; }\n}\n```",
+    "options": [
+      "Это ошибка компиляции, потому что доступ к protected через ссылку на базовый класс запрещён в подклассе",
+      "Компилируется и возвращает 1",
+      "Компилируется, только если other типизирован как any",
+      "Выбрасывает во время выполнения при вызове read"
+    ],
+    "correctIndex": 0,
+    "explanation": "Подкласс может обращаться к protected-членам только через ссылки, типизированные как он сам или его подкласс. Чтение other.x, где other имеет тип A, базовый тип, отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "При включённом noImplicitOverride что происходит при компиляции этого?\n\n```\nclass A { run() { return 1; } }\nclass B extends A {\n  run() { return 2; }\n}\n```",
+    "options": [
+      "Компилируется нормально",
+      "Это ошибка компиляции, пока run не помечен модификатором override",
+      "Делает run приватным",
+      "Выбрасывает при создании экземпляра B"
+    ],
+    "correctIndex": 1,
+    "explanation": "noImplicitOverride требует ключевого слова override у членов, переопределяющих член базы. Без него переопределяющий метод сообщается как ошибка, даже когда сигнатуры совпадают.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nclass C {\n  accessor count = 5;\n}\nconsole.log(new C().count);\n```",
+    "options": [
+      "undefined",
+      "Функцию",
+      "Ошибку во время выполнения",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Член accessor инициализируется из своего инициализатора как поле, устанавливается с семантикой defineProperty. Чтение count на экземпляре даёт инициализированное значение 5.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nconst C = class {\n  greet() { return \"hi\"; }\n};\nconsole.log(new C().greet());\n```",
+    "options": [
+      "undefined",
+      "Ошибка компиляции, потому что классовым выражениям нужно имя",
+      "\"hi\"",
+      "TypeError во время выполнения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Классовое выражение вычисляется в значение конструктора, привязанное к C, точно как объявление. Создание его экземпляра и вызов greet печатает \"hi\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "object-types"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "Что разрешает это объявление?\n\n```\ndeclare global {\n  interface Window {\n    version: string;\n  }\n}\nconst v: string = window.version;\n```",
+    "options": [
+      "Ничего, declare global недопустим в модулях",
+      "Создаёт локальную переменную с именем version",
+      "Дополняет глобальный интерфейс Window так, что window.version — известное строковое свойство",
+      "Объявляет модуль с именем global"
+    ],
+    "correctIndex": 2,
+    "explanation": "В файле модуля declare global дополняет глобальные объявления по всей программе. После этого блока проверяющий знает, что у Window есть свойство version: string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nfunction greet() { return \"hi\"; }\nnamespace greet {\n  export const lang = \"en\";\n}\nconsole.log(greet.lang);\n```",
+    "options": [
+      "\"en\"",
+      "undefined",
+      "Ошибка компиляции, потому что функция и пространство имён не могут иметь одно имя",
+      "\"hi\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Пространство имён может сливаться с функцией того же имени, прикрепляя свои экспортированные члены как свойства объекта функции. Поэтому greet.lang читает \"en\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces",
+      "function-types"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "При baseUrl \".\" и paths { \"@lib/*\": [\"src/*\"] } в tsconfig.json куда разрешается этот импорт?\n\n```\nimport { util } from \"@lib/util\";\n```",
+    "options": [
+      "node_modules/@lib/util",
+      "Корень текущей папки",
+      "src/util относительно baseUrl",
+      "Не разрешается, потому что paths нужны абсолютные URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Шаблон @lib/* соответствует @lib/util и подставляет захваченную часть в src/*, давая src/util. paths влияет только на разрешение, а не на генерируемый спецификатор.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "modules"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "При skipLibCheck true что происходит, когда сторонний файл .d.ts содержит ошибку типа, но ваш код проходит проверку типов?\n\n```\n// tsconfig: { \"compilerOptions\": { \"skipLibCheck\": true } }\nimport { run } from \"legacy-lib\";\nrun();\n```",
+    "options": [
+      "Сборка всегда падает на ошибке библиотеки",
+      "Ошибка сообщается только во время выполнения",
+      "Всё равно ничего не генерируется, потому что tsc останавливается",
+      "Сборка проходит успешно, потому что файлы объявлений не проверяются на типы"
+    ],
+    "correctIndex": 3,
+    "explanation": "skipLibCheck исключает файлы .d.ts из проверки, поэтому ошибки внутри библиотечных объявлений игнорируются. Ваши собственные файлы .ts по-прежнему полностью проверяются.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "При включённом strict что происходит при компиляции этого?\n\n```\ntry {\n  throw \"boom\";\n} catch (e) {\n  e.toUpperCase();\n}\n```",
+    "options": [
+      "Компилируется и вызывает toUpperCase на строке",
+      "Компилируется, потому что переменные catch — any",
+      "Это ошибка компиляции, потому что e имеет тип unknown и не имеет методов до сужения",
+      "Вместо этого выбрасывает ошибку во время выполнения"
+    ],
+    "correctIndex": 2,
+    "explanation": "При strict переменные catch имеют тип unknown (useUnknownInCatchVariables), а не any. Вызов метода требует предварительного сужения, например через typeof e === \"string\".",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "Какой тип даёт символам значений объявление KEY?\n\n```\ndeclare const KEY: unique symbol;\ntype Dict = { [KEY]: string };\n```",
+    "options": [
+      "symbol",
+      "string",
+      "unique symbol",
+      "never"
+    ],
+    "correctIndex": 2,
+    "explanation": "const, объявленная с типом unique symbol, имеет этот уникальный символьный тип, который можно использовать как вычисляемый ключ свойства в типе. Обычный тип symbol слишком широк, чтобы быть ключом конкретного объектного типа.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "types",
+      "literals"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "Каков выводимый тип v?\n\n```\ntype Cb = () => void;\nconst cb: Cb = () => 42;\nconst v = cb();\n```",
+    "options": [
+      "42",
+      "void",
+      "number",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Тип колбэка объявляет возврат void, поэтому функция, возвращающая 42, принимается, а её возвращаемое значение отбрасывается на уровне типов. Поэтому v имеет тип void.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "function-types"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "Каков тип C[\"x\"]?\n\n```\ntype A = { x: string };\ntype B = { x: \"on\" };\ntype C = A & B;\n```",
+    "options": [
+      "string",
+      "never",
+      "string | \"on\"",
+      "\"on\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Пересечение двух объявлений пересекает их свойства x: string & \"on\" сводится к литеральному типу \"on\". Только это значение удовлетворяет обеим сторонам.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "literals"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\nconst pair = [\"a\", 1] as const;\npair[0] = \"b\";\n```",
+    "options": [
+      "Компилируется и меняет элемент",
+      "Выбрасывает во время выполнения",
+      "Это ошибка компиляции, потому что as const сделал кортеж readonly",
+      "Компилируется, потому что массивы изменяемы"
+    ],
+    "correctIndex": 2,
+    "explanation": "as const делает массив readonly-кортежем, а его элементы — литералами. Присвоение pair[0] после этого — ошибка компиляции, в отличие от случая с изменяемым расширенным массивом.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "types"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "Почему генерация объявлений может завершиться ошибкой об имени private, когда экспортируемая функция возвращает экземпляр неэкспортируемого класса?",
+    "options": [
+      "Файлы объявлений вообще не могут содержать типы классов",
+      "Генерируемый .d.ts должен был бы назвать тип, который не экспортируется, поэтому проверяющий сообщает, что имя приватно и не может быть упомянуто",
+      "Классы всегда должны быть абстрактными для генерации",
+      "Типы возвращаемых значений никогда не записываются в файлы объявлений"
+    ],
+    "correctIndex": 1,
+    "explanation": "Файл .d.ts может ссылаться только на имена, которые он экспортирует или импортирует. Когда публичная сигнатура упоминает неэкспортируемый класс, генерация объявлений не может записать валидное имя для него и сообщает ошибку приватного имени.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "classes"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Что делает stripInternal с объявлениями, помеченными тегом JSDoc @internal, во время генерации объявлений?",
+    "options": [
+      "Опускает эти объявления из генерируемых файлов .d.ts",
+      "Делает их приватными во время выполнения",
+      "Удаляет исходные файлы",
+      "Переименовывает их в выводе"
+    ],
+    "correctIndex": 0,
+    "explanation": "При включённом stripInternal члены и объявления, помеченные @internal, опускаются из генерируемых файлов объявлений. Они по-прежнему существуют в выводе JavaScript и в исходнике, просто не в публичных типах.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Почему функция утверждения должна принимать простой параметр-идентификатор, а не деструктурированный шаблон?",
+    "options": [
+      "Шаблоны всегда медленнее проверять",
+      "У функций утверждения может быть всего один параметр",
+      "Деструктурирование запрещено во всех сигнатурах функций",
+      "Сужению нужна именованная ссылка, к которой применить утверждение, а деструктурированный шаблон её не даёт"
+    ],
+    "correctIndex": 3,
+    "explanation": "Сигнатура утверждения утверждает что-то о конкретной ссылке, например asserts value is string. У деструктурированного параметра нет единой ссылки для сужения, поэтому функции утверждения требуют обычного идентификатора.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "Как обычно предотвращают бесконечное инстанцирование намеренно завершающегося рекурсивного условного типа, такого как тип обхода дерева с ограничением глубины?",
+    "options": [
+      "Делая каждый уровень использующим any",
+      "Неся счётчик глубины, обычно кортеж, растущий на каждом уровне, и останавливаясь при достижении предела",
+      "Отключив структурную типизацию",
+      "Обернув весь тип в unknown"
+    ],
+    "correctIndex": 1,
+    "explanation": "Рекурсивные условные типы, отображающиеся по вложенным структурам, несут кортеж-счётчик, распространяя на один элемент больше на каждом уровне. Когда кортеж достигает выбранной длины, условный тип возвращает базовый случай вместо дальнейшей рекурсии.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "В чём ключевое различие между аннотированием переменной и утверждением её типа через as?",
+    "options": [
+      "Они идентичны по эффекту",
+      "Аннотации проверяются против инициализатора, а утверждение as говорит проверяющему доверять программисту и не выполняет такой проверки",
+      "Утверждения as генерируют код преобразования во время выполнения",
+      "Аннотации работают только на параметрах функций"
+    ],
+    "correctIndex": 1,
+    "explanation": "Аннотация объявляет предполагаемый тип, и инициализатор должен быть ему присваиваем, поэтому несоответствия — ошибки. Утверждение as обходит эту проверку решением, поэтому может скрывать настоящие баги.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "type-annotations",
+      "types"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Что происходит, когда одно и то же имя псевдонима типа объявлено дважды в одной области?",
+    "options": [
+      "Два псевдонима сливаются как интерфейсы",
+      "Более поздний псевдоним молча побеждает",
+      "Это ошибка дублирующего идентификатора, в отличие от интерфейсов, которые могут сливаться",
+      "Оба псевдонима становятся any"
+    ],
+    "correctIndex": 2,
+    "explanation": "Псевдонимы типов не могут сливаться по объявлениям: второй псевдоним с тем же именем — ошибка. Интерфейсы — конструкция, предназначенная для слияния по нескольким объявлениям в одной области.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "type-aliases",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Какие сигнатуры перегруженной функции видны вызывающим?",
+    "options": [
+      "Только сигнатура реализации",
+      "Сигнатуры перегрузок, а сама сигнатура реализации недоступна для вызова извне",
+      "Все сигнатуры, включая реализацию",
+      "Никакие, перегрузки полностью стираются"
+    ],
+    "correctIndex": 1,
+    "explanation": "Вызывающие видят только объявленные сигнатуры перегрузок; сигнатура реализации существует лишь чтобы описывать тело функции. Вызов с аргументами, соответствующими только реализации, — ошибка.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "В позиции возврата какой тип сохраняет выражение, проверенное через satisfies?",
+    "options": [
+      "Тип ограничения, против которого оно было проверено",
+      "unknown",
+      "never",
+      "Собственный узкий выводимый тип, а ограничение используется только для проверки"
+    ],
+    "correctIndex": 3,
+    "explanation": "satisfies проверяет выражение против ограничения, но не меняет его тип, где бы оно ни появилось. Возвращаемый литерал объекта поэтому сохраняет свои свойства с литеральными типами в выводимом типе возврата.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "inference"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "Что добавляет emitDecoratorMetadata в генерируемый JavaScript для декорированных членов класса?",
+    "options": [
+      "Проверку аргументов декораторов во время выполнения",
+      "Метаданные design:type, описывающие отражённые типы, сохраняемые через Reflect.metadata при наличии",
+      "Отдельный файл .d.ts на каждый декоратор",
+      "Автоматические контейнеры внедрения зависимостей"
+    ],
+    "correctIndex": 1,
+    "explanation": "При emitDecoratorMetadata компилятор генерирует вызовы __metadata(\"design:type\", ...), выведенные из аннотаций типов у декорированных членов. Фреймворки читают эти метаданные через полифилл Reflect.metadata.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts",
+      "declaration-emit"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "Когда tsc --build обрабатывает ссылки на проекты, в каком порядке строятся проекты?",
+    "options": [
+      "В порядке зависимостей, поэтому ссылаемые проекты строятся до проектов, которые на них ссылаются",
+      "По алфавиту имени папки",
+      "В обратном порядке зависимостей",
+      "Все проекты полностью параллельно без порядка"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ссылки на проекты образуют направленный граф, и сборка проходит по нему топологически, сначала строя зависимости. Ссылающийся проект затем может потребить только что построенные объявления своих зависимостей.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "build-tools"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "Почему псевдоним типа, такой как type Handler = () => Handler, принимается, несмотря на самоссылку?",
+    "options": [
+      "Самоссылающиеся псевдонимы заменяются на any",
+      "Псевдоним проверяется только когда к члену фактически обращаются, откладывая рекурсивную ссылку",
+      "Он принимается только внутри пространств имён",
+      "Функциональные типы освобождены от любой проверки"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ссылки в позициях членов и возврата вычисляются лениво, поэтому рекурсивному псевдониму не нужно бесконечное развёртывание во время объявления. Проверяющий следует по ссылке только когда конкретное использование этого требует.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "Какой тип развивается для let arr = [] с последующим arr.push(1) и позже arr.push(\"two\") в файле .ts?",
+    "options": [
+      "never[] с самого начала",
+      "any[] навсегда, без проверок",
+      "string[] только после первого push",
+      "Развивающийся тип массива, расширяющийся с каждым push и заканчивающийся как (string | number)[] с ошибками для неверных последующих использований"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пустой литерал массива в изменяемой привязке получает развивающийся тип: push расширяют его, а места присвоения проверяются против развивающегося типа элемента. Поэтому push несвязанных значений по-прежнему вызывает ошибку.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "type-annotations"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Что описывает сигнатура конструирования в интерфейсе, записанная как new (x: number): Foo?",
+    "options": [
+      "Тип функции-конструктора, чьи вызовы через new производят экземпляры Foo",
+      "Метод, который должен называться new",
+      "Статическое свойство",
+      "Метод экземпляра, возвращающий Foo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сигнатура конструирования типизирует поведение вызова через new значения-конструктора. Интерфейсы и псевдонимы типов используют её, чтобы абстрактно описывать фабрики и конструкторы классов.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "classes"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Какое влияние имеют метки в типе кортежа, такие как [x: number, y: number], на присваиваемость?",
+    "options": [
+      "Помеченные кортежи принимают только объекты с этими ключами",
+      "Метки — документация для редакторов и сообщений об ошибках и не влияют на присваиваемость",
+      "Метки делают элементы кортежа необязательными",
+      "Метки становятся именами свойств во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Метки кортежей называют позиции для читаемости, IntelliSense и более ясных ошибок. На уровне типов [x: number, y: number] — тот же кортеж, что и [number, number].",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "type-aliases",
+      "types"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "Для функции f(x?: string) какие вызовы допустимы без exactOptionalPropertyTypes?",
+    "options": [
+      "Только f()",
+      "f(null)",
+      "f(0)",
+      "И f(), и f(undefined)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Необязательный параметр внутри функции имеет тип string | undefined. Поэтому пропуск аргумента и явная передача undefined оба принимаются.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Может ли rest-параметр появляться где-либо, кроме последней позиции в списке параметров?",
+    "options": [
+      "Да, если он типизирован как кортеж",
+      "Нет, rest-параметр должен быть последним параметром",
+      "Только в сигнатурах перегрузок",
+      "Да, когда у него есть значение по умолчанию"
+    ],
+    "correctIndex": 1,
+    "explanation": "Как и в JavaScript, rest-параметр собирает все оставшиеся аргументы, поэтому всё после него никогда не могло бы получить значение. TypeScript обеспечивает, что он является последним параметром.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "Что делает аргумент thisArg у Array.prototype.forEach?",
+    "options": [
+      "Становится первым аргументом колбэка",
+      "Игнорируется проверяющим",
+      "Поставляет значение this, видимое колбэку не стрелочной функции, типизированное через параметр this колбэка",
+      "Задаёт длину массива"
+    ],
+    "correctIndex": 2,
+    "explanation": "forEach передаёт thisArg как this колбэкам обычным функциям, и библиотечные типы захватывают это параметром this в сигнатуре колбэка. Стрелочные функции игнорируют это, потому что сохраняют свой лексический this.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "callbacks",
+      "this-parameter"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Какие типы ключей может использовать индексная сигнатура в объектном типе?",
+    "options": [
+      "string, number или symbol, каждый объявлен собственной индексной сигнатурой",
+      "Только строковые ключи",
+      "Только числовые ключи в интерфейсах",
+      "Любой объектный тип как ключ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Индексные сигнатуры принимают типы ключей string, number и symbol, и разные виды могут сосуществовать. Свойства должны соответствовать сигнатуре вида своего ключа.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures",
+      "object-types"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Почему const enum являются ошибкой при включённом isolatedModules?",
+    "options": [
+      "Const enum требуют больше памяти",
+      "Enum вообще запрещены в модулях",
+      "Изолированная транспиляция отдельных файлов не может встраивать значения const enum из других файлов, поэтому сочетание отклоняется",
+      "Const enum требуют генерации объявлений"
+    ],
+    "correctIndex": 2,
+    "explanation": "У const enum нет объекта во время выполнения; его использования встраиваются во время компиляции. При isolatedModules транспилятор, обрабатывающий по одному файлу, не имеет этой межфайловой информации, поэтому сочетание запрещено.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Почему never называют нижним типом системы типов TypeScript?",
+    "options": [
+      "Это супертип каждого типа",
+      "Он присваиваем каждому другому типу, а никакое не-never значение ему не присваиваемо",
+      "Он появляется только как тип возвращаемого значения",
+      "Он идентичен unknown"
+    ],
+    "correctIndex": 1,
+    "explanation": "never является подтипом всего, потому что пустое множество значений вакуально подходит любому ограничению. Поэтому исчерпывающий switch также оставляет своё оставшееся значение типизированным как never.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "any-unknown-never",
+      "types"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Почему в файле .tsx generic-стрелочную функцию обычно нужно записывать с завершающей запятой, как в <T,>(x: T) => x?",
+    "options": [
+      "Запятая объявляет два параметра типа",
+      "Стрелка, начинающаяся с <T>, была бы разобрана как JSX",
+      "Generics запрещены в стрелочных функциях в .tsx",
+      "Запятая включает вывод"
+    ],
+    "correctIndex": 1,
+    "explanation": "В файлах .tsx конструкция <T> в позиции выражения начинает JSX-элемент, поэтому голая generic-стрелка — синтаксическая ошибка. Завершающая запятая <T,> делает намерение однозначным для парсера.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "function-types"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "Что происходит, если аргумент типа по умолчанию не удовлетворяет ограничению своего параметра, как в function f<T extends string = number>() {}?",
+    "options": [
+      "Значение по умолчанию молча заменяется на string",
+      "Ограничение игнорируется",
+      "Это ошибка компиляции, потому что значение по умолчанию должно удовлетворять ограничению",
+      "Функция становится не-generic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Значения по умолчанию проверяются как другие аргументы типов: number неприсваиваем ограничению string. Объявление такого значения по умолчанию отклоняется в месте объявления.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "generics"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Для класса C что обозначает typeof C?",
+    "options": [
+      "Экземпляр C",
+      "Тип функции-конструктора C, применимый там, где ожидается конструируемый C",
+      "Только тип объекта прототипа",
+      "Строку с именем класса"
+    ],
+    "correctIndex": 1,
+    "explanation": "typeof на значении класса читает его тип функции-конструктора, точно как typeof читает тип значения функции. Типы экземпляров записываются одним только именем класса, а не typeof.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "classes"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Что применяет keyof к типу массива, такому как string[]?",
+    "options": [
+      "Только \"length\"",
+      "Только числовые индексы",
+      "Тип числового индекса",
+      "Числовые индексы плюс имена методов и свойств массива, такие как \"length\" и \"push\""
+    ],
+    "correctIndex": 3,
+    "explanation": "keyof читает все имена свойств типа, включая унаследованные члены Array.prototype. Для массивов это означает индексную сигнатуру number плюс имена вроде length, push и map.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "types"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "В файле модуля что делает дополнение существующего модуля через declare module \"some-lib\" { ... }?",
+    "options": [
+      "Добавляет объявления к существующим экспортам модуля без замены его реализации",
+      "Создаёт совершенно новый модуль времени выполнения",
+      "Удаляет исходные экспорты",
+      "Делает файл скриптом"
+    ],
+    "correctIndex": 0,
+    "explanation": "Блок declare module в файле модуля выполняет дополнение модуля: новые экспорты сливаются с названным существующим модулем. Он добавляет типы, а не предоставляет реализацию во время выполнения.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Во время разрешения перегрузок как выводятся аргументы типов для каждой кандидатной сигнатуры?",
+    "options": [
+      "Только сигнатура реализации вносит вклад в вывод",
+      "Вывод выполняется один раз глобально до попытки сигнатур",
+      "Каждая сигнатура перегрузки пробуется с собственным выводом, и используется первая сигнатура, принимающая вызов",
+      "Сигнатуры перегрузок не могут включать generics"
+    ],
+    "correctIndex": 2,
+    "explanation": "Проверяющий пытается сигнатуры по порядку, запуская вывод независимо для каждого кандидата. Поэтому более поздняя сигнатура может вывести другие аргументы типов, чем более ранняя неудавшаяся.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "generics"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "После вызова функции, объявленной с типом возврата asserts x is T, как проверяющий относится к x в последующем коде?",
+    "options": [
+      "Как к типу T, исходя из того, что функция либо это устанавливает, либо не возвращается нормально",
+      "Как к unknown до второй проверки",
+      "Как к типу T только внутри тела функции",
+      "Как к any"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сигнатура утверждения говорит проверяющему, что нормальный возврат подразумевает истинность утверждённого типа. Поэтому функции утверждения обычно выбрасывают при неудаче вместо возврата boolean.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "Если переменная аннотирована как string | number и инициализирована \"a\", каков объявленный тип потока до любого переприсвоения?",
+    "options": [
+      "\"a\"",
+      "string",
+      "Объединение string | number, потому что аннотация фиксирует тип вместо вывода только из инициализатора",
+      "unknown"
+    ],
+    "correctIndex": 2,
+    "explanation": "Явная аннотация переопределяет вывод для объявления, поэтому переменная управляется string | number с самого начала. Сужение по потоку управления может уточнять чтения, но аннотация остаётся объявленным типом.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "type-annotations",
+      "unions"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Какой тип возврата выводится для функции, которая возвращает 1 в одной ветви и \"x\" в другой, без аннотации?",
+    "options": [
+      "number | string",
+      "any",
+      "1 | \"x\" только в контекстах const",
+      "unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "Выражения возврата расширяются и объединяются, давая наилучший общий тип возврата number | string. Аннотирование типа возврата — способ сузить этот контракт.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "function-types"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "Насколько глубоко as const применяется к вложенному значению, такому как { list: [1, 2] }?",
+    "options": [
+      "Только самый внешний объект становится readonly",
+      "Применяется рекурсивно, делая каждый вложенный объект и массив readonly с литеральными типами",
+      "Влияет только на примитивные свойства",
+      "Не оказывает эффекта ниже первого уровня"
+    ],
+    "correctIndex": 2,
+    "explanation": "as const глубокий: вложенные массивы становятся readonly-кортежами, а вложенные свойства сохраняют литеральные типы. Именно эта глубина отличает его от поверхностного отображения Readonly<T>.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "type-annotations"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "Что фиксирует инстанцирование generic-интерфейса, такого как Box<string>, для его членов?",
+    "options": [
+      "Ничего, члены остаются generic в местах использования",
+      "Аргументы типов подставляются вместо параметров интерфейса в каждом типе члена",
+      "Интерфейс становится классом",
+      "Аргументы типов стираются только для интерфейсов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Использование Box<string> подставляет string вместо параметра типа по всему объявлению. Член value: T, объявленный в интерфейсе, тогда является строкой для этого инстанцирования.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "topics": [
+      "interfaces",
+      "generics"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Почему чтение свойства, существующего только у одного члена объединения, является ошибкой без сужения?",
+    "options": [
+      "Свойства объединений вообще нельзя читать",
+      "Другие члены могут не иметь этого свойства, поэтому доступ не гарантированно безопасен",
+      "Свойства должны объявляться с публичным доступом",
+      "Все члены объединения должны быть классами"
+    ],
+    "correctIndex": 1,
+    "explanation": "Значение объединения может быть членом без этого свойства, поэтому проверяющий отклоняет незащищённый доступ. Предварительное сужение доказывает, какой член присутствует.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "unions",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Как пересечение распределяется по объединению в (A | B) & C?",
+    "options": [
+      "Всегда сводится к never",
+      "Становится A | B | C",
+      "Полностью отбрасывает C",
+      "Нормализуется в (A & C) | (B & C)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пересечение распределяется по объединению точно как в алгебре множеств: каждый член объединения пересекается с C отдельно. TypeScript нормализует результат в это объединение пересечений.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "unions"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Что делает отображаемый тип гомоморфным, как в { [K in keyof T]: T[K] }?",
+    "options": [
+      "Отображение по keyof T, которое автоматически сохраняет модификаторы readonly и optional из T",
+      "Использование только строковых ключей",
+      "Добавление ключевого слова readonly перед скобкой",
+      "Отображение по явному литеральному объединению"
+    ],
+    "correctIndex": 0,
+    "explanation": "Когда отображаемый тип проходит напрямую по keyof T, TypeScript копирует каждый модификатор свойства из источника. Отображение по вручную написанному объединению ключей вместо этого начинает с нуля.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "keyof"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "Как Omit<T, K> концептуально строится из других утилитарных типов?",
+    "options": [
+      "Как T с удалённым K через Record",
+      "Как Pick<T, Exclude<keyof T, K>>, сохраняя каждое свойство, кроме находящихся в K",
+      "Как Partial<T> минус K",
+      "Как Extract<T, K>"
+    ],
+    "correctIndex": 1,
+    "explanation": "Omit сначала исключает нежелательные ключи из keyof T, а затем выбирает оставшиеся свойства через Pick. При входе-объединении операция применяется к каждому члену через эти строительные блоки.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "mapped-types"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Каков результат вычисления условного типа, чей проверяемый тип всё ещё является неразрешённым параметром типа?",
+    "options": [
+      "Остаётся отложенным и неразрешённым, пока параметр не будет инстанцирован конкретным типом",
+      "Немедленно разрешается в ложную ветвь",
+      "Разрешается в unknown",
+      "Ошибка — записывать такой тип"
+    ],
+    "correctIndex": 0,
+    "explanation": "Условные типы ленивы: при абстрактном T ещё нет факта, поэтому тип остаётся ожидающим. Инстанцирование generic поставляет отсутствующий факт, и вычисление продолжается.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+    "topics": [
+      "conditional-types",
+      "generics"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "Какие составляющие типы можно встраивать в тип шаблонного литерала?",
+    "options": [
+      "Только объекты с методами toString",
+      "Функциональные типы",
+      "Литеральные объединения string, number, bigint, boolean, null и undefined",
+      "Только тип string без литералов"
+    ],
+    "correctIndex": 2,
+    "explanation": "Типы шаблонных литералов принимают конечные объединения примитивных литеральных типов в каждой позиции встраивания и разворачивают декартово произведение. Объектные и функциональные типы там появляться не могут.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "literals"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "Когда объектный тип объявляет уникальный символьный ключ, что включает keyof?",
+    "options": [
+      "Только строковые ключи",
+      "Символьный ключ вместе с любыми строковыми и числовыми ключами",
+      "Только числовые ключи",
+      "Ничего, символьные ключи скрыты от keyof"
+    ],
+    "correctIndex": 1,
+    "explanation": "keyof собирает каждый объявленный вид ключа: строковые литералы, числовые литералы и уникальные символы. Именно это позволяет отображаемым типам также проходить по свойствам с символьными ключами.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "types"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "Для переменной с перегруженной функцией что захватывает typeof?",
+    "options": [
+      "Только сигнатуру реализации",
+      "Только первую сигнатуру перегрузки",
+      "Все сигнатуры перегрузок как объединённый вызываемый тип",
+      "Тип возвращаемого значения последней перегрузки"
+    ],
+    "correctIndex": 2,
+    "explanation": "typeof читает тип значения переменной, а значение перегруженной функции несёт каждую видимую сигнатуру. Использование typeof поэтому сохраняет полный набор перегрузок.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "overloads"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "Что удаляет из объединения свободная проверка неравенства x != null при strictNullChecks?",
+    "options": [
+      "Только null",
+      "И null, и undefined",
+      "Каждое ложное значение",
+      "Ничего, она не сужает"
+    ],
+    "correctIndex": 1,
+    "explanation": "Свободное равенство с null соответствует и null, и undefined, поэтому ветвь != null исключает оба. Это идиоматический охранник для необязательных значений при strictNullChecks.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "К чему сужает Array.isArray значение unknown в истинной ветви?",
+    "options": [
+      "string[]",
+      "any[]",
+      "unknown[]",
+      "never"
+    ],
+    "correctIndex": 1,
+    "explanation": "Array.isArray — встроенный охранник, чья истинная ветвь уточняет значение до типа массива. Поскольку тип элемента из одного охранника неизвестен, результирующий массив — any[].",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "type-guards",
+      "narrowing"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Почему свойство-дискриминант должно быть обязательным, а не необязательным, в каждом варианте объединения?",
+    "options": [
+      "Необязательные свойства вообще нельзя сравнивать",
+      "Отсутствующий дискриминант не даёт надёжной информации о варианте, подрывая исчерпывающее сужение",
+      "Дискриминанты должны быть приватными",
+      "Необязательные дискриминанты превращают объединение в any"
+    ],
+    "correctIndex": 1,
+    "explanation": "Переключение или сравнение обязательного литерального дискриминанта идентифицирует ровно один вариант на ветвь. Необязательный дискриминант может отсутствовать, поэтому ветви не могут доказать принадлежность так же.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "discriminated-unions",
+      "literals"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "Как обращаются к статическим членам класса?",
+    "options": [
+      "Через функцию-конструктор класса, а не через экземпляры",
+      "Только через экземпляры",
+      "Исключительно через цепочку прототипов",
+      "Только через запросы typeof"
+    ],
+    "correctIndex": 0,
+    "explanation": "Статические члены живут на самом объекте функции-конструктора. Экземпляры не видят их через доступ к свойствам, что является частым источником путаницы.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Какие аргументы получает устаревший декоратор параметра?",
+    "options": [
+      "Только значение параметра",
+      "Весь экземпляр класса",
+      "Цель, ключ свойства и индекс параметра",
+      "Никаких аргументов, параметры нельзя декорировать в TypeScript"
+    ],
+    "correctIndex": 2,
+    "explanation": "Устаревшие декораторы параметров вызываются с прототипом класса или конструктором как целью, именем члена как ключом свойства и индексом параметра. Они не могут напрямую заменить значение параметра.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    "topics": [
+      "decorators-ts",
+      "classes"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "При включённом isolatedModules как должен быть записан реэкспорт только типов?",
+    "options": [
+      "Как обычный реэкспорт значения имени типа",
+      "Реэкспорт типов невозможен",
+      "Через синтаксис declare module",
+      "С export type, чтобы однофайловые транспиляторы знали его стирать"
+    ],
+    "correctIndex": 3,
+    "explanation": "При isolatedModules транспилятор не может знать, является ли реэкспортированное имя типом или значением. export type явно помечает его как стираемое, избегая реэкспорта ничего во время выполнения.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+    "topics": [
+      "modules",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "Какой JavaScript генерируется для файла объявлений .d.ts, когда он является частью компиляции?",
+    "options": [
+      "Никакой, файлы объявлений — только вход для проверки и не производят вывода",
+      "Копия объявлений как JavaScript",
+      "Только экспортированные значения const",
+      "Тот же файл, переименованный в .js"
+    ],
+    "correctIndex": 0,
+    "explanation": "Файлы объявлений содержат только утверждения уровня типов без кода времени выполнения для генерации. Они участвуют в проверке и в выводе объявлений, но никогда не генерируют JavaScript.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "declaration-emit"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "Когда пространства имён с одним именем сливаются по файлам, к каким членам может обратиться более поздний файл?",
+    "options": [
+      "Только к экспортированным членам, потому что неэкспортированные члены остаются приватными для своей собственной файловой части",
+      "Ко всем членам, включая неэкспортированные",
+      "Ни к каким, слияние по файлам незаконно",
+      "Только к членам, объявленным без const"
+    ],
+    "correctIndex": 0,
+    "explanation": "Слитые части пространств имён разделяют экспортированную поверхность по всей программе, но члены, локальные файлу, остаются ограниченными файлом, который их объявил. Экспорт — граница видимости по файлам.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/namespaces.html",
+    "topics": [
+      "namespaces",
+      "modules"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Какие поля tsconfig не наследуются через extends?",
+    "options": [
+      "compilerOptions",
+      "Поля files, include и exclude, которые принадлежат расширяющему конфигу, который их называет",
+      "references",
+      "strict"
+    ],
+    "correctIndex": 1,
+    "explanation": "extends наследует compilerOptions, но поля выбора файлов интерпретируются относительно конфига, который их объявляет. Расширяющий конфиг должен указать собственные шаблоны files и include.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Какую проверку выполняет strictPropertyInitialization, включённый через strict, над свойствами класса?",
+    "options": [
+      "Требует, чтобы каждое свойство было инициализировано в его объявлении или конструкторе, или помечено утверждением определённого присвоения",
+      "Запрещает статические свойства",
+      "Требует геттеры для всех свойств",
+      "Запрещает необязательные свойства"
+    ],
+    "correctIndex": 0,
+    "explanation": "При strictPropertyInitialization необязательное свойство должно доказуемо получить значение во время конструирования. Утверждение ! — явный запасной выход, когда инициализация происходит способами, невидимыми проверяющему.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "classes"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Каково определяющее ограничение инструментов сборки только с транспиляцией для TypeScript по сравнению с tsc?",
+    "options": [
+      "Они проверяют типы строже, чем tsc",
+      "Они стирают типы без выполнения проверки типов, поэтому ошибки типов не валят сборку",
+      "Они вообще не могут генерировать JavaScript",
+      "Они работают только с файлами объявлений"
+    ],
+    "correctIndex": 1,
+    "explanation": "Инструменты только с транспиляцией преобразуют синтаксис файл за файлом без проверки всей программы. Вывод работает так же, но ошибки типов, которые сообщил бы tsc, молча пропускаются.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "types"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "При включённых declaration и stripInternal что содержит генерируемый .d.ts для этого модуля?\n\n```\n/** @internal */\nexport const hidden = 1;\nexport const shown = 2;\n```",
+    "options": [
+      "Только объявление shown; hidden вырезан из .d.ts",
+      "Оба объявления без изменений",
+      "Только объявление hidden",
+      "Никаких объявлений, генерация падает"
+    ],
+    "correctIndex": 0,
+    "explanation": "stripInternal удаляет объявления, помеченные @internal, из вывода объявлений, сохраняя генерацию JavaScript нетронутой. Потребители .d.ts поэтому не видят hidden.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "declaration-files"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "При включённой генерации объявлений что происходит при компиляции этого?\n\n```\nclass Hidden { value = 1; }\nexport function make() {\n  return new Hidden();\n}\n```",
+    "options": [
+      "Компилируется, и Hidden экспортируется автоматически",
+      "Компилируется, и тип возврата в .d.ts — any",
+      "Падает, потому что генерируемое объявление ссылалось бы на неэкспортированное имя Hidden",
+      "Падает во время выполнения при вызове make"
+    ],
+    "correctIndex": 2,
+    "explanation": "Выводимый тип возврата упоминает Hidden, который не экспортируется, поэтому для make нельзя записать валидную сигнатуру .d.ts. Генерация объявлений сообщает ошибку приватного имени.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "classes"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\nfunction assertNumber(v: unknown): asserts v is number {\n  if (typeof v !== \"number\") throw new Error(\"no\");\n}\nlet x: unknown = 5;\nassertNumber(x);\nconst doubled = x * 2;\n```",
+    "options": [
+      "Это ошибка компиляции, потому что утверждения не сужают переменные let",
+      "Компилируется, но x по-прежнему unknown, поэтому умножение — ошибка",
+      "Выбрасывает во время выполнения, потому что утверждения всегда выбрасывают",
+      "Компилируется, потому что после вызова утверждения x сужен до number"
+    ],
+    "correctIndex": 3,
+    "explanation": "Успешный вызов утверждения сужает ссылку аргумента для последующего кода в той же области. После этого x рассматривается как number, поэтому умножение проходит проверку типов.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "assertion-functions",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "Компилируется ли это, и если да, каково значение root.children[0].label во время выполнения?\n\n```\ntype Tree = { label: string; children: Tree[] };\nconst root: Tree = {\n  label: \"root\",\n  children: [{ label: \"leaf\", children: [] }],\n};\n```",
+    "options": [
+      "Компилируется, и значение — \"leaf\"",
+      "Это ошибка компиляции, потому что Tree не может ссылаться на самого себя",
+      "Компилируется, но label равен undefined",
+      "Вызывает бесконечное инстанцирование во время компиляции"
+    ],
+    "correctIndex": 0,
+    "explanation": "Свойство children лениво ссылается обратно на Tree, поэтому произвольно глубокие конечные деревья проходят проверку типов. Вложенный литерал объекта удовлетворяет форме, и метка листа читается как \"leaf\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "topics": [
+      "recursive-types",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "Что происходит при втором push?\n\n```\nconst tools = [];\ntools.push(1);\ntools.push(true);\n```",
+    "options": [
+      "Компилируется, и tools — any[]",
+      "Компилируется, потому что развивающиеся массивы принимают всё",
+      "Это ошибка компиляции, потому что развивающийся тип элемента стал number после первого push",
+      "Выбрасывает во время выполнения на втором push"
+    ],
+    "correctIndex": 2,
+    "explanation": "Развивающийся массив расширяется по мере добавления элементов, и каждый push проверяется против установленного до сих пор типа элемента. После добавления числа добавление boolean больше не подходит.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "type-annotations"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "Каков выводимый тип r?\n\n```\nfunction pick(x: string): \"s\";\nfunction pick(x: number): \"n\";\nfunction pick(x: string | number): \"s\" | \"n\" {\n  return typeof x === \"string\" ? \"s\" : \"n\";\n}\nconst r = pick(\"a\");\n```",
+    "options": [
+      "\"s\" | \"n\"",
+      "string | number",
+      "never",
+      "\"s\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Сначала пробуется строковая перегрузка и соответствует строковому аргументу, поэтому тип результата — её объявленный возврат \"s\". Объединение сигнатуры реализации не видно вызывающим.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "Что происходит, когда это компилируется и выполняется?\n\n```\nconst n = \"42\" as number;\nconsole.log(n.toFixed(1));\n```",
+    "options": [
+      "Компилируется, потому что as утверждает тип, затем выбрасывает во время выполнения, потому что у строки нет метода toFixed",
+      "Это ошибка компиляции, потому что as между несвязанными типами всегда отклоняется",
+      "Печатает \"42.0\"",
+      "Печатает 42"
+    ],
+    "correctIndex": 0,
+    "explanation": "Утверждение переопределяет проверяющего, поэтому вызов проходит проверку типов, хотя значение во время выполнения на самом деле строка. Результирующий TypeError — именно та опасность, которую несут утверждения типов.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "type-annotations",
+      "types"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\ntype Pair = [x: number, y: number];\nconst p: Pair = [1, 2];\nconsole.log(p.x);\n```",
+    "options": [
+      "Печатает 1",
+      "Это ошибка компиляции, потому что метки кортежей не создают свойств во время выполнения",
+      "Печатает undefined и компилируется",
+      "Печатает весь кортеж"
+    ],
+    "correctIndex": 1,
+    "explanation": "Метки существуют только в системе типов для документации и диагностики. Значение по-прежнему обычный массив, поэтому p.x не является допустимым доступом к свойству.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "types",
+      "type-aliases"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nfunction f(x?: string) {\n  return x;\n}\nconsole.log(f(undefined));\n```",
+    "options": [
+      "Пустую строку",
+      "null",
+      "Сообщается ошибка компиляции для вызова",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Без exactOptionalPropertyTypes необязательный параметр принимает явный аргумент undefined. Функция возвращает этот undefined, который печатается.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "optional-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого объявления функции?\n\n```\nfunction f(...args: number[], last: string) {\n  return last;\n}\n```",
+    "options": [
+      "Компилируется, и last получает финальный аргумент",
+      "Компилируется только если вызывается без rest-аргументов",
+      "Это ошибка компиляции, потому что rest-параметр должен быть последним",
+      "Делает last автоматически необязательным"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rest-параметр потребляет все оставшиеся аргументы, поэтому ни один параметр не может следовать за ним. Объявление отклоняется независимо от того, как функция будет вызываться.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "function-types"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nconst d: { [index: number]: string } = [\"a\", \"b\"];\nconsole.log(d[1]);\n```",
+    "options": [
+      "\"b\"",
+      "undefined",
+      "Ошибка компиляции, потому что массивы не могут использовать числовые индексные сигнатуры",
+      "Число 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Массивы присваиваемы типам с числовыми индексными сигнатурами, и индексация даёт элемент на этой позиции. Поэтому d[1] — строка \"b\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "topics": [
+      "index-signatures",
+      "object-types"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "При включённом isolatedModules что происходит при компиляции этого файла?\n\n```\nenum Dir { Up, Down }\nconst d = Dir.Up;\n```",
+    "options": [
+      "Компилируется, потому что обычные enum генерируют объекты времени выполнения",
+      "Всё в порядке, но const enum Dir2 { Up } был бы отклонён при той же настройке",
+      "Падает, потому что enum нужна генерация объявлений",
+      "Выбрасывает во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Обычные enum генерируют настоящий объект времени выполнения, поэтому транспилятор изолированных файлов может их сохранить. У const enum нет объекта времени выполнения и требуется встраивание, что isolatedModules запрещает.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "topics": [
+      "enums",
+      "modules"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "Что происходит при компиляции этой функции?\n\n```\nfunction f(x: \"a\" | \"b\") {\n  if (x === \"a\") return 1;\n  if (x === \"b\") return 2;\n  const check: never = x;\n  return 0;\n}\n```",
+    "options": [
+      "Это ошибка компиляции, потому что x нельзя присвоить never",
+      "Компилируется, но всегда возвращает 0",
+      "Выбрасывает во время выполнения в последней ветви",
+      "Компилируется, потому что после обоих случаев x сужен до never"
+    ],
+    "correctIndex": 3,
+    "explanation": "Исчерпывающее сужение удаляет оба литеральных случая, оставляя never в оставшемся потоке. Присвоение этого значения never константе с типом never законно и доказывает исчерпываемость.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "any-unknown-never"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "Что происходит, когда эта строка компилируется в файле .tsx?\n\n```\nconst id = <T,>(x: T) => x;\nconst n = id(5);\n```",
+    "options": [
+      "Компилируется как generic-стрелочная функция, и n имеет тип number",
+      "Разбирается как JSX-элемент и падает",
+      "Это ошибка компиляции, потому что generics нужно объявление функции",
+      "Компилируется, но n имеет тип unknown"
+    ],
+    "correctIndex": 0,
+    "explanation": "Завершающая запятая в <T,> устраняет неоднозначность generic-стрелки от JSX в файлах .tsx. Затем вывод фиксирует T как number из аргумента 5.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generics",
+      "function-types"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого объявления?\n\n```\nfunction f<T extends string = number>() {\n  return null;\n}\n```",
+    "options": [
+      "Компилируется, и T по умолчанию становится number при пропуске",
+      "Компилируется, и значение по умолчанию игнорируется",
+      "Это ошибка компиляции, потому что значение по умолчанию number не удовлетворяет ограничению string",
+      "Делает T строкой при каждом вызове"
+    ],
+    "correctIndex": 2,
+    "explanation": "Аргумент типа по умолчанию сам должен удовлетворять ограничению, точно как явно переданный. number неприсваиваем string, поэтому объявление отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "generics"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "Какой вызов компилируется?\n\n```\nclass C { value = 1; }\nfunction make(ctor: typeof C) {\n  return new ctor();\n}\nmake(C);\nmake(new C());\n```",
+    "options": [
+      "Оба вызова компилируются",
+      "Ни один вызов не компилируется",
+      "Компилируется только make(new C())",
+      "Компилируется только make(C), потому что параметр ожидает тип конструктора typeof C"
+    ],
+    "correctIndex": 3,
+    "explanation": "typeof C — тип функции-конструктора, поэтому само значение класса C подходит как аргумент. Экземпляр нельзя вызвать как тип конструктора и он отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+    "topics": [
+      "typeof",
+      "classes"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Какое описание соответствует keyof string[]?",
+    "options": [
+      "Числовая индексная сигнатура плюс имена свойств массива, такие как \"length\", \"push\" и \"map\"",
+      "Только \"length\"",
+      "Только числовые индексы",
+      "never"
+    ],
+    "correctIndex": 0,
+    "explanation": "keyof включает унаследованные члены, поэтому массивы вносят числовые индексы вместе с именами свойств Array.prototype. Одного \"length\" не хватило бы для большей части множества ключей.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "types"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Что происходит при этом присвоении?\n\n```\ntype Copy<T> = { [K in keyof T]: T[K] };\ntype C = Copy<{ readonly a?: number }>;\ndeclare const c: C;\nc.a = 2;\n```",
+    "options": [
+      "Компилируется и устанавливает a в 2",
+      "Компилируется, потому что отображаемые типы отбрасывают readonly",
+      "Это ошибка компиляции, потому что гомоморфный отображаемый тип сохранил модификатор readonly",
+      "Ошибка только при exactOptionalPropertyTypes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Отображение по keyof T гомоморфно, копируя модификаторы readonly и optional из типа источника. Свойство a остаётся readonly в C, поэтому присвоение отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "utility-types"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого кода?\n\n```\ntype O = Omit<{ a: number; b: string; c: boolean }, \"b\">;\nconst o: O = { a: 1, c: true };\nconsole.log(o.c);\n```",
+    "options": [
+      "Это ошибка компиляции, потому что Omit сохраняет b обязательным",
+      "Компилируется и печатает undefined",
+      "Выбрасывает во время выполнения",
+      "Компилируется и печатает true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Omit удаляет свойство b из типа, оставляя a и c. Литерал объекта соответствует этой форме, и o.c читает boolean true.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "object-types"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "Каков тип T?\n\n```\ntype T = `${\"a\" | \"b\"}-${1 | 2}`;\n```",
+    "options": [
+      "\"a-1\" | \"a-2\" | \"b-1\" | \"b-2\"",
+      "\"a-1\" | \"b-2\"",
+      "string",
+      "\"a\" | \"b\" | 1 | 2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Каждое встраивание разворачивается по своему объединению, производя декартово произведение префиксов и суффиксов. Все четыре комбинации появляются в результирующем литеральном объединении.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "topics": [
+      "template-literal-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого?\n\n```\ntype U = { a: string } | { b: number };\ndeclare const u: U;\nconsole.log(u.a);\n```",
+    "options": [
+      "Компилируется и печатает undefined для варианта b",
+      "Компилируется, потому что a существует у одного члена",
+      "Это ошибка компиляции, потому что не у каждого члена U есть свойство a",
+      "Выбрасывает TypeError только когда u — вариант b"
+    ],
+    "correctIndex": 2,
+    "explanation": "Доступ к свойству объединения требует, чтобы свойство существовало у каждого члена. Поскольку у варианта b нет a, доступ отклоняется, пока u не будет сужен.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "unions",
+      "object-types"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "Какой тип эквивалентен T?\n\n```\ntype T = ({ a: string } | { b: number }) & { id: number };\n```",
+    "options": [
+      "{ a: string; b: number; id: number }",
+      "{ id: number }",
+      "never",
+      "{ a: string; id: number } | { b: number; id: number }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пересечение распределяется по объединению, сочетая общее свойство id с каждым вариантом. Результат — объединение двух объединённых объектных форм.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/advanced-types.html",
+    "topics": [
+      "intersections",
+      "unions"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "Базовый tsconfig в /repo имеет \"include\": [\"src\"]. Дочерний конфиг в /repo/app расширяет его и не объявляет собственного include. Какие файлы по умолчанию включает дочерний конфиг?",
+    "options": [
+      "Все файлы под /repo/app, потому что include не наследуется через extends",
+      "Только /repo/src, унаследованный от базы",
+      "Объединение обеих папок",
+      "Никаких файлов, компиляция пуста"
+    ],
+    "correctIndex": 0,
+    "explanation": "Через extends наследуется только compilerOptions; files, include и exclude берутся из расширяющего конфига. Когда ничего не объявлено, значение по умолчанию — всё под каталогом дочернего конфига.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "tsconfig",
+      "compiler-options"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "При включённом строгом режиме что происходит при компиляции этого класса?\n\n```\nclass C {\n  name: string;\n}\n```",
+    "options": [
+      "Компилируется, и name равен undefined во время выполнения",
+      "Компилируется, потому что strict разрешает неинициализированные свойства",
+      "Это ошибка компиляции, потому что strictPropertyInitialization требует инициализатор, присвоение в конструкторе, маркер optional или утверждение !",
+      "Становится ошибкой компиляции только при чтении name"
+    ],
+    "correctIndex": 2,
+    "explanation": "strictPropertyInitialization сообщает о свойствах, которые никогда доказуемо не присваиваются во время конструирования. Объявление name: string без какого-либо из этих исправлений — ошибка при strict.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "strict-mode",
+      "classes"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "Файл содержит ошибку типа при валидном синтаксисе, и он собирается инструментом только с транспиляцией вместо tsc. Что происходит?",
+    "options": [
+      "Сборка падает с той же ошибкой, которую сообщил бы tsc",
+      "Генерируется JavaScript, но выполнение всегда выбрасывает",
+      "Генерируются только файлы объявлений",
+      "Сборка проходит успешно и генерирует JavaScript, потому что проверка типов не выполняется"
+    ],
+    "correctIndex": 3,
+    "explanation": "Инструменты только с транспиляцией стирают типы синтаксис за синтаксисом без какой-либо проверки. Настоящие ошибки типов поэтому молча проходят в вывод, в отличие от сборки tsc, которая остановилась бы и сообщила о них.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+    "topics": [
+      "build-tools",
+      "types"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "При rootDir \"src\", outDir \"dist\" и \"declaration\": true какие файлы производятся для src/a/b.ts?",
+    "options": [
+      "dist/a/b.js и dist/a/b.d.ts",
+      "dist/b.js и dist/b.d.ts на верхнем уровне",
+      "Только dist/a/b.d.ts, а JavaScript рядом с исходником",
+      "src/a/b.js рядом с исходником"
+    ],
+    "correctIndex": 0,
+    "explanation": "Компилятор зеркалит структуру папок под rootDir в outDir для каждого вида вывода. Поэтому и JavaScript, и его файл объявлений попадают в dist/a/.",
+    "docUrl": "https://www.typescriptlang.org/tsconfig",
+    "topics": [
+      "declaration-emit",
+      "tsconfig"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "Каков выводимый тип v?\n\n```\nconst vals = [];\nvals.push(\"a\");\nconst v = vals[0];\n```",
+    "options": [
+      "string[]",
+      "any",
+      "string",
+      "never"
+    ],
+    "correctIndex": 2,
+    "explanation": "Развивающийся тип массива записывает string как тип его элемента после push. Чтение первого элемента поэтому имеет тип string в развившемся потоке.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "topics": [
+      "inference",
+      "types"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "Что происходит при вызове toFixed?\n\n```\nlet s: string | number = \"a\";\ns = 1;\ns.toFixed(1);\n```",
+    "options": [
+      "Это ошибка компиляции, потому что s объявлен как string | number",
+      "Компилируется, но выбрасывает, потому что s может быть строкой",
+      "Компилируется и печатает undefined",
+      "Компилируется, потому что присвоение сузило s до number в этой точке потока"
+    ],
+    "correctIndex": 3,
+    "explanation": "Сужение по присвоению заменяет тип потока s на number после s = 1. Поэтому вызов метода проверяется против number и компилируется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "inference"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "Каков выводимый тип возврата make?\n\n```\nfunction make() {\n  return { mode: \"fast\" } satisfies { mode: string };\n}\n```",
+    "options": [
+      "{ mode: \"fast\" }",
+      "{ mode: string }",
+      "unknown",
+      "{ mode: string } satisfies { mode: string }"
+    ],
+    "correctIndex": 0,
+    "explanation": "satisfies проверяет литерал против ограничения без его расширения, поэтому выводимый возврат сохраняет литеральный тип \"fast\". Аннотация вместо этого расширила бы mode до string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "inference"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "Компилируется ли это присвоение?\n\n```\ntype Copy<T> = { [K in keyof T]: T[K] };\ntype C = Copy<{ a?: number }>;\nconst c: C = {};\n```",
+    "options": [
+      "Нет, потому что отображаемые типы делают каждое свойство обязательным",
+      "Да, потому что гомоморфный отображаемый тип сохранил модификатор optional у a",
+      "Нет, потому что C доступен только для чтения",
+      "Да, но только при выключенном exactOptionalPropertyTypes по другой причине"
+    ],
+    "correctIndex": 1,
+    "explanation": "Гомоморфные отображаемые типы копируют необязательность из источника при отображении по keyof T. Свойство a остаётся необязательным в C, поэтому пустой объект является допустимым C.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "Каков тип O?\n\n```\ntype O = Omit<{ kind: \"a\"; x: number } | { kind: \"b\"; y: number }, \"x\">;\n```",
+    "options": [
+      "{ kind: \"a\"; x: number } | { kind: \"b\"; y: number }",
+      "{ kind: \"a\" | \"b\" }",
+      "{ kind: \"a\" }",
+      "{ kind: \"a\" } | { kind: \"b\"; y: number }"
+    ],
+    "correctIndex": 1,
+    "explanation": "Omit — это Pick<T, Exclude<keyof T, K>>; keyof объединения — только общий ключ \"kind\", поэтому Pick производит единый объектный тип, чей kind равен \"a\" | \"b\", а специфичные для вариантов свойства теряются.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "topics": [
+      "utility-types",
+      "unions"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "Каков тип K?\n\n```\nclass C {\n  a = 1;\n  b = \"x\";\n}\nconst inst = new C();\ntype K = keyof typeof inst;\n```",
+    "options": [
+      "\"a\"",
+      "\"a\" | \"b\"",
+      "never",
+      "string"
+    ],
+    "correctIndex": 1,
+    "explanation": "typeof inst — тип экземпляра C, чьими свойствами являются a и b. Поэтому keyof даёт объединение этих двух имён свойств.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "topics": [
+      "keyof",
+      "typeof"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого?\n\n```\nfunction f(x: string): \"s\";\nfunction f(x: number): \"n\";\nfunction f(x: string | number) {\n  return typeof x === \"string\" ? \"s\" : \"n\";\n}\nconst g: (x: string) => \"s\" = f;\nconst r = g(\"a\");\n```",
+    "options": [
+      "Компилируется, и r имеет тип \"s\"",
+      "Это ошибка компиляции, потому что перегруженные функции нельзя присваивать",
+      "Компилируется, и r имеет тип \"s\" | \"n\"",
+      "Компилируется, но g принимает только числа"
+    ],
+    "correctIndex": 0,
+    "explanation": "Перегруженная функция присваиваема типу любой составляющей сигнатуры, поскольку её видимые сигнатуры включают эту. Через g тип результата — узкий возврат \"s\".",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "Каков выводимый тип r?\n\n```\ntype V = { a?: { b: string } };\ndeclare const v: V | undefined;\nconst r = v?.a?.b;\n```",
+    "options": [
+      "string",
+      "{ b: string }",
+      "never",
+      "string | undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Каждая необязательная цепочка коротко замыкается в undefined, когда её получатель nullish, а типы свойств уже включают undefined. Финальный тип поэтому — string | undefined.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "optional-parameters"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого?\n\n```\nconst cfg = { port: \"80\" } satisfies { port: number };\n```",
+    "options": [
+      "Компилируется, и port — строка \"80\"",
+      "Выбрасывает во время выполнения, потому что satisfies преобразует значения",
+      "Это ошибка компиляции, потому что строковый port не удовлетворяет ограничению number",
+      "Компилируется и расширяет port до string | number"
+    ],
+    "correctIndex": 2,
+    "explanation": "satisfies требует, чтобы выражение было присваиваемо типу ограничения. Строка \"80\" неприсваиваема number, поэтому объявление отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "types"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "Каков тип D?\n\n```\ntype D = {\n  [K in \"a\" | \"b\" as K extends \"a\" ? never : K]: number;\n};\n```",
+    "options": [
+      "{ b: number }",
+      "{ a: number; b: number }",
+      "{ a: number }",
+      "never"
+    ],
+    "correctIndex": 0,
+    "explanation": "Переотображение ключа в never полностью отбрасывает это свойство, что является стандартным идиоматическим приёмом фильтрации ключей в отображаемом типе. Выживает только b со своим числовым типом значения.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+    "topics": [
+      "mapped-types",
+      "conditional-types"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\nfunction get<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\nget({ x: 1 }, \"y\");\n```",
+    "options": [
+      "Компилируется и возвращает undefined",
+      "Компилируется и возвращает 1",
+      "Выбрасывает во время выполнения",
+      "Это ошибка компиляции, потому что \"y\" не удовлетворяет K extends keyof T"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ограничение K extends keyof T ограничивает аргументы-ключи фактическими свойствами объектного типа. \"y\" не является ключом { x: number }, поэтому вызов отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "topics": [
+      "generic-constraints",
+      "keyof"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого?\n\n```\nclass A {\n  #secret = 1;\n  static isA(v: unknown): v is A {\n    return #secret in v;\n  }\n}\n```",
+    "options": [
+      "Это синтаксическая ошибка, потому что #secret не может появляться в выражении in",
+      "Пройти могут только экземпляры, созданные в другом файле",
+      "Компилируется, и isA является подлинной проверкой бренда для экземпляров A",
+      "Всегда возвращает false, потому что приватные поля стираются"
+    ],
+    "correctIndex": 2,
+    "explanation": "Внутри тела класса #secret in v проверяет бренд приватного поля, который несут только подлинные экземпляры A. Поэтому предикат надёжно сужает до A.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "type-guards"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого?\n\n```\nclass A { protected x = 1; }\nclass B extends A {\n  read(other: B) { return other.x; }\n}\n```",
+    "options": [
+      "Компилируется, потому что other типизирован как подкласс B",
+      "Это ошибка, потому что protected-члены нельзя читать через параметры",
+      "Компилируется только если other имеет тип any",
+      "Выбрасывает во время выполнения при вызове read"
+    ],
+    "correctIndex": 0,
+    "explanation": "Доступ к protected через ссылку, типизированную как обращающийся подкласс (или его подтип), разрешён. Типизация параметра как B удовлетворяет этому правилу, в отличие от параметра с базовым типом.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "access-modifiers",
+      "classes"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nclass C {\n  static count = 0;\n  static {\n    C.count = 5;\n  }\n}\nconsole.log(C.count);\n```",
+    "options": [
+      "0",
+      "undefined",
+      "Ошибка компиляции, потому что статические блоки не могут присваивать статики",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Статический блок инициализации выполняется один раз при определении класса, после инициализаторов статических полей. Он присваивает 5 в count до того, как класс станет пригодным для использования.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "types"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "Что разрешает это дополнение?\n\n```\n// in a module file\ndeclare module \"legacy-lib\" {\n  interface Options { strict: boolean }\n}\n```",
+    "options": [
+      "Заменяет реализацию legacy-lib",
+      "Создаёт модуль времени выполнения с именем legacy-lib",
+      "Добавляет интерфейс Options к существующим типам модуля legacy-lib для импортирующих",
+      "Делает Options глобальным"
+    ],
+    "correctIndex": 2,
+    "explanation": "Блок declare module внутри файла модуля дополняет названный существующий модуль, сливая новые объявления в его типы. Импортирующие затем могут использовать Options из legacy-lib.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "topics": [
+      "declaration-files",
+      "modules"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "Корневой tsconfig перечисляет references на ./app первым и ./core вторым, а ./app зависит от ./core. При tsc --build какой проект строится первым?",
+    "options": [
+      "./app, потому что он перечислен первым",
+      "./core, потому что зависимости строятся до зависящих от них независимо от порядка перечисления",
+      "Оба стартуют вместе без порядка",
+      "Ни один, references только рекомендательны"
+    ],
+    "correctIndex": 1,
+    "explanation": "Режим сборки проходит граф ссылок топологически, поэтому core строится до app, который от него зависит. Порядок перечисления в массиве references не переопределяет порядок зависимостей.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+    "topics": [
+      "project-references",
+      "build-tools"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "Каков тип msg внутри ветви if?\n\n```\nfunction f() {\n  try {\n    throw new Error(\"x\");\n  } catch (e) {\n    if (e instanceof Error) {\n      const msg = e.message;\n      return msg;\n    }\n  }\n}\n```",
+    "options": [
+      "unknown",
+      "any",
+      "never",
+      "string"
+    ],
+    "correctIndex": 3,
+    "explanation": "При strict переменная catch имеет тип unknown, а instanceof Error сужает её до Error внутри ветви. Свойство message у Error имеет тип string.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+    "topics": [
+      "narrowing",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "Компилируется ли это, и какой ключ имеет объект?\n\n```\nconst KEY = Symbol(\"k\");\ntype Obj = { [KEY]: string };\nconst o: Obj = { [KEY]: \"v\" };\n```",
+    "options": [
+      "Компилируется, и у o ключом является символ KEY",
+      "Это ошибка компиляции, потому что вычисляемым ключам нужны строковые литералы",
+      "Компилируется, но ключ становится строкой \"k\"",
+      "Компилируется только если KEY типизирован как string"
+    ],
+    "correctIndex": 0,
+    "explanation": "const, инициализированная Symbol(), получает уникальный символьный тип, который разрешён как вычисляемый ключ свойства в типе. Литерал объекта использует то же символьное значение как свой ключ времени выполнения.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "topics": [
+      "literals",
+      "index-signatures"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "При включённом strictFunctionTypes что происходит при компиляции этого?\n\n```\ntype Handler = (e: Event) => void;\nconst h: Handler = (e: MouseEvent) => {};\n```",
+    "options": [
+      "Компилируется, потому что MouseEvent расширяет Event",
+      "Компилируется, потому что параметры функций везде бивариантны",
+      "Это ошибка компиляции, потому что обработчик, требующий MouseEvent, не может безопасно принимать каждый Event",
+      "Выбрасывает во время выполнения при вызове с обычным Event"
+    ],
+    "correctIndex": 2,
+    "explanation": "Контравариантность требует, чтобы исходный тип параметра принимал всё, что может передать цель. Обработчик только для MouseEvent не может принимать произвольные Event, поэтому присвоение отклоняется.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "function-types",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Что происходит при push?\n\n```\ntype T = [string, ...number[]];\nconst t: T = [\"a\", 1, 2];\nt.push(\"x\");\n```",
+    "options": [
+      "Это ошибка компиляции, потому что хвост должен оставаться числами",
+      "Компилируется, и t становится более длинным кортежем во время выполнения",
+      "Немедленно выбрасывает во время выполнения",
+      "Компилируется, но меняет первый элемент"
+    ],
+    "correctIndex": 1,
+    "explanation": "push кортежа принимает объединение типов элементов, и string здесь — тип головного элемента. Поэтому вызов проходит проверку типов и добавляет \"x\" во время выполнения.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "rest-parameters",
+      "types"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "Что происходит при компиляции этого?\n\n```\nlet handler!: () => void;\nhandler = () => {};\nhandler();\n```",
+    "options": [
+      "Это ошибка компиляции, потому что ! только для свойств класса",
+      "Компилируется, потому что утверждение определённого присвоения обещает, что handler присвоен до использования",
+      "Компилируется, но handler равен undefined, и вызов выбрасывает",
+      "Требует выключенного strictPropertyInitialization"
+    ],
+    "correctIndex": 1,
+    "explanation": "Утверждение определённого присвоения в объявлении говорит анализу определённого присвоения, что handler будет установлен до чтений. Затем вызов принимается проверяющим.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+    "topics": [
+      "type-annotations",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "Что печатает этот код?\n\n```\nclass C {\n  static value = 10;\n  static {\n    C.value = C.value + 1;\n  }\n}\nconsole.log(C.value);\n```",
+    "options": [
+      "10",
+      "NaN",
+      "undefined",
+      "11"
+    ],
+    "correctIndex": 3,
+    "explanation": "Инициализаторы статических полей выполняются по порядку, затем статический блок увеличивает уже инициализированное значение. Печатаемый результат поэтому равен 11.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "topics": [
+      "classes",
+      "access-modifiers"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Что происходит на последней строке?\n\n```\nfunction f(x: string): string;\nfunction f(x: string, y: number): string;\nfunction f(x: string, y?: number) {\n  return x;\n}\nf(\"a\", 1, 2);\n```",
+    "options": [
+      "Компилируется через сигнатуру реализации",
+      "Выбрасывает во время выполнения из-за слишком многих аргументов",
+      "Это ошибка компиляции, потому что ни одна перегрузка не принимает три аргумента",
+      "Компилируется и игнорирует лишний аргумент"
+    ],
+    "correctIndex": 2,
+    "explanation": "Вызывающие проверяются только против сигнатур перегрузок, ни одна из которых не принимает три аргумента. Сигнатура реализации невидима в местах вызова, поэтому вызов — ошибка.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "topics": [
+      "overloads",
+      "function-types"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "Каков тип P?\n\n```\nconst cfg = { port: 80 } satisfies { port: number };\ntype P = (typeof cfg)[\"port\"];\n```",
+    "options": [
+      "number",
+      "80 | number",
+      "never",
+      "80"
+    ],
+    "correctIndex": 3,
+    "explanation": "satisfies сохраняет выводимый литеральный тип объекта, поэтому port сохраняет литеральный тип 80. Индексация typeof cfg по \"port\" поэтому даёт 80, а не расширенное number.",
+    "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "topics": [
+      "satisfies",
+      "typeof"
     ]
   }
 ];
