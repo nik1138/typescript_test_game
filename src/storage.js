@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'typescript-test-game-question-mode',
   questionTopics: 'typescript-test-game-question-topics',
   gameMode: 'typescript-test-game-game-mode',
+  timer: 'typescript-test-game-timer',
 };
 
 export function readStoredValue(key) {
